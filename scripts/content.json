@@ -17,10 +17,6 @@
       "Schematics and production-ready PCB files"
     ]
   },
-  "quote": {
-    "text": "Good engineering starts with understanding the product, making practical design decisions and delivering clear work.",
-    "by": "The Linqore approach"
-  },
   "pipeline": [
     {
       "t": "Understand and design",
@@ -129,12 +125,6 @@
       }
     ]
   },
-  "comms": {
-    "title": "",
-    "sub": "",
-    "links": [],
-    "protocols": []
-  },
   "legal": {
     "updated": "9 November 2026",
     "docs": [
@@ -144,7 +134,7 @@
         "sections": [
           {
             "t": "Who we are",
-            "b": "This website is run by Linqore (\"we\", \"us\"), an engineering and software company in Islamabad. We decide why and how the personal data described here is used. You can reach us at the email address or phone number in the Contact section."
+            "b": "This website is run by Linqore (\"we\", \"us\"), an engineering company focused on physical product design, embedded systems and PCB design in Islamabad. We decide why and how the personal data described here is used. You can reach us at the email address or phone number in the Contact section."
           },
           {
             "t": "What we collect",
@@ -194,7 +184,7 @@
           },
           {
             "t": "Information and quotations",
-            "b": "We try to keep the content accurate, but it is general information and not an offer. Descriptions of projects and technologies are illustrative. A price, scope or timeline only binds us when we confirm it to you in writing."
+            "b": "We try to keep the content accurate, but it is general information and not an offer. Descriptions of engineering work and technologies are illustrative. A price, scope or timeline only binds us when we confirm it to you in writing."
           },
           {
             "t": "Acceptable use",
@@ -202,7 +192,7 @@
           },
           {
             "t": "Intellectual property",
-            "b": "The site design, text, illustrations and code belong to Linqore or its licensors. You may view it and share its address, but you may not copy or republish it without our written permission. Project names and technologies mentioned belong to their owners."
+            "b": "The site design, text, illustrations and code belong to Linqore or its licensors. You may view it and share its address, but you may not copy or republish it without our written permission. Product names and trademarks mentioned belong to their respective owners."
           },
           {
             "t": "Links and third parties",
