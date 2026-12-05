@@ -195,7 +195,7 @@ def art(kind):
      "iot-solutions": '<g stroke="currentColor" stroke-width="1.6"><path d="M118 92a34 34 0 0 1 66-10 26 26 0 0 1 18 50H122a22 22 0 0 1-4-40z" stroke="#22D3EE"/><rect x="34" y="180" width="44" height="36" rx="6"/><rect x="138" y="190" width="44" height="36" rx="6"/><rect x="242" y="180" width="44" height="36" rx="6"/><path class="a-dash" d="M56 180l70-48M160 190v-58M264 180l-70-48"/><circle class="a-ring" cx="160" cy="108" r="10" stroke="#22D3EE"/></g>',
      "mobile-apps": '<g stroke="currentColor" stroke-width="1.6"><rect x="104" y="20" width="112" height="204" rx="18"/><path d="M146 34h28"/><rect x="118" y="54" width="84" height="54" rx="6" stroke="#22D3EE"/><path class="a-draw" stroke="#22D3EE" stroke-width="2.2" d="M124 98l16-14 14 8 20-22 22 12"/><rect x="118" y="120" width="84" height="22" rx="6"/><rect x="118" y="150" width="84" height="22" rx="6"/><circle class="a-pulse" cx="190" cy="131" r="5" fill="#16A34A" stroke="none"/><circle cx="190" cy="161" r="5" fill="#D97706" stroke="none"/><rect x="132" y="190" width="56" height="18" rx="9" fill="#1D5FD6" stroke="none"/></g>',
      "legal": '<g stroke="currentColor" stroke-width="1.6"><path d="M160 30 90 58v56c0 44 30 76 70 92 40-16 70-48 70-92V58z"/><path d="m130 118 22 22 40-44" stroke="#22D3EE" stroke-width="2.4"/></g>',
-    }[kind]
+    }.get(kind, "services")
     return common + body + "</svg>"
 
 
