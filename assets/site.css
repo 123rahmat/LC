@@ -265,7 +265,7 @@ svg.arr{width:1em;height:1em;flex:none}
 .products-reference-note,.portfolio-note{max-width:880px;margin-top:34px;padding-left:16px;border-left:2px solid var(--line-strong);color:var(--muted);font-size:14px;line-height:1.7}
 
 /* ---------- Closing call to action ---------- */
-.studio-cta{width:min(calc(100% - 2 * var(--gutter)),var(--wrap));margin:0 auto 22px;padding:clamp(38px,5vw,64px) 0;border:1px solid rgba(156,199,238,.16);border-radius:22px;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--navy-900),var(--navy-950))}
+.studio-cta{width:min(calc(100% - var(--gutter) - var(--gutter)),var(--wrap));margin:0 auto 22px;padding:clamp(38px,5vw,64px) 0;border:1px solid rgba(156,199,238,.16);border-radius:22px;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--navy-900),var(--navy-950))}
 .studio-cta>.wrap{width:100%;padding-inline:clamp(24px,4vw,52px)}
 .studio-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}
 .studio-cta .studio-kicker{color:var(--sky)}
