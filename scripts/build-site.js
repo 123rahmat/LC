@@ -31,7 +31,9 @@ function pngDimensions(file) {
 const version = (relativePath) => crypto.createHash("sha256").update(read(relativePath)).digest("hex").slice(0, 10);
 const V = Object.fromEntries([
   "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
-  "assets/apple-touch-icon.png", "assets/favicon-32.png", "assets/favicon-16.png", "assets/favicon-48.png"
+    "assets/products/solar-system.svg", "assets/products/attendance-system.svg", "assets/products/health-monitoring.svg",
+  "assets/apple-touch-icon.png", "assets/favicon-32.png", "assets/favicon-16.png", "assets/favicon-48.png",
+  "assets/products/solar-system.svg", "assets/products/attendance-system.svg", "assets/products/health-monitoring.svg"
 ].map((file) => [file, version(file)]));
 
 const CSP = [
@@ -228,6 +230,17 @@ function architectureDiagram(product, compact = false) {
     (!compact ? '<figcaption><span class="kick">SYSTEM ARCHITECTURE</span><b>' + escapeHtml(product.title) + '</b></figcaption>' : '') +
     '<ol class="system-architecture-track" aria-label="' + escapeHtml(product.title) + ' system flow">' + nodes + '</ol></figure>';
 }
+function productVisual(product, prefix = "", variant = "card") {
+  const asset = String(product.visual || "");
+  const alt = product.visualAlt || (product.title + " system visualisation");
+  const src = prefix + asset + "?v=" + V[asset];
+  const loading = variant === "detail" ? "eager" : "lazy";
+  const priority = variant === "detail" ? ' fetchpriority="high"' : "";
+  return '<figure class="product-visual product-visual--' + variant + '">' +
+    '<img src="' + escapeHtml(src) + '" width="960" height="640" alt="' + escapeHtml(alt) +
+    '" loading="' + loading + '" decoding="async"' + priority + '>' +
+    '<figcaption><span>System visualisation</span></figcaption></figure>';
+}
 function homeDisciplineMap() {
   const nodes = [
     ["Product design", "Form, CAD and mechanical fit", "product-design/"],
@@ -341,21 +354,21 @@ function ctaBand(title, description, prefix = "") {
 
 function portfolioProjectCards() {
   return DATA.portfolio.projects.map((project, index) => {
-    const loading = index < 2 ? "eager" : "lazy";
+    const loading = index === 0 ? "eager" : "lazy";
     const layoutShape = project.layoutHeight / project.layoutWidth > 1.12 ? "is-portrait" : "is-landscape";
     const renderShape = project.renderHeight / project.renderWidth > 1.12 ? "is-portrait" : "is-landscape";
-    const priority = index === 1 ? ' fetchpriority="high"' : "";
+    const priority = index === 0 ? ' fetchpriority="high"' : "";
     return '<article class="portfolio-project" id="' + escapeHtml(project.id) + '" data-rv>' +
       '<div class="portfolio-project-copy"><span class="project-kicker">' + escapeHtml(project.number) + ' / ' + escapeHtml(project.category) + '</span>' +
       '<h2>' + escapeHtml(project.title) + '</h2><p>' + escapeHtml(project.summary) + '</p>' +
       '<ul class="project-focus">' + project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div>' +
       '<div class="portfolio-project-media">' +
+      '<figure class="project-image render-view ' + renderShape + '"><a class="project-image-zoom" href="../' + escapeHtml(project.render) + '" target="_blank" rel="noopener noreferrer" aria-label="Open original full-resolution 3D board visualisation for ' + escapeHtml(project.title) + '">' +
+      '<img src="../' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + loading + '" decoding="async"' + priority + '></a>' +
+      '<figcaption><span>3D board view</span><span class="project-image-link-label">Open original ↗</span></figcaption></figure>' +
       '<figure class="project-image layout-view ' + layoutShape + '"><a class="project-image-zoom" href="../' + escapeHtml(project.layout) + '" target="_blank" rel="noopener noreferrer" aria-label="Open original full-resolution 2D PCB layout for ' + escapeHtml(project.title) + '">' +
       '<img src="../' + escapeHtml(project.layout) + '" width="' + project.layoutWidth + '" height="' + project.layoutHeight + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="' + loading + '" decoding="async"></a>' +
       '<figcaption><span>2D PCB layout</span><span class="project-image-link-label">Open original ↗</span></figcaption></figure>' +
-      '<figure class="project-image render-view ' + renderShape + '"><a class="project-image-zoom" href="../' + escapeHtml(project.render) + '" target="_blank" rel="noopener noreferrer" aria-label="Open original full-resolution 3D board visualisation for ' + escapeHtml(project.title) + '">' +
-      '<img src="../' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + loading + '" decoding="async"' + priority + '></a>' +
-      '<figcaption><span>3D board visualisation</span><span class="project-image-link-label">Open original ↗</span></figcaption></figure>' +
       '</div></article>';
   }).join("");
 }
@@ -421,7 +434,7 @@ function buildServicePages() {
 function buildProducts() {
   const cards = DATA.products.items.map((product) =>
     '<article class="product-card"><a class="product-card-image" href="' + escapeHtml(product.slug) + '/">' +
-    architectureDiagram(product, true) + '<span class="product-card-number">' + escapeHtml(product.number) + '</span></a>' +
+    productVisual(product, "../", "card") + '<span class="product-card-number">' + escapeHtml(product.number) + '</span></a>' +
     '<div class="product-card-copy"><span class="product-card-category">' + escapeHtml(product.category) + '</span>' +
     '<h2><a href="' + escapeHtml(product.slug) + '/">' + escapeHtml(product.title) + '</a></h2>' +
     '<p class="product-card-tagline">' + escapeHtml(product.tagline) + '</p><p>' + escapeHtml(product.summary) + '</p>' +
@@ -441,13 +454,17 @@ function buildProducts() {
     const trail = [["Home",""],["Products","products/"],[product.title,pagePath]];
     const focus = product.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
     const considerations = product.considerations.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
-    const visual = architectureDiagram(product, false);
+    const architecture = architectureDiagram(product, false);
     const detailBody = pageHero("Product system", product.title, product.tagline, trail, "services", 2) +
       '<section class="sec system-overview"><div class="wrap system-overview-grid">' +
+      '<div class="system-overview-visual">' + productVisual(product, "../../", "detail") + '</div>' +
       '<div class="system-overview-copy"><span class="kick">System overview</span><h2>What the system is designed to address.</h2>' +
       '<p>' + escapeHtml(product.overview) + '</p>' +
       (product.safetyNote ? '<div class="system-boundary"><b>Safety and validation</b><p>' + escapeHtml(product.safetyNote) + '</p></div>' : '') +
-      '</div><div class="system-overview-visual">' + visual + '</div></div></section>' +
+      '</div></div></section>' +
+      '<section class="sec system-architecture-section"><div class="wrap"><div class="sec-h"><span class="kick">SYSTEM ARCHITECTURE</span>' +
+      '<h2>How information moves through the system.</h2><p>The stages below show the actual signal and communication path described for this system.</p></div>' +
+      architecture + '</div></section>' +
       '<section class="sec sec-soft system-capabilities"><div class="wrap"><div class="system-two-col">' +
       '<article><span class="kick">System focus</span><h2>Core areas of the system</h2><ul>' + focus + '</ul></article>' +
       '<article><span class="kick">Engineering considerations</span><h2>What needs to be engineered carefully</h2><ul>' +
@@ -465,6 +482,7 @@ function buildProducts() {
       [schema,breadcrumbSchema(trail)], "products");
   });
 }
+
 function buildPortfolio() {
   const projects = portfolioProjectCards();
   const tools = DATA.portfolio.tools.map((group) =>
@@ -491,17 +509,18 @@ function buildPortfolio() {
 function homeProductsSection() {
   const cards = DATA.products.items.map((product) =>
     '<article class="home-product-card"><a class="home-product-image" href="products/' + escapeHtml(product.slug) + '/">' +
-    architectureDiagram(product, true) + '<span>' + escapeHtml(product.number) + '</span></a><div class="home-product-copy">' +
+    productVisual(product, "", "card") + '<span class="home-product-number">' + escapeHtml(product.number) + '</span></a><div class="home-product-copy">' +
     '<small>' + escapeHtml(product.category) + '</small><h3><a href="products/' + escapeHtml(product.slug) + '/">' +
     escapeHtml(product.title) + '</a></h3><p>' + escapeHtml(product.tagline) + '</p>' +
     '<a class="studio-card-link" href="products/' + escapeHtml(product.slug) + '/">Explore product ' + ICON.arr + '</a></div></article>'
   ).join("");
   return '<section class="studio-section studio-products"><div class="wrap"><div class="studio-section-head studio-section-head-row">' +
     '<div><span class="studio-kicker">PRODUCTS &amp; SYSTEMS</span><h2>Systems developed around real-world needs.</h2>' +
-    '<p>Dedicated overviews for solar fault detection, attendance management and health monitoring. New systems can be added as they are ready.</p></div>' +
+    '<p>Explore the system visuals, architecture and operating sequence for each engineering project.</p></div>' +
     '<a class="studio-text-link" href="products/">Explore all products ' + ICON.arr + '</a></div>' +
     '<div class="home-products-grid">' + cards + '</div></div></section>';
 }
+
 function buildHome() {
   const steps = [
     ["01", "Discover", "Define the product need, users, operating conditions and engineering constraints."],
@@ -716,11 +735,22 @@ function build() {
   const homeHtml = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
   const workHtml = fs.readFileSync(path.join(OUT, "work", "index.html"), "utf8");
   if (homeHtml.includes('assets/portfolio/')) throw new Error("The homepage must not contain PCB portfolio images.");
+  const productsHtml = fs.readFileSync(path.join(OUT, "products", "index.html"), "utf8");
   for (const product of DATA.products.items) {
+    if (!product.visual || !product.visual.startsWith("assets/products/") || !product.visual.endsWith(".svg")) throw new Error("Product system visual path is invalid: " + product.id);
+    if (!fs.existsSync(path.join(ROOT, product.visual)) || !fs.existsSync(path.join(OUT, product.visual))) throw new Error("Missing product system visual: " + product.visual);
+    if (!homeHtml.includes('src="' + product.visual + '?v=')) throw new Error("Homepage does not show product system visual: " + product.id);
+    if (!productsHtml.includes('src="../' + product.visual + '?v=')) throw new Error("Products page does not show product system visual: " + product.id);
+    const detailHtml = fs.readFileSync(path.join(OUT, "products", product.slug, "index.html"), "utf8");
+    if (!detailHtml.includes('src="../../' + product.visual + '?v=')) throw new Error("Product detail page does not show system visual: " + product.id);
+    if (detailHtml.indexOf('src="../../' + product.visual) > detailHtml.indexOf("SYSTEM ARCHITECTURE")) throw new Error("System visual should appear before its architecture diagram: " + product.id);
     if (!Array.isArray(product.architecture) || product.architecture.length < 3) throw new Error("System architecture diagram is missing or incomplete: " + product.id);
     if (!Array.isArray(product.workflow) || product.workflow.length !== 4) throw new Error("Operating sequence is incomplete: " + product.id);
   }
   for (const project of DATA.portfolio.projects) {
+    const renderPosition = workHtml.indexOf('src="../' + project.render + '"');
+    const layoutPosition = workHtml.indexOf('src="../' + project.layout + '"');
+    if (renderPosition < 0 || layoutPosition < 0 || renderPosition > layoutPosition) throw new Error("Portfolio must lead each project with its original 3D board render: " + project.id);
     for (const view of ["layout", "render"]) {
       const asset = project[view];
       if (!asset || !asset.startsWith("assets/portfolio/") || !asset.endsWith(".png")) throw new Error("Invalid original image path: " + asset);
