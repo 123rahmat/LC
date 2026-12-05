@@ -45,6 +45,7 @@ def I(paths, extra=""):
 
 ICON = {
     "web": I('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 21h10M12 18v3"/>'),
+    "board": I('<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><circle cx="12" cy="12" r="1"/>'),
     "chip": I('<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>'),
     "cloud": I('<path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.5 18z"/><path d="M12 12v6M9.5 14.5 12 12l2.5 2.5"/>'),
     "phone": I('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>'),
@@ -158,7 +159,7 @@ def ld(obj):
 
 ORG = {"@type": "ProfessionalService", "@id": BASE + "#org", "name": "Linqore", "url": BASE, "foundingDate": "2025",
        "image": BASE + "og-image.png", "logo": BASE + "og-image.png", "telephone": PHONE,
-       "description": "Product design, PCB and electronics engineering, embedded systems, IoT and software development.",
+       "description": "Product design, embedded systems solutions and PCB design in Pakistan.",
        "address": {"@type": "PostalAddress", "addressLocality": C["city"], "addressCountry": "PK"},
        "areaServed": {"@type": "Country", "name": "Pakistan"}, "currenciesAccepted": "PKR",
        "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "customer service", "availableLanguage": ["English", "Urdu"]}}
@@ -214,7 +215,7 @@ def page(path, title, desc, body, schemas=(), cur=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0B1426">
+<meta name="theme-color" content="#F6F8FB">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Linqore"><meta property="og:locale" content="en_PK">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
@@ -276,7 +277,7 @@ pages = []
 
 # ---------------------------------------------------------------- HOME
 H = A["hero"]
-pipe_icons = ["layers", "chip", "chip"]
+pipe_icons = ["layers", "chip", "board"]
 CYCLE = '''<figure class="cycle" aria-label="Product design, embedded systems solutions and PCB design">
 <svg class="cy-ring" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="cyg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle class="trk" cx="200" cy="200" r="130"/><circle class="flw" cx="200" cy="200" r="130"/><circle class="in" cx="200" cy="200" r="84"/></svg>
 <div class="cy-orbit" aria-hidden="true"><span></span></div>
@@ -305,68 +306,102 @@ BV = {
 BENTO_KEYS = [("Product design and development", "sim", "b-product"), ("Embedded systems solutions", "fw", "b-fw"), ("PCB design and electronics", "fw", "b-pcb")]
 _SV = {s["t"]: s for s in A["services"]["items"]}
 BENTO = "".join(
-    f'<a class="tile spot {cls}" href="{SVC_LINK[t]}/" data-rv><div class="tv">{BV[k].replace(" style-delay=", " data-d=")}</div>'
-    f'<div class="tt"><h3>{e(t)}</h3><p>{e(_SV[t]["d"])}</p><span class="more">Learn more {ICON["arr"]}</span></div></a>'
+    f'<a class="tile spot {cls}" href="{SVC_LINK[t]}/" data-rv><div class="tv">{BV[k]}</div>'
+    f'<div class="tt"><h3>{e(t)}</h3><p>{e(_SV[t]["d"])}</p><span class="more">Explore service {ICON["arr"]}</span></div></a>'
     for t, k, cls in BENTO_KEYS)
 
-home = f'''<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
-<div>
-<span class="eyebrow">{e(H["eyebrow"].replace(chr(183), "·"))}</span>
-<h1>From product idea to <span class="grad">engineered reality.</span></h1>
+home = f'''<section class="hero" id="top"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="eyebrow">{e(H["eyebrow"])}</span>
+<h1>From product idea to <span class="grad">a working product.</span></h1>
 <p class="lead">{e(H["lead"])}</p>
-<div class="btns"><a class="btn btn-p" href="contact/">{e(H["cta1"])} {ICON["arr"]}</a><a class="btn btn-g" href="services/">{e(H["cta2"])}</a></div>
+<div class="btns"><a class="btn btn-p" href="contact/">{e(H["cta1"])} {ICON["arr"]}</a><a class="btn btn-g" href="#services">{e(H["cta2"])}</a></div>
 <ul class="checks">{"".join(f"<li>{ICON['check']}{e(x)}</li>" for x in H["points"])}</ul>
 </div>
-{CYCLE}</div></section>
-{MARQ}
+<div class="hero-visual">{CYCLE}</div>
+</div></section>
 
-<section class="sec"><div class="wrap">
-<div class="sec-h" data-rv><span class="kick">Services</span><h2>{e(A["services"]["title"])}</h2><p>{e(A["services"]["sub"])}</p></div>
+<section class="intro-band"><div class="wrap intro-grid">
+<div><span class="number">01</span><b>Product design</b><p>Define the product and how it should work</p></div>
+<div><span class="number">02</span><b>Embedded systems</b><p>Plan device logic, control and firmware</p></div>
+<div><span class="number">03</span><b>PCB design</b><p>Develop the circuits and physical electronics</p></div>
+</div></section>
+
+<section class="sec services-section" id="services"><div class="wrap">
+<div class="sec-h"><span class="kick">What we do</span><h2>{e(A["services"]["title"])}</h2><p>{e(A["services"]["sub"])}</p></div>
 <div class="bento">{BENTO}</div>
 </div></section>
 
+<section class="sec workflow-section"><div class="wrap workflow-grid">
+<div class="workflow-copy"><span class="kick">A connected workflow</span><h2>Each engineering decision supports the complete product.</h2>
+<p>Product design, embedded development and PCB engineering are closely related. We keep requirements, device behaviour and electronics aligned from the start, so the design has a clear direction before prototyping.</p>
+<a class="text-link" href="services/">See how we work {ICON["arr"]}</a></div>
+<div class="workflow-panel">
+<div class="workflow-item"><span>01</span><div><b>Define the requirement</b><p>Function, operating conditions, constraints and priorities</p></div></div>
+<div class="workflow-item"><span>02</span><div><b>Develop the design</b><p>Product structure, embedded logic and circuit design</p></div></div>
+<div class="workflow-item"><span>03</span><div><b>Prepare for prototyping</b><p>Review, documentation and agreed design files</p></div></div>
+</div>
+</div></section>
 
-<section class="sec alt" aria-label="Our commitment"><div class="wrap quote" data-rv><blockquote>&ldquo;{e(A["quote"]["text"])}&rdquo;</blockquote><cite>{e(A["quote"]["by"])}</cite></div></section>
+<section class="sec deliverables-section"><div class="wrap">
+<div class="sec-h"><span class="kick">Clear deliverables</span><h2>Know what the engineering work includes.</h2><p>Project outputs depend on the agreed scope. Typical deliverables can include:</p></div>
+<div class="deliverable-grid">
+<div class="deliverable"><span class="d-icon">{ICON["layers"]}</span><b>Product design</b><p>Requirements, concept direction, CAD models and enclosure design references.</p></div>
+<div class="deliverable"><span class="d-icon">{ICON["chip"]}</span><b>Embedded systems</b><p>Firmware source, microcontroller configuration, interface notes and test records.</p></div>
+<div class="deliverable"><span class="d-icon">{ICON["board"]}</span><b>PCB design</b><p>Schematics, board source files, Gerbers, drill files and bill of materials.</p></div>
+</div>
+</div></section>
 
-{cta_band("", cls="sec")}'''
-pages.append(page("", "Linqore | Product Design, PCB and Embedded Engineering",
-    "Linqore provides product design, embedded systems solutions and PCB design in Islamabad, Pakistan.",
+<section class="sec company-section"><div class="wrap company-panel">
+<div><span class="kick">About Linqore</span><h2>Engineering with a product-first mindset.</h2></div>
+<div><p>{e(A["about"]["intro"])}</p><p>Our focus is practical design, connected engineering decisions and clearly defined project outputs.</p><a class="text-link" href="about/">Learn about Linqore {ICON["arr"]}</a></div>
+</div></section>
+
+<section class="sec faq-section"><div class="wrap">
+<div class="sec-h"><span class="kick">FAQ</span><h2>{e(A["faq"]["title"])}</h2></div>
+{faq_html(A["faq"]["items"])}
+</div></section>
+
+{cta_band("", "Have a product idea?", "Tell us what you want to build. We will help define the engineering scope and the next practical step.", cls="sec")}
+'''
+pages.append(page("", "Linqore | Product Design, Embedded Systems and PCB Engineering",
+    "Linqore provides product design and development, embedded systems solutions and PCB design in Pakistan.",
     home, [dict(ORG, **{"@context": "https://schema.org"}), {"@context": "https://schema.org", "@type": "WebSite", "name": "Linqore", "url": BASE}], "home"))
 
 # ---------------------------------------------------------------- SERVICES overview
-svc = phero("Services", "Product design and engineering services", A["services"]["sub"], [("Home", ""), ("Services", "services/")], "services") + f'''
+svc = phero("Services", "Three focused engineering services", A["services"]["sub"], [("Home", ""), ("Services", "services/")], "services") + f'''
 <section class="sec"><div class="wrap">
-<div class="sec-h" data-rv><span class="kick">Core services</span><h2>Choose the service you need</h2></div>
-<div class="cards two">{"".join(f'<a class="card" href="../{s["slug"]}/" data-rv><div class="ico-b">{ICON[s["icon"]]}</div><h3>{e(s["nav"])}</h3><p>{e(s["intro"])}</p>{tags(s["tech"][:5])}<span class="more">Explore {e(lc(s["nav"]))} {ICON["arr"]}</span></a>' for s in SERVICES)}</div>
+<div class="sec-h"><span class="kick">Our services</span><h2>Choose the support your product needs.</h2></div>
+<div class="service-overview-grid">{"".join(f'<a class="service-overview-card" href="../{s["slug"]}/"><span class="ico-b">{ICON[s["icon"]]}</span><h3>{e(s["nav"])}</h3><p>{e(s["intro"])}</p><span class="text-link">View service details {ICON["arr"]}</span></a>' for s in SERVICES)}</div>
 </div></section>
-<section class="sec alt"><div class="wrap">
-<div class="sec-h" data-rv><span class="kick">Our process</span><h2>From product definition to working electronics</h2></div>
-<div class="process">{"".join(f'<div class="step" data-rv><div class="n">{ICON[pipe_icons[i]]}</div><h3>{e(p["t"])}</h3><p>{e(p["d"])}</p><span class="m">{e(p["m"].replace(chr(183), "·"))}</span></div>' for i, p in enumerate(A["pipeline"]))}</div>
+<section class="sec sec-soft"><div class="wrap">
+<div class="sec-h"><span class="kick">Our process</span><h2>A clear path from requirements to prototype.</h2></div>
+<div class="process">{"".join(f'<div class="step"><div class="n">{ICON[pipe_icons[i]]}</div><small>STEP 0{i+1}</small><h3>{e(p["t"])}</h3><p>{e(p["d"])}</p><span class="m">{e(p["m"].replace(chr(183), "·"))}</span></div>' for i, p in enumerate(A["pipeline"]))}</div>
 </div></section>
-{cta_band("../")}'''
-pages.append(page("services/", "Product Design, Embedded Systems and PCB Design | Linqore",
-    "Explore Linqore product design, embedded systems solutions and PCB design services.",
+{cta_band("../", "Have a product to develop?", "Share the idea and the engineering support you need. We will help define the scope.")}
+'''
+pages.append(page("services/", "Our Services | Product Design, Embedded Systems and PCB Design | Linqore",
+    "Three focused engineering services from Linqore: product design, embedded systems solutions and PCB design.",
     svc, [crumbs_ld([("Home", ""), ("Services", "services/")])], "services"))
 
 # ---------------------------------------------------------------- SERVICE detail pages
 for s in SERVICES:
     trail = [("Home", ""), ("Services", "services/"), (s["nav"], s["slug"] + "/")]
-    related = ""
-    if s["projects"]:
-        related = ('<section class="sec alt"><div class="wrap"><div class="sec-h" data-rv><span class="kick">Related work</span><h2>Projects using ' +
-                   e(lc(s["nav"])) + '</h2></div><div class="pgrid">' +
-                   "".join(proj_card(PROJ[k], "../") for k in s["projects"]) +
-                   '</div></div></section>')
     body = phero(s["nav"], s["h1"], s["intro"], trail, s["slug"]) + f'''
-<section class="sec"><div class="wrap split">
-<div data-rv><span class="kick">What we build</span><h2 class="h2">{e(s["nav"])} services</h2>
-<ul class="list">{"".join(f'<li>{ICON["check"]}<div><b>{e(a)}</b><span>{e(b)}</span></div></li>' for a, b in s["build"])}</ul></div>
-<div class="card" data-rv><div class="ico-b">{ICON[s["icon"]]}</div><h3>Technologies</h3><p>Tools and platforms we use for {e(lc(s["nav"]))}.</p>{tags(s["tech"])}
-<div class="sp"></div><a class="btn btn-p" href="../contact/?service={quote(s["nav"])}">Discuss your project {ICON["arr"]}</a></div>
+<section class="sec detail-section"><div class="wrap detail-grid">
+<div class="detail-main"><span class="kick">What this service includes</span><h2>{e(s["nav"])} for your product.</h2>
+<div class="detail-list">{"".join(f'<article><span class="check">{ICON["check"]}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></article>' for a, b in s["build"])}</div>
+</div>
+<aside class="detail-aside">
+<div class="aside-card"><span class="kick">Tools and technologies</span>{tags(s["tech"])}</div>
+<div class="aside-card aside-cta"><span class="kick">Have a requirement?</span><h3>Let's discuss the details.</h3><p>Share your product requirements and we can define a suitable scope.</p><a class="btn btn-p" href="../contact/?service={quote(s["nav"])}">Discuss this service {ICON["arr"]}</a></div>
+</aside>
 </div></section>
-{related}
-<section class="sec"><div class="wrap"><div class="sec-h c" data-rv><span class="kick">Questions</span><h2>Common questions</h2></div>{faq_html(s["faq"])}</div></section>
-{cta_band("../")}'''
+<section class="sec sec-soft"><div class="wrap">
+<div class="sec-h"><span class="kick">Project questions</span><h2>Before we begin.</h2></div>{faq_html(s["faq"])}
+</div></section>
+{cta_band("../", "Ready to discuss your product?", "Tell us the problem you are solving and the stage you are at.")}
+'''
     pages.append(page(s["slug"] + "/", s["title"], s["desc"], body, [
         {"@context": "https://schema.org", "@type": "Service", "name": s["nav"], "serviceType": s["nav"], "description": s["desc"],
          "provider": {"@id": BASE + "#org", "@type": "ProfessionalService", "name": "Linqore", "url": BASE},
@@ -375,15 +410,19 @@ for s in SERVICES:
 
 # ---------------------------------------------------------------- ABOUT
 AB = A["about"]
-link_icons = ["wifi", "signal", "bt", "cable"]
 story = "".join(f"<p>{e(x)}</p>" for x in AB["story"].strip().split("\n") if x.strip())
-about = phero("About", "Focused engineering for practical products", AB["intro"], [("Home", ""), ("About", "about/")], "about") + f'''
-<section class="sec"><div class="wrap split">
-<div data-rv><span class="kick">Our story</span><h2 class="h2">Product design, embedded systems and PCB engineering</h2><div class="prose">{story}</div></div>
-<div class="cards one" data-rv>{"".join(f'<div class="card"><div class="ico-b">{ICON[ic]}</div><h3>{e(v["t"])}</h3><p>{e(v["d"])}</p></div>' for v, ic in zip(AB["values"], ["sim", "layers", "doc"]))}</div>
+about = phero("About Linqore", "A practical, product-first engineering focus", AB["intro"], [("Home", ""), ("About", "about/")], "about") + f'''
+<section class="sec"><div class="wrap about-intro-grid">
+<div><span class="kick">Who we are</span><h2>Focused on the engineering behind useful products.</h2></div>
+<div class="about-copy">{story}</div>
 </div></section>
-{cta_band("../")}'''
-pages.append(page("about/", "About Linqore: Engineering and Software Company in Islamabad",
+<section class="sec sec-soft"><div class="wrap">
+<div class="sec-h"><span class="kick">How we work</span><h2>Three principles guide each engagement.</h2></div>
+<div class="values-grid">{"".join(f'<article class="value-card"><span>0{i+1}</span><h3>{e(v["t"])}</h3><p>{e(v["d"])}</p></article>' for i, v in enumerate(AB["values"]))}</div>
+</div></section>
+{cta_band("../", "Have an engineering challenge?", "Start with a short description of the product and the result you need.")}
+'''
+pages.append(page("about/", "About Linqore | Product and Electronics Engineering",
     AB["intro"], about, [crumbs_ld([("Home", ""), ("About", "about/")])], "about"))
 
 # ---------------------------------------------------------------- CONTACT
@@ -412,7 +451,7 @@ contact = phero("Contact", "Tell us about your project", A["request"]["sub"], [(
 </div></section>
 <section class="sec alt"><div class="wrap"><div class="sec-h c" data-rv><span class="kick">FAQ</span><h2>{e(A["faq"]["title"])}</h2></div>{faq_html(faq_items)}</div></section>'''
 pages.append(page("contact/", "Contact Linqore: Request a Quotation",
-    "Request a quotation from Linqore for product design, PCB and electronics engineering, embedded systems, IoT or software development.",
+    "Contact Linqore about product design, embedded systems solutions or PCB design.",
     contact, [crumbs_ld([("Home", ""), ("Contact", "contact/")]), faq_ld(faq_items)], "contact"))
 
 # ---------------------------------------------------------------- LEGAL
@@ -438,9 +477,9 @@ src = src.replace("script-src 'self'", f"script-src 'self' {_origin}").replace("
 # ---------------------------------------------------------------- web app manifest (Add to Home Screen)
 (ROOT / "site.webmanifest").write_text(json.dumps({
     "name": "Linqore", "short_name": "Linqore",
-    "description": "Engineering and software for connected products: embedded systems, IoT, web and mobile apps.",
+    "description": "Product design, embedded systems solutions and PCB design.",
     "start_url": "./", "scope": "./", "display": "standalone",
-    "background_color": "#0B1426", "theme_color": "#0B1426",
+    "background_color": "#F6F8FB", "theme_color": "#F6F8FB",
     "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}, indent=2) + "\n")
 
