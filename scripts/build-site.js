@@ -321,7 +321,7 @@ function buildPortfolio() {
     '<div class="portfolio-tool-grid">' + tools + '</div></div></section>' +
     ctaBand("Have a board or product to develop?", "Share your schematic, board layout, product concept or existing prototype and outline the outcome you need.", "../");
   renderPage("work/", "PCB Design Portfolio | IoT Hardware and 3D Board Layouts | Linqore",
-    "Explore Linqore PCB design examples, including an IoT-oriented controller, a battery carrier PCB and a microcontroller expansion board.",
+    "Explore Linqore PCB projects: a battery charging and 12 V / 3 A motor control board, an ESP32-based development board and a PIC18F development board.",
     body, [breadcrumbSchema(trail)], "work");
 }
 
