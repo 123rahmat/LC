@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /scripts/
-Sitemap: https://123rahmat.github.io/NX/sitemap.xml
