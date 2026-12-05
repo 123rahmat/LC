@@ -344,7 +344,19 @@ function buildPortfolio() {
 }
 
 function buildHome() {
-  const featured = DATA.portfolio.projects.find((p) => p.id === "esp32-development") || DATA.portfolio.projects[0];
+  const projects = DATA.portfolio.projects;
+  const first = projects[0];
+  const slides = projects.map((project,index) =>
+    '<div class="studio-board-slide' + (index === 0 ? ' is-active' : '') + '" data-project-slide aria-hidden="' + (index === 0 ? 'false' : 'true') + '">' +
+    '<div class="studio-board-image"><img src="' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight +
+    '" alt="' + escapeHtml(project.renderAlt) + '" ' + (index === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"') + ' decoding="async"></div>' +
+    '<figcaption><span><b>' + escapeHtml(project.title) + '</b><small>' + escapeHtml(project.category) + ' · 3D BOARD VIEW</small></span>' +
+    '<a href="work/#' + escapeHtml(project.id) + '">View project ' + ICON.arr + '</a></figcaption></div>'
+  ).join("");
+  const dots = projects.map((project,index) =>
+    '<button class="studio-view-dot" type="button" data-project-go="' + index + '" aria-label="Show project ' + (index+1) + ': ' + escapeHtml(project.title) +
+    '" aria-current="' + (index === 0 ? 'true' : 'false') + '"></button>'
+  ).join("");
   const steps = [
     ["01","Understand the brief","Clarify the product goal, use conditions, constraints and the result the design needs to achieve."],
     ["02","Define the scope","Agree the engineering disciplines, interfaces, milestones, responsibilities and handover files."],
@@ -361,77 +373,28 @@ function buildHome() {
   const body = [
     '<section class="studio-hero"><div class="wrap studio-hero-grid"><div class="studio-hero-copy"><span class="studio-kicker">LINQORE <i></i> PRODUCT ENGINEERING</span>',
     '<h1>Product engineering, from <em>concept to circuit board.</em></h1><p class="studio-hero-lead">We bring product design, embedded systems and PCB development into one coordinated workflow—so mechanical, electronic and firmware decisions are considered together.</p>',
-    '<div class="studio-actions"><a class="btn btn-p" href="contact/">Discuss a project '+ICON.arr+'</a><a class="studio-text-link" href="work/">Explore our work</a></div><div class="studio-hero-tags"><span>Product design</span><span>Embedded systems</span><span>PCB engineering</span></div>',
-    '</div><figure class="studio-hero-board"><div class="studio-board-topline"><span>SELECTED HARDWARE DESIGN</span><span>02 / 03</span></div><div class="studio-board-image"><img src="'+escapeHtml(featured.render)+'" width="'+featured.renderWidth+'" height="'+featured.renderHeight+'" alt="'+escapeHtml(featured.renderAlt)+'" fetchpriority="high" decoding="async"></div><figcaption><span><b>'+escapeHtml(featured.title)+'</b><small>3D board visualisation · PCB portfolio</small></span><a href="work/#'+escapeHtml(featured.id)+'">View project '+ICON.arr+'</a></figcaption></figure></div></section>',
+    '<div class="studio-actions"><a class="btn btn-p" href="contact/">Discuss a project '+ICON.arr+'</a><a class="studio-text-link" href="services/">Explore our capabilities</a></div><div class="studio-hero-tags"><span>Product design</span><span>Embedded systems</span><span>PCB engineering</span></div>',
+    '</div><figure class="studio-hero-board" data-project-carousel role="group" aria-roledescription="carousel" aria-label="Selected Linqore PCB designs"><div class="studio-board-topline"><span>SELECTED PCB DESIGNS</span><span data-project-count>01 / 0'+projects.length+'</span></div>',
+    '<div class="studio-board-stage">'+slides+'</div><div class="studio-view-controls"><div class="studio-view-dots">'+dots+'</div><div class="studio-view-arrows"><button class="studio-view-arrow" type="button" data-project-prev aria-label="Previous project">'+ICON.arr+'</button><button class="studio-view-arrow is-next" type="button" data-project-next aria-label="Next project">'+ICON.arr+'</button></div></div><span class="sr" data-project-status role="status" aria-live="polite"></span></figure></div></section>',
+
     '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>ENGINEERING CAPABILITIES</span><b>Product development</b><i></i><b>Embedded firmware</b><i></i><b>PCB design</b><i></i><b>Technical documentation</b></div></section>',
+
     '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">A CLEAR WORKFLOW</span><h2>Good engineering starts with a clear brief.</h2><p>Each project is shaped around its requirements. Scope, review points and final deliverables are agreed before work moves ahead.</p></div><div class="studio-process-grid">'+steps+'</div></div></section>',
+
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">WHAT WE DO</span><h2>Three connected engineering disciplines.</h2><p>Choose a focused service or bring the disciplines together around one product requirement.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">View services and deliverables '+ICON.arr+'</a></div></div></section>',
-    '<section class="studio-section studio-work"><div class="wrap"><div class="studio-section-head studio-section-head-row"><div><span class="studio-kicker">SELECTED PCB WORK</span><h2>Original board layouts and 3D views.</h2><p>Explore the current PCB portfolio, with original 2D layouts and matching 3D board visualisations.</p></div><a class="studio-text-link" href="work/">View all projects '+ICON.arr+'</a></div><div class="portfolio-preview-grid">'+portfolioPreviewCards()+'</div></div></section>',
+
     '<section class="studio-section studio-research"><div class="wrap"><div class="studio-section-head studio-section-head-row"><div><span class="studio-kicker">RESEARCH & ENGINEERING NOTES</span><h2>Understand the decisions behind the design.</h2><p>A technical library covering microcontrollers, embedded firmware, electronics and product development methods.</p></div><a class="studio-text-link" href="research/">Explore research and notes '+ICON.arr+'</a></div><div class="studio-note-grid">'+research+'</div><p class="studio-disclaimer">These are technical explanations and design considerations—not claims of completed experiments, certifications or measured product performance.</p></div></section>',
+
     '<section class="studio-section studio-about"><div class="wrap studio-about-panel"><div><span class="studio-kicker">ABOUT LINQORE</span><h2>Thoughtful design. Practical engineering. Clear handover.</h2></div><div><p>'+escapeHtml(DATA.about.intro)+'</p><p>We focus on making engineering decisions visible—from requirements and component choices to interfaces, board layout and documentation.</p><a class="studio-text-link" href="about/">Learn more about Linqore '+ICON.arr+'</a></div></div></section>',
+
     '<section class="studio-section studio-faq"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">BEFORE YOU START</span><h2>Common project questions.</h2></div>'+faq(DATA.faq.items.slice(0,6).map(item=>[item.q,item.a]))+'</div></section>',
-    '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product or electronics challenge?</h2><p>Share what you are working on, what already exists and the result you need. We can discuss a practical next step.</p></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
+
+    '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product or electronics challenge?</h2><p>Share what you are working on, what already exists and the result you need. We can discuss a practical next step.</p></div><div class="studio-cta-actions"><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a><a class="studio-text-link" href="work/">View the full portfolio '+ICON.arr+'</a></div></div></section>'
   ].join("\n");
   renderPage("", "Linqore | Product Design, Embedded Systems and PCB Engineering",
     "Linqore brings product design, embedded systems and PCB engineering together for practical hardware development.",
     body, [ORG, {"@context":"https://schema.org","@type":"WebSite","name":"Linqore","url":BASE}], "home");
 }
-function buildServicesOverview() {
-  const cards = SERVICES.map((service) => {
-    const item = contentServices.find((entry) => service.slug === serviceLinks.get(entry.t));
-    return '<a class="service-overview-card" href="../' + service.slug + '/"><span class="ico-b">' +
-      ICON[service.icon] + "</span><h3>" + escapeHtml(service.nav) + "</h3><p>" +
-      escapeHtml(item.d) + '</p><span class="text-link">View service details ' + ICON.arr + "</span></a>";
-  }).join("");
-  const process = DATA.pipeline.map((step, index) =>
-    '<div class="step"><div class="n">' + [ICON.layers, ICON.chip, ICON.board][index] +
-    "</div><small>STEP 0" + (index + 1) + "</small><h3>" + escapeHtml(step.t) +
-    "</h3><p>" + escapeHtml(step.d) + '</p><span class="m">' + escapeHtml(step.m) + "</span></div>"
-  ).join("");
-  const body = pageHero("Services", "Three focused engineering services", DATA.services.sub,
-    [["Home", ""], ["Services", "services/"]], "services") +
-    '<section class="sec"><div class="wrap"><div class="sec-h"><span class="kick">Our services</span><h2>Choose the support your product needs.</h2></div>' +
-    '<div class="service-overview-grid">' + cards + "</div></div></section>" +
-    '<section class="sec sec-soft" id="process"><div class="wrap"><div class="sec-h"><span class="kick">Our process</span><h2>A clear path from requirements to prototype.</h2></div>' +
-    '<div class="process">' + process + "</div></div></section>" +
-    ctaBand("Ready to scope your project?", "Tell us what you're building and the engineering support you need. We'll propose a clear path forward.", "../");
-  renderPage("services/", "Our Services | Product Design, Embedded Systems and PCB Design | Linqore",
-    "Three focused engineering services from Linqore: product design, embedded systems solutions and PCB design.",
-    body, [breadcrumbSchema([["Home", ""], ["Services", "services/"]])], "services");
-}
-
-function buildServicePages() {
-  SERVICES.forEach((service) => {
-    const trail = [["Home", ""], ["Services", "services/"], [service.nav, service.slug + "/"]];
-    const details = service.build.map(([heading, text]) =>
-      '<article><span class="check">' + ICON.check + '</span><div><h3>' + escapeHtml(heading) +
-      "</h3><p>" + escapeHtml(text) + "</p></div></article>"
-    ).join("");
-    const body = pageHero(service.nav, service.h1, service.intro, trail, service.slug) +
-      '<section class="sec detail-section"><div class="wrap detail-grid"><div class="detail-main">' +
-      '<span class="kick">What this service includes</span><h2>' + escapeHtml(service.nav) + " for your product.</h2>" +
-      '<div class="detail-list">' + details + "</div></div><aside class=\"detail-aside\">" +
-      '<div class="aside-card"><span class="kick">Tools and technologies</span>' + tags(service.tech) + "</div>" +
-      '<div class="aside-card aside-cta"><span class="kick">Have a requirement?</span><h3>Let\'s discuss the details.</h3>' +
-      '<p>Share your product requirements and we can define a suitable scope.</p>' +
-      '<a class="btn btn-p" href="../contact/?service=' + encodeURIComponent(service.nav) + '">Discuss this service ' + ICON.arr + "</a></div>" +
-      "</aside></div></section>" +
-      '<section class="sec sec-soft faq-section"><div class="wrap"><div class="sec-h"><span class="kick">Project questions</span><h2>Before we begin.</h2></div>' +
-      faq(service.faq) + "</div></section>" +
-      ctaBand("Ready to move your project forward?", "Tell us what you're building and where you are in the process. We'll respond with clear next steps.", "../");
-
-    const serviceSchema = {
-      "@context": "https://schema.org", "@type": "Service",
-      "name": service.nav, "serviceType": service.nav, "description": service.desc,
-      "provider": { "@id": BASE + "#org", "@type": "ProfessionalService", "name": "Linqore", "url": BASE },
-      "areaServed": { "@type": "Country", "name": "Pakistan" },
-      "url": BASE + service.slug + "/"
-    };
-    renderPage(service.slug + "/", service.title, service.desc, body,
-      [serviceSchema, faqSchema(service.faq), breadcrumbSchema(trail)], service.slug);
-  });
-}
-
 function buildResearch() {
   const notes = DATA.research.notes.map((note,index) =>
     '<article class="research-entry" id="'+escapeHtml(note.id)+'"><div class="research-entry-meta"><span>'+escapeHtml(note.kind)+'</span><span>NOTE 0'+(index+1)+'</span></div><h2>'+escapeHtml(note.title)+'</h2><p class="research-summary">'+escapeHtml(note.summary)+'</p><div class="research-body">'+
