@@ -621,9 +621,9 @@
         "number": "03",
         "title": "Health Monitoring System",
         "category": "SENSOR-BASED MONITORING",
-        "tagline": "Real-time patient monitoring with blood pressure, heart rate, SpO₂, GSM and GPS.",
-        "summary": "The system measures blood pressure, heart rate and blood oxygen saturation, obtains the patient's GPS location and uses GSM to send the latest monitoring information to a hospital or nominated family contacts.",
-        "overview": "Blood-pressure, heart-rate and blood-oxygen sensors provide patient readings to an embedded controller. A GPS module obtains the patient's location when a valid signal is available. The controller prepares the latest readings and location information, then uses a GSM module to send them to a configured hospital or nominated family contacts.",
+        "tagline": "An engineering monitoring concept using blood-pressure, heart-rate and SpO₂ sensors with GSM and GPS communication.",
+        "summary": "The system concept collects blood-pressure, heart-rate and blood-oxygen readings, obtains GPS location when available and uses GSM to send the information to configured contacts. It is not a clinically validated medical device.",
+        "overview": "This engineering concept combines blood-pressure, heart-rate and blood-oxygen sensors with an embedded controller. A GPS module obtains location when a valid signal is available. The controller prepares the latest available readings and location information, then uses a GSM module to send them to configured hospital or family contacts. It illustrates an embedded monitoring and communication architecture, not a clinically validated medical service.",
         "focus": [
           "Blood-pressure measurement using the selected pressure sensor",
           "Heart-rate measurement",
