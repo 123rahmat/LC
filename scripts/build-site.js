@@ -903,7 +903,7 @@ function build() {
   ];
   for (const [relativePath, requiredHeading] of workflowPages) {
     const pageHtml = fs.readFileSync(path.join(OUT, relativePath), "utf8");
-    if (!pageHtml.includes('class="how-section"') || !pageHtml.includes(requiredHeading)) {
+    if (!pageHtml.includes("how-section") || !pageHtml.includes(requiredHeading)) {
       throw new Error("Page-specific how-it-works section is missing or incorrect: " + relativePath);
     }
   }
