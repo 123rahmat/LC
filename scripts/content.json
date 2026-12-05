@@ -332,8 +332,8 @@
           "12 V / 3 A motor-control section",
           "2D PCB layout and 3D board visualisation"
         ],
-        "layout": "assets/portfolio/battery-board-2d.webp",
-        "render": "assets/portfolio/battery-board-3d.webp",
+        "layout": "assets/portfolio/battery-board-2d.png",
+        "render": "assets/portfolio/battery-board-3d.png",
         "layoutAlt": "2D PCB layout for the battery charging and 12 volt 3 amp motor control board, showing battery-holder outlines and the electronics section.",
         "renderAlt": "3D visualisation of the battery charging and 12 volt 3 amp motor control PCB, with three battery holders and the control electronics."
       },
@@ -348,8 +348,8 @@
           "USB-C connection and tactile controls",
           "Expansion headers for external connections"
         ],
-        "layout": "assets/portfolio/compact-controller-2d.webp",
-        "render": "assets/portfolio/compact-controller-3d.webp",
+        "layout": "assets/portfolio/compact-controller-2d.png",
+        "render": "assets/portfolio/compact-controller-3d.png",
         "layoutAlt": "2D PCB layout of an ESP32-based development board with antenna area, USB-C connection, buttons and expansion header.",
         "renderAlt": "3D visualisation of the ESP32 development board, showing its antenna module, USB-C connector, buttons and header."
       },
@@ -364,8 +364,8 @@
           "Side headers and I/O access",
           "USB-C, reset and supporting circuitry"
         ],
-        "layout": "assets/portfolio/expansion-board-2d.webp",
-        "render": "assets/portfolio/expansion-board-3d.webp",
+        "layout": "assets/portfolio/expansion-board-2d.png",
+        "render": "assets/portfolio/expansion-board-3d.png",
         "layoutAlt": "2D PCB layout of a PIC18F development board with central controller, side headers, USB-C and reset circuit.",
         "renderAlt": "3D visualisation of the PIC18F development board with central controller footprint, long side headers, reset control and USB-C connector."
       }

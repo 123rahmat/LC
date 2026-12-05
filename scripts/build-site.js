@@ -26,7 +26,7 @@ const read = (relativePath) => fs.readFileSync(path.join(ROOT, relativePath));
 const version = (relativePath) => crypto.createHash("sha256").update(read(relativePath)).digest("hex").slice(0, 10);
 const V = Object.fromEntries([
   "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
-  "assets/apple-touch-icon.png", "assets/favicon-32.png"
+  "assets/apple-touch-icon.png", "assets/favicon-32.png", "assets/favicon-16.png", "assets/favicon-48.png"
 ].map((file) => [file, version(file)]));
 
 const CSP = [
@@ -230,7 +230,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">',
     '<meta name="referrer" content="strict-origin-when-cross-origin">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-    "<title>" + escapeHtml(title) + "</title>",
+    "<title>Linqore</title>",
     '<meta name="description" content="' + escapeHtml(description) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<meta name="theme-color" content="#0b1d33">',
@@ -239,6 +239,9 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<meta property="og:title" content="' + escapeHtml(title) + '"><meta property="og:description" content="' + escapeHtml(description) + '">',
     '<meta property="og:url" content="' + canonical + '"><meta property="og:image" content="' + BASE + 'og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + escapeHtml(title) + '"><meta name="twitter:description" content="' + escapeHtml(description) + '"><meta name="twitter:image" content="' + BASE + 'og-image.png">',
+    '<link rel="icon" href="' + rel + 'assets/favicon-32.png?v=' + V["assets/favicon-32.png"] + '" sizes="32x32" type="image/png">',
+    '<link rel="icon" href="' + rel + 'assets/favicon-16.png?v=' + V["assets/favicon-16.png"] + '" sizes="16x16" type="image/png">',
+    '<link rel="icon" href="' + rel + 'assets/favicon-48.png?v=' + V["assets/favicon-48.png"] + '" sizes="48x48" type="image/png">',
     '<link rel="icon" href="' + rel + FAVICON + '" sizes="any" type="image/svg+xml">',
     '<link rel="manifest" href="' + rel + 'site.webmanifest">',
     '<link rel="apple-touch-icon" href="' + rel + 'assets/apple-touch-icon.png?v=' + V["assets/apple-touch-icon.png"] + '">',
@@ -617,9 +620,9 @@ function build() {
     "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
     "services/index.html", "work/index.html", "about/index.html", "contact/index.html",
-    "assets/portfolio/battery-board-2d.webp", "assets/portfolio/battery-board-3d.webp",
-    "assets/portfolio/compact-controller-2d.webp", "assets/portfolio/compact-controller-3d.webp",
-    "assets/portfolio/expansion-board-2d.webp", "assets/portfolio/expansion-board-3d.webp",
+    "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
+    "assets/portfolio/compact-controller-2d.png", "assets/portfolio/compact-controller-3d.png",
+    "assets/portfolio/expansion-board-2d.png", "assets/portfolio/expansion-board-3d.png",
     "privacy/index.html", "terms/index.html"
   ];
   for (const file of required) {
