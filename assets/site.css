@@ -552,6 +552,7 @@ svg.arr{width:1em;height:1em;flex:none}
   .system-flow-track,.system-architecture-track{grid-template-columns:1fr}
   .system-flow-step,.system-flow-step+.system-flow-step,.architecture-node,.architecture-node+.architecture-node{padding-left:0;border-left:0}
   .system-flow-step+.system-flow-step{border-top:1px solid var(--line-strong);margin-top:12px}
+  .architecture-node+.architecture-node{border-top:1px solid var(--line-strong)}
   .system-two-col,.portfolio-project-media,.fgrid,.detail-aside{grid-template-columns:1fr}
   .f.full{grid-column:auto}
   .form .row .btn{width:100%}
