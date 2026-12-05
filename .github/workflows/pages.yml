@@ -33,6 +33,7 @@ jobs:
       - name: Security checks
         run: |
           set -euo pipefail
+          python3 scripts/build_site.py
           fail=0
           # Every page must carry the strict Content-Security-Policy.
           for f in $(find . -name '*.html' -not -path './.git/*'); do
