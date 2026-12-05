@@ -10,7 +10,7 @@ A focused engineering-company website for physical products.
 
 The website is not presented as a general IT or software agency. It does not advertise web development, mobile apps, cloud dashboards or unrelated software services.
 
-Live: https://123rahmat.github.io/NX/ (GitHub Pages). Cloudflare Worker: `nx`.
+Live: https://123rahmat.github.io/LC/ (GitHub Pages). Cloudflare Worker: `nx`.
 
 ## One source of truth
 
