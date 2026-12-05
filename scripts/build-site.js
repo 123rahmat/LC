@@ -281,17 +281,28 @@ function ctaBand(title, description, prefix = "") {
 }
 
 function buildHome() {
-  const pipeline = DATA.pipeline;
   const stageIcons = [ICON.layers, ICON.chip, ICON.board];
-  const stages = pipeline.map((step, index) =>
-    '<div class="cy-st s' + (index + 1) + '"><span class="cy-ic">' + stageIcons[index] +
-    '</span><span class="cy-tx"><small>0' + (index + 1) + "</small><b>" + escapeHtml(step.t) +
-    "</b><em>" + escapeHtml(step.m.split(" · ")[0]) + "</em></span></div>"
+  const circuitNodes = [
+    { slug: "product-design", title: "Product design", sub: "Concept · CAD" },
+    { slug: "embedded-systems", title: "Embedded systems", sub: "Firmware · Control" },
+    { slug: "pcb-design", title: "PCB design", sub: "Circuits · Layout" }
+  ];
+  const stages = circuitNodes.map((node, index) =>
+    '<a class="cy-st s' + (index + 1) + '" href="' + node.slug + '/" aria-label="Explore ' + node.title + '">' +
+    '<span class="cy-ic">' + stageIcons[index] + '</span>' +
+    '<span class="cy-tx"><small>0' + (index + 1) + '</small><b>' + node.title +
+    '</b><em>' + node.sub + '</em></span><span class="cy-node-arrow" aria-hidden="true">↗</span></a>'
   ).join("");
-  const cycle = '<figure class="cycle" aria-label="Product design, embedded systems solutions and PCB design">' +
-    '<svg class="cy-ring" viewBox="0 0 400 400" aria-hidden="true"><circle class="trk" cx="200" cy="200" r="130"/><circle class="flw" cx="200" cy="200" r="130"/><circle class="in" cx="200" cy="200" r="84"/></svg>' +
-    '<div class="cy-orbit" aria-hidden="true"><span></span></div><div class="cy-hub"><span class="cy-logo">' + MARK + "</span></div>" +
-    stages + '<figcaption class="sr">Product requirements, product structure, embedded firmware, electronics and PCB design are considered together.</figcaption></figure>';
+  const cycle = '<figure class="cycle" aria-label="Linqore connects three engineering services around one product: product design, embedded systems and PCB design">' +
+    '<svg class="cy-circuit" viewBox="0 0 400 400" role="img" aria-label="Three circuit branches connect the central Linqore controller to product design, embedded systems and PCB design">' +
+    '<circle class="cy-board-ring" cx="200" cy="200" r="158"/>' +
+    '<path class="cy-trace" d="M200 133 V105 M166 226 L119 273 H87 V294 M234 226 L281 273 H313 V294"/>' +
+    '<path class="cy-trace cy-trace-inner" d="M200 143 V120 M156 218 L105 269 M244 218 L295 269"/>' +
+    '<circle class="cy-pad" cx="200" cy="105" r="5"/><circle class="cy-pad" cx="87" cy="294" r="5"/><circle class="cy-pad" cx="313" cy="294" r="5"/>' +
+    '<circle class="cy-via" cx="200" cy="200" r="68"/><circle class="cy-via" cx="200" cy="200" r="56"/>' +
+    '<path class="cy-pin" d="M200 132v-14 M200 282v-14 M132 200h-14 M282 200h-14 M152 152l-10-10 M248 152l10-10 M152 248l-10 10 M248 248l10 10"/>' +
+    '</svg><div class="cy-hub"><span class="cy-logo">' + MARK + '</span><b>LINQORE</b><small>PRODUCT ENGINEERING</small></div>' +
+    stages + '<figcaption class="sr">Three linked engineering branches: product design and development, embedded systems solutions, and PCB design and electronics.</figcaption></figure>';
 
   const cards = contentServices.map((service, index) => {
     const key = ["product-design", "embedded-systems", "pcb-design"][index];
