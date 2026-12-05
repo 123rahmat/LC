@@ -681,3 +681,80 @@ body{color:var(--text);background:#fff;line-height:1.68}
  .research-entry{padding:20px}.research-entry h2{font-size:25px}.studio-cta{padding:48px 0}
 }
 @media(prefers-reduced-motion:reduce){.studio-text-link svg,.studio-service-card,.studio-note-card{transition:none}}
+
+
+
+/* Independent engineering image showcase */
+.studio-board-stage{position:relative;min-height:410px;background:#081a2d}
+.studio-board-slide{display:none;min-width:0;animation:studioSlideIn .36s ease both}
+.studio-board-slide.is-active{display:block}
+@keyframes studioSlideIn{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.studio-board-image{position:relative;display:grid;place-items:center;height:350px;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,rgba(52,108,157,.24),transparent 62%),linear-gradient(145deg,#0b223b,#061321)}
+.studio-board-image:before{position:absolute;inset:0;content:"";background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px}
+.studio-board-image img{position:relative;display:block;width:100%;height:100%;padding:20px;object-fit:contain;object-position:center}
+.studio-board-image.is-reference-photo img{padding:0;object-fit:cover}
+.studio-board-image.is-board-render img{padding:clamp(20px,4vw,48px);object-fit:contain}
+.studio-board-caption{display:flex;justify-content:space-between;align-items:end;gap:16px;min-height:112px;padding:19px 20px;border-top:1px solid rgba(255,255,255,.12);background:#0b2036;color:#fff}
+.studio-board-eyebrow{display:block;margin-bottom:7px;color:#99c6eb;font:500 9px/1.4 var(--mono);letter-spacing:.12em}
+.studio-board-caption h3{margin:0 0 6px;color:#fff;font-size:18px;line-height:1.2;letter-spacing:-.025em}
+.studio-board-caption p{max-width:390px;color:#b8c7d5;font-size:11px;line-height:1.55}
+.studio-board-links{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+.studio-board-links>a{display:inline-flex;align-items:center;gap:7px;color:#d2e8fa;font-size:11px;font-weight:650;text-decoration:none}
+.studio-board-links>a svg{width:14px;height:14px}
+.studio-board-links small{color:#9eafbf;font-size:9px;text-align:right}
+.studio-board-links small a{color:#d2e8fa;text-decoration:underline;text-underline-offset:2px}
+.studio-view-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 17px;background:#071827;border-top:1px solid rgba(255,255,255,.1)}
+.studio-view-dots{display:flex;align-items:center;gap:7px}
+.studio-view-dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#526a80;cursor:pointer;transition:width .2s ease,background .2s ease}
+.studio-view-dot[aria-current=true]{width:22px;border-radius:8px;background:#91bee6}
+.studio-view-arrows{display:flex;gap:7px}
+.studio-view-arrow{display:grid;place-items:center;width:31px;height:31px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.studio-view-arrow:hover{background:rgba(255,255,255,.12)}
+.studio-view-arrow svg{width:14px;height:14px}
+.studio-view-arrow.is-next svg{transform:rotate(180deg)}
+.studio-showcase-note{margin:0;padding:0 17px 13px;background:#071827;color:#8ea1b3;font-size:9px;line-height:1.5}
+
+/* Portfolio callout stays separate from the project gallery */
+.studio-work-link{padding-top:28px}
+.studio-work-link-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:clamp(26px,4vw,42px);border:1px solid var(--line);border-radius:10px;background:#f4f7fa}
+.studio-work-link-inner>div{max-width:690px}
+.studio-work-link-inner h2{margin:13px 0 9px;font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.04em}
+.studio-work-link-inner p{color:#617287;font-size:13px;line-height:1.75}
+.studio-work-link-inner>.btn{flex:none}
+
+/* Clearly credited reference photos on service routes */
+.service-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.service-overview-card{overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--sh-1)}
+.service-overview-photo{position:relative;overflow:hidden;margin:0;aspect-ratio:16/10;background:#eaf0f5}
+.service-overview-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.service-overview-photo figcaption{position:absolute;right:0;bottom:0;left:0;padding:24px 12px 9px;background:linear-gradient(transparent,rgba(6,19,33,.8));color:#e6edf4;font-size:9px}
+.service-overview-photo figcaption a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.service-overview-copy{padding:20px}
+.service-overview-copy h3{margin:13px 0 8px;font-size:18px}
+.service-overview-copy p{color:#617287;font-size:12px;line-height:1.75}
+.service-overview-copy .text-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:11px;font-weight:650;text-decoration:none}
+.service-reference-image{overflow:hidden;margin:0 0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--sh-1)}
+.service-reference-image img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.service-reference-image figcaption{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;color:#77869a;font-size:9px;line-height:1.5}
+.service-reference-image figcaption a{color:var(--blue);text-decoration:none}
+.studio-service-card .studio-service-art{overflow:hidden}
+@media(max-width:1000px){
+ .studio-board-stage{min-height:350px}.studio-board-image{height:290px}
+ .service-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .service-overview-card:last-child{grid-column:1/-1;max-width:calc(50% - 9px);justify-self:center;width:100%}
+}
+@media(max-width:760px){
+ .studio-board-caption{align-items:flex-start;flex-direction:column;min-height:0}
+ .studio-board-links{align-items:flex-start}.studio-board-links small{text-align:left}
+ .studio-work-link-inner{align-items:flex-start;flex-direction:column}
+ .studio-board-stage{min-height:300px}.studio-board-image{height:250px}
+ .research-body{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .studio-board-caption h3{font-size:16px}
+ .studio-board-stage{min-height:250px}.studio-board-image{height:205px}
+ .service-overview-grid{grid-template-columns:1fr}
+ .service-overview-card:last-child{grid-column:auto;max-width:none}
+ .service-reference-image figcaption{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.studio-board-slide{animation:none}.studio-view-dot{transition:none}}
