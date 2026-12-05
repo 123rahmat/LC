@@ -502,44 +502,36 @@
         ],
         "workflow": [
           {
-            "icon": "sensor",
             "title": "Measure",
             "description": "Sensors collect the solar-installation measurements used by the model."
           },
           {
-            "icon": "chip",
             "title": "Process",
             "description": "The embedded controller reads and prepares the incoming sensor data."
           },
           {
-            "icon": "math",
             "title": "Evaluate",
             "description": "The mathematical model evaluates operating behaviour and identifies abnormal conditions."
           },
           {
-            "icon": "wifi",
             "title": "Publish",
             "description": "Wi-Fi carries measurements and fault status to the monitoring endpoint over MQTT."
           }
         ],
         "architecture": [
           {
-            "icon": "sensor",
             "title": "Sensor inputs",
             "detail": "Solar-system measurements"
           },
           {
-            "icon": "chip",
             "title": "Embedded controller",
             "detail": "Readings and signal processing"
           },
           {
-            "icon": "math",
             "title": "Mathematical model",
             "detail": "Operating-state evaluation"
           },
           {
-            "icon": "wifi",
             "title": "Wi-Fi · MQTT",
             "detail": "Telemetry and fault messages"
           }
@@ -568,44 +560,36 @@
         ],
         "workflow": [
           {
-            "icon": "users",
             "title": "Register employees",
             "description": "Create and maintain the employee records used by the attendance system."
           },
           {
-            "icon": "clipboard-check",
             "title": "Capture attendance",
             "description": "Capture an attendance event and associate it with the relevant employee."
           },
           {
-            "icon": "clock",
             "title": "Prepare the record",
             "description": "Add the event time and employee information to the attendance record."
           },
           {
-            "icon": "database",
             "title": "Send via HTTP",
             "description": "Transfer the attendance record to the central database over HTTP."
           }
         ],
         "architecture": [
           {
-            "icon": "users",
             "title": "Employee records",
             "detail": "Employee identity and details"
           },
           {
-            "icon": "clipboard-check",
             "title": "Attendance terminal",
             "detail": "Capture employee attendance"
           },
           {
-            "icon": "globe",
             "title": "HTTP request",
             "detail": "Submit the attendance event"
           },
           {
-            "icon": "database",
             "title": "Central database",
             "detail": "Store and retrieve records"
           }
@@ -636,22 +620,18 @@
         ],
         "workflow": [
           {
-            "icon": "heart-pulse",
             "title": "Measure vital signs",
             "description": "Sensors acquire blood pressure, heart rate and SpO₂ readings."
           },
           {
-            "icon": "map-pin",
             "title": "Obtain location",
             "description": "The GPS module obtains the patient's location when a valid fix is available."
           },
           {
-            "icon": "cpu",
             "title": "Prepare information",
             "description": "The controller combines the latest available readings with location information."
           },
           {
-            "icon": "radio-tower",
             "title": "Send to contacts",
             "description": "The GSM module sends the monitoring information to the configured hospital or family contacts."
           }
@@ -659,22 +639,18 @@
         "safetyNote": "This is an engineering monitoring system, not a clinically validated medical device. Its readings must not be relied on for diagnosis or treatment. Clinical accuracy, electrical safety and regulatory compliance require appropriate independent validation before medical use.",
         "architecture": [
           {
-            "icon": "heart-pulse",
             "title": "Vital sensors",
             "detail": "Blood pressure · Heart rate · SpO₂"
           },
           {
-            "icon": "cpu",
             "title": "Embedded controller",
             "detail": "Collect and prepare readings"
           },
           {
-            "icon": "map-pin",
             "title": "GPS location",
             "detail": "Patient location when available"
           },
           {
-            "icon": "radio-tower",
             "title": "GSM communication",
             "detail": "Hospital and family contacts"
           }
