@@ -23,27 +23,27 @@
   },
   "pipeline": [
     {
-      "t": "Simulation",
-      "d": "Model the system and test the control logic on a computer before any hardware is bought.",
-      "m": "MATLAB/Simulink · Proteus",
+      "t": "Product definition",
+      "d": "Clarify requirements, feasibility and the mechanical, electronic and software architecture before detailed design begins.",
+      "m": "Requirements · Product concept · System architecture",
       "wave": true
     },
     {
-      "t": "Embedded system",
-      "d": "Build and program the device: sensors, control logic, alerts and low power use on the board.",
-      "m": "ESP32 · STM32 · Arduino",
+      "t": "Electronics and PCB",
+      "d": "Develop the circuit, select components and design the board around power, signals, enclosure and manufacturing constraints.",
+      "m": "Schematics · KiCad · PCB layout",
       "wave": false
     },
     {
-      "t": "IoT connectivity",
-      "d": "Connect devices securely to the cloud, sending data up and commands and updates back down.",
-      "m": "Wi-Fi · GSM · Bluetooth · MQTT",
+      "t": "Embedded firmware",
+      "d": "Build the device software for sensing, control, communication, power management and safe fault handling.",
+      "m": "ESP32 · STM32 · C / C++",
       "wave": false
     },
     {
-      "t": "Database & dashboards",
-      "d": "Device data is stored in a cloud database and shown on live dashboards with history, reports and alerts for your team.",
-      "m": "Cloud database · Dashboards",
+      "t": "Integration and validation",
+      "d": "Bring hardware, firmware, apps and cloud services together, then test the prototype and document the handover.",
+      "m": "IoT · Apps · Prototype testing",
       "wave": false
     }
   ],
