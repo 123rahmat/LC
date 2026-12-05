@@ -492,7 +492,7 @@ svg.arr{width:1em;height:1em;flex:none}
 .cta-band .btn-l:hover{background:var(--sky);border-color:var(--sky);color:var(--navy-900)}
 
 /* ---------- Footer ---------- */
-.ftr{padding:72px 0 26px;background:#050d17;color:rgba(255,255,255,.74);border-top:1px solid rgba(255,255,255,.1)}
+.ftr{padding:72px 0 26px;background:var(--navy-950);color:rgba(255,255,255,.74);border-top:1px solid rgba(255,255,255,.1)}
 .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
 .ftr .brand img{height:34px}
 .ftr p{max-width:330px;margin-top:18px;color:rgba(255,255,255,.7);font-size:15px;line-height:1.75}
