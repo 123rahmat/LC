@@ -257,6 +257,67 @@
         "items": [
           "SOLIDWORKS"
         ]
+      },
+      {
+        "title": "Beginner platforms",
+        "description": "Quick to prototype, with C++ and ready-made libraries.",
+        "items": [
+          "Arduino (AVR)",
+          "Raspberry Pi Pico (RP2040)"
+        ]
+      },
+      {
+        "title": "Intermediate platforms",
+        "description": "C firmware with vendor drivers: timers, ADC, I2C, SPI and USB.",
+        "items": [
+          "STM8",
+          "STM32 with STM32CubeIDE",
+          "ESP32 with ESP-IDF",
+          "PIC18F"
+        ]
+      },
+      {
+        "title": "Advanced platforms",
+        "description": "RTOS threads, devicetree configuration and low-power wireless.",
+        "items": [
+          "Nordic nRF52 and nRF53",
+          "nRF Connect SDK",
+          "Zephyr RTOS"
+        ]
+      },
+      {
+        "title": "Expert firmware",
+        "description": "Production-grade firmware and power-stage control.",
+        "items": [
+          "Register-level drivers",
+          "DMA",
+          "Bootloaders and firmware updates",
+          "Motor control",
+          "Power optimisation"
+        ]
+      },
+      {
+        "title": "Other controllers",
+        "description": "Further microcontroller families that suit different product needs.",
+        "items": [
+          "Microchip SAMD",
+          "TI MSP430 and C2000",
+          "NXP LPC and i.MX RT",
+          "Renesas RA",
+          "Silicon Labs EFR32",
+          "Infineon PSoC",
+          "Raspberry Pi RP2350"
+        ]
+      },
+      {
+        "title": "C and C++",
+        "description": "C for drivers, registers and tight timing. C++ for structured, reusable firmware.",
+        "items": [
+          "C",
+          "C++",
+          "MicroPython",
+          "Rust"
+        ]
       }
     ],
     "projects": [
