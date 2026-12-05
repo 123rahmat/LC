@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Build one clean, complete static website for Cloudflare Workers or GitHub Pages.
+# Generate and validate the single static-site output directory using Node.js.
 set -euo pipefail
-python3 scripts/build_site.py
+node --check scripts/build-site.js
+node scripts/build-site.js
 
 required=(
   index.html 404.html robots.txt sitemap.xml site.webmanifest og-image.png _headers
@@ -17,5 +18,5 @@ for item in "${required[@]}"; do
   fi
 done
 
-echo "Prepared the complete public site:"
+echo "Prepared the complete JavaScript-built public site:"
 find public -type f | sort
