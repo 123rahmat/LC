@@ -25,7 +25,7 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
 const read = (relativePath) => fs.readFileSync(path.join(ROOT, relativePath));
 const version = (relativePath) => crypto.createHash("sha256").update(read(relativePath)).digest("hex").slice(0, 10);
 const V = Object.fromEntries([
-  "assets/site.css", "assets/site.js", "assets/logo.svg",
+  "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
   "assets/apple-touch-icon.png", "assets/favicon-32.png"
 ].map((file) => [file, version(file)]));
 
@@ -61,7 +61,7 @@ const ICON = {
 const WAICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.7 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>';
 
 const MARK = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="#245b91" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20.5" y="20.5" width="23" height="23" rx="6.5" transform="rotate(45 32 32)"/><path d="M32 14V8.6M50 32h5.4M32 50v5.4M14 32H8.6"/></g><circle cx="32" cy="32" r="5" fill="#245b91"/><circle cx="32" cy="6.4" r="3.4" fill="#245b91"/><circle cx="57.6" cy="32" r="3.4" fill="#245b91"/><circle cx="32" cy="57.6" r="3.4" fill="#245b91"/><circle cx="6.4" cy="32" r="3.4" fill="#245b91"/></svg>';
-const FAVICON = "assets/favicon-32.png?v=" + V["assets/favicon-32.png"];
+const FAVICON = "assets/brand-mark.svg?v=" + V["assets/brand-mark.svg"];
 
 const SERVICES = [
   {
@@ -132,13 +132,13 @@ const serviceLinks = new Map(contentServices.map((service, index) => [service.t,
 
 function svgArt(kind) {
   const arts = {
-    "product-design": '<g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m160 35 82 45v90l-82 45-82-45V80z"/><path d="m78 80 82 47 82-47M160 127v88" stroke="#245b91"/><path d="m118 56 82 46M118 146l82 46" stroke-dasharray="5 6"/></g>',
-    "pcb-design": '<g stroke="currentColor" stroke-width="1.7"><rect x="66" y="42" width="188" height="156" rx="12"/><rect x="135" y="88" width="50" height="50" rx="6" stroke="#245b91"/><path d="M135 100H105V75H86M185 100h32V75h15M135 126h-28v34H86M185 126h28v34h25M160 88V65M160 138v34" fill="none" stroke="#245b91"/><circle cx="86" cy="75" r="4"/><circle cx="232" cy="75" r="4"/><circle cx="86" cy="160" r="4"/><circle cx="240" cy="160" r="4"/></g>',
-    "embedded-systems": '<g stroke="currentColor" stroke-width="1.7"><rect x="100" y="55" width="120" height="120" rx="12"/><rect x="132" y="87" width="56" height="56" rx="5" stroke="#245b91"/><path d="M120 55V35M140 55V35M160 55V35M180 55V35M200 55V35M120 175v20M140 175v20M160 175v20M180 175v20M200 175v20M100 75H80M100 95H80M100 115H80M100 135H80M220 75h20M220 95h20M220 115h20M220 135h20" stroke="#245b91"/><circle cx="160" cy="115" r="7" fill="#245b91"/></g>',
-    services: '<g stroke="currentColor" stroke-width="1.6"><rect x="20" y="30" width="120" height="80" rx="10"/><rect x="180" y="30" width="120" height="80" rx="10"/><rect x="100" y="140" width="120" height="80" rx="10" stroke="#245b91"/><path d="M80 110v30h40M240 110v30h-40" stroke="#245b91" stroke-dasharray="5 6"/></g>',
-    about: '<g stroke="currentColor" stroke-width="1.6"><circle cx="160" cy="120" r="80"/><circle cx="160" cy="120" r="50" stroke="#245b91"/><circle cx="160" cy="120" r="8" fill="#245b91"/><circle cx="240" cy="120" r="6" fill="currentColor"/><circle cx="104" cy="64" r="6" fill="currentColor"/><circle cx="110" cy="166" r="6" fill="currentColor"/></g>',
-    contact: '<g stroke="currentColor" stroke-width="1.6"><rect x="40" y="60" width="240" height="140" rx="14"/><path d="m44 66 116 80 116-80" stroke="#245b91"/></g>',
-    legal: '<g stroke="currentColor" stroke-width="1.6"><path d="M160 30 90 58v56c0 44 30 76 70 92 40-16 70-48 70-92V58z"/><path d="m130 118 22 22 40-44" stroke="#245b91" stroke-width="2.4"/></g>'
+    "product-design": '<g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m160 35 82 45v90l-82 45-82-45V80z"/><path d="m78 80 82 47 82-47M160 127v88" stroke="#0b1d33"/><path d="m118 56 82 46M118 146l82 46" stroke-dasharray="5 6"/></g>',
+    "pcb-design": '<g stroke="currentColor" stroke-width="1.7"><rect x="66" y="42" width="188" height="156" rx="12"/><rect x="135" y="88" width="50" height="50" rx="6" stroke="#0b1d33"/><path d="M135 100H105V75H86M185 100h32V75h15M135 126h-28v34H86M185 126h28v34h25M160 88V65M160 138v34" fill="none" stroke="#0b1d33"/><circle cx="86" cy="75" r="4"/><circle cx="232" cy="75" r="4"/><circle cx="86" cy="160" r="4"/><circle cx="240" cy="160" r="4"/></g>',
+    "embedded-systems": '<g stroke="currentColor" stroke-width="1.7"><rect x="100" y="55" width="120" height="120" rx="12"/><rect x="132" y="87" width="56" height="56" rx="5" stroke="#0b1d33"/><path d="M120 55V35M140 55V35M160 55V35M180 55V35M200 55V35M120 175v20M140 175v20M160 175v20M180 175v20M200 175v20M100 75H80M100 95H80M100 115H80M100 135H80M220 75h20M220 95h20M220 115h20M220 135h20" stroke="#0b1d33"/><circle cx="160" cy="115" r="7" fill="#0b1d33"/></g>',
+    services: '<g stroke="currentColor" stroke-width="1.6"><rect x="20" y="30" width="120" height="80" rx="10"/><rect x="180" y="30" width="120" height="80" rx="10"/><rect x="100" y="140" width="120" height="80" rx="10" stroke="#0b1d33"/><path d="M80 110v30h40M240 110v30h-40" stroke="#0b1d33" stroke-dasharray="5 6"/></g>',
+    about: '<g stroke="currentColor" stroke-width="1.6"><circle cx="160" cy="120" r="80"/><circle cx="160" cy="120" r="50" stroke="#0b1d33"/><circle cx="160" cy="120" r="8" fill="#0b1d33"/><circle cx="240" cy="120" r="6" fill="currentColor"/><circle cx="104" cy="64" r="6" fill="currentColor"/><circle cx="110" cy="166" r="6" fill="currentColor"/></g>',
+    contact: '<g stroke="currentColor" stroke-width="1.6"><rect x="40" y="60" width="240" height="140" rx="14"/><path d="m44 66 116 80 116-80" stroke="#0b1d33"/></g>',
+    legal: '<g stroke="currentColor" stroke-width="1.6"><path d="M160 30 90 58v56c0 44 30 76 70 92 40-16 70-48 70-92V58z"/><path d="m130 118 22 22 40-44" stroke="#0b1d33" stroke-width="2.4"/></g>'
   };
   return '<svg viewBox="0 0 320 240" fill="none" aria-hidden="true">' + (arts[kind] || arts.services) + "</svg>";
 }
@@ -238,7 +238,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<meta property="og:title" content="' + escapeHtml(title) + '"><meta property="og:description" content="' + escapeHtml(description) + '">',
     '<meta property="og:url" content="' + canonical + '"><meta property="og:image" content="' + BASE + 'og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + escapeHtml(title) + '"><meta name="twitter:description" content="' + escapeHtml(description) + '"><meta name="twitter:image" content="' + BASE + 'og-image.png">',
-    '<link rel="icon" href="' + rel + FAVICON + '" sizes="32x32" type="image/png">',
+    '<link rel="icon" href="' + rel + FAVICON + '" sizes="any" type="image/svg+xml">',
     '<link rel="manifest" href="' + rel + 'site.webmanifest">',
     '<link rel="apple-touch-icon" href="' + rel + 'assets/apple-touch-icon.png?v=' + V["assets/apple-touch-icon.png"] + '">',
     '<link rel="preload" href="' + rel + 'fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>',
@@ -565,7 +565,7 @@ function build() {
 
   const required = [
     "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest",
-    "assets/site.css", "assets/site.js", "assets/logo.svg",
+    "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
     "services/index.html", "about/index.html", "contact/index.html",
     "privacy/index.html", "terms/index.html"
