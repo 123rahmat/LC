@@ -228,6 +228,11 @@ function architectureDiagram(product, compact = false) {
     (!compact ? '<figcaption><span class="kick">SYSTEM ARCHITECTURE</span><b>' + escapeHtml(product.title) + '</b></figcaption>' : '') +
     '<ol class="system-architecture-track" aria-label="' + escapeHtml(product.title) + ' system flow">' + nodes + '</ol></figure>';
 }
+function productVisual(product, prefix = "") {
+  const src = prefix + product.visual;
+  return '<img class="product-visual-image" src="' + escapeHtml(src) + '" alt="' +
+    escapeHtml(product.visualAlt || product.title) + '" loading="lazy" decoding="async">';
+}
 function homeDisciplineMap() {
   const nodes = [
     ["Product design", "Form, CAD and mechanical fit", "product-design/"],
@@ -420,7 +425,7 @@ function buildServicePages() {
 function buildProducts() {
   const cards = DATA.products.items.map((product) =>
     '<article class="product-card"><a class="product-card-image" href="' + escapeHtml(product.slug) + '/">' +
-    architectureDiagram(product, true) + '<span class="product-card-number">' + escapeHtml(product.number) + '</span></a>' +
+    productVisual(product, "../") + '<span class="product-card-number">' + escapeHtml(product.number) + '</span></a>' +
     '<div class="product-card-copy"><span class="product-card-category">' + escapeHtml(product.category) + '</span>' +
     '<h2><a href="' + escapeHtml(product.slug) + '/">' + escapeHtml(product.title) + '</a></h2>' +
     '<p class="product-card-tagline">' + escapeHtml(product.tagline) + '</p><p>' + escapeHtml(product.summary) + '</p>' +
@@ -440,7 +445,7 @@ function buildProducts() {
     const trail = [["Home",""],["Products","products/"],[product.title,pagePath]];
     const focus = product.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
     const considerations = product.considerations.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
-    const visual = architectureDiagram(product, false);
+    const visual = productVisual(product, "../../");
     const detailBody = pageHero("Product system", product.title, product.tagline, trail, "services", 2) +
       '<section class="sec system-overview"><div class="wrap system-overview-grid">' +
       '<div class="system-overview-copy"><span class="kick">System overview</span><h2>What the system is designed to address.</h2>' +
@@ -490,7 +495,7 @@ function buildPortfolio() {
 function homeProductsSection() {
   const cards = DATA.products.items.map((product) =>
     '<article class="home-product-card"><a class="home-product-image" href="products/' + escapeHtml(product.slug) + '/">' +
-    architectureDiagram(product, true) + '<span>' + escapeHtml(product.number) + '</span></a><div class="home-product-copy">' +
+    productVisual(product) + '<span>' + escapeHtml(product.number) + '</span></a><div class="home-product-copy">' +
     '<small>' + escapeHtml(product.category) + '</small><h3><a href="products/' + escapeHtml(product.slug) + '/">' +
     escapeHtml(product.title) + '</a></h3><p>' + escapeHtml(product.tagline) + '</p>' +
     '<a class="studio-card-link" href="products/' + escapeHtml(product.slug) + '/">Explore product ' + ICON.arr + '</a></div></article>'
