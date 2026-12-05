@@ -507,18 +507,24 @@ function homeProductsSection() {
     '<div class="home-products-grid">' + cards + '</div></div></section>';
 }
 function buildHome() {
-  const steps = [
-    ["01", "Idea & brainstorming", "Explore the initial idea, intended users, problem to solve and possible product directions."],
-    ["02", "Feasibility research", "Assess technical feasibility, key risks, operating conditions, constraints and realistic development scope."],
-    ["03", "Product research & sourcing", "Research comparable products, suitable components, modules, materials, suppliers and practical alternatives."],
-    ["04", "Mechanical design & CAD", "Develop the product's physical structure, dimensions, parts and enclosure using mechanical CAD tools such as SOLIDWORKS. This is a distinct mechanical engineering workstream."],
-    ["05", "Embedded systems development", "Develop the microcontroller-based system separately: firmware, sensor and actuator integration, control logic and device communication."],
-    ["06", "PCB & electronics design", "Design the electronic hardware separately, including circuit architecture, schematics, component selection, PCB placement, routing and fabrication outputs."],
-    ["07", "System integration & development", "Coordinate the mechanical design, PCB hardware and embedded firmware where the project requires them to work together as one product."],
-    ["08", "Review & handover", "Review the agreed work against requirements, address feedback, and hand over the agreed design files, firmware, documentation and next-step guidance."]
-  ].map(([number, title, description]) =>
-    '<article class="studio-step"><small>STAGE ' + number + '</small><h3>' + title + '</h3><p>' + description + '</p></article>'
-  ).join("");
+  const steps =
+    '<div class="studio-phase-grid">' +
+      '<article class="studio-phase"><small>PHASE 01</small><h3>Idea, research & feasibility</h3>' +
+      '<p>Start with the idea. We help clarify the problem, explore better product directions and assess whether the concept is practical before engineering begins.</p>' +
+      '<ul><li>Idea development and brainstorming</li><li>Product and market research</li><li>Technical feasibility and risk assessment</li><li>Component, material and solution research</li><li>Recommendations and a practical development brief</li></ul>' +
+      '</article>' +
+      '<article class="studio-phase studio-phase-engineering"><small>PHASE 02</small><h3>Engineering design & development</h3>' +
+      '<p>Choose the discipline you need. Each is a separate engineering service and can be commissioned independently or coordinated with the others.</p>' +
+      '<div class="studio-discipline-grid">' +
+        '<section><b>01 / Mechanical design</b><h4>Mechanical CAD & SOLIDWORKS</h4><p>3D parts and assemblies, product structure, enclosures, dimensions and mechanical fit.</p></section>' +
+        '<section><b>02 / Embedded systems</b><h4>Firmware & control</h4><p>Microcontrollers, firmware, sensor and actuator integration, control logic and communication.</p></section>' +
+        '<section><b>03 / PCB & electronics</b><h4>Circuit & board design</h4><p>Circuit architecture, schematics, component selection, PCB layout, routing and fabrication files.</p></section>' +
+      '</div></article>' +
+      '<article class="studio-phase"><small>PHASE 03</small><h3>Review & handover</h3>' +
+      '<p>Check the completed scope against the agreed requirements, refine the work through feedback and provide a clear handover.</p>' +
+      '<ul><li>Design and functional review</li><li>Feedback and agreed revisions</li><li>Final design files and project outputs</li><li>Relevant firmware and documentation</li><li>Next-step guidance for prototyping or production</li></ul>' +
+      '</article>' +
+    '</div>';
   const services = contentServices.map((service,index) => {
     const slug = ["product-design","embedded-systems","pcb-design"][index];
     return '<a class="studio-service-card" href="' + slug + '/"><span class="studio-card-index">0' + (index + 1) + ' / ENGINEERING</span><h3>' + escapeHtml(service.t) +
@@ -531,7 +537,7 @@ function buildHome() {
     '</div>' + homeDisciplineMap() + '</div></section>',
     '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>ENGINEERING CAPABILITIES</span><b>Product development</b><i></i><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>PCB design</b></div></section>',
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One connected product.</h2><p>Bring together the design, electronics and embedded work that your product actually needs.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
-    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">IDEA TO PRODUCT DEVELOPMENT</span><h2>One connected process. From the first idea to a reviewed handover.</h2><p>We can support the early thinking and research, or take on a specific engineering workstream. Mechanical CAD, embedded systems and PCB design are distinct services that can be delivered independently or coordinated during system integration when the product requires it.</p></div><div class="studio-process-grid">'+steps+'</div><p class="studio-cycle-note">The process can begin at the idea stage or at a later stage if you already have a concept, prototype or defined requirement. Review and feedback are built into the development cycle.</p></div></section>',
+    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">IDEA TO PRODUCT DEVELOPMENT</span><h2>One connected process. From the first idea to a reviewed handover.</h2><p>We first help develop and evaluate the idea through research and feasibility work. Engineering then moves into three distinct disciplines—mechanical CAD, embedded systems, and PCB/electronics design—which can each be delivered separately or coordinated when the project needs an integrated product.</p></div><div class="studio-process-grid">'+steps+'</div><p class="studio-cycle-note">The process can begin at the idea stage or at a later stage if you already have a concept, prototype or defined requirement. Review and feedback are built into the development cycle.</p></div></section>',
     homeProductsSection(),
     '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product idea or an engineering requirement?</h2><p>Share what you are developing, what already exists and what you need to achieve. We will help define a practical next step.</p><div class="cta-details"><span>Islamabad, Pakistan</span><a href="tel:'+TEL+'">'+escapeHtml(PHONE)+'</a><a href="'+WA+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
   ].join("\n");
