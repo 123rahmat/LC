@@ -69,85 +69,35 @@ FAVICON = "data:image/svg+xml," + quote('<svg xmlns="http://www.w3.org/2000/svg"
 
 # ---------------------------------------------------------------- services
 SERVICES = [
- {"slug": "web-development", "icon": "web", "nav": "Web development", "short": "Websites, portals and admin panels",
-  "title": "Web Development Company in Islamabad | Linqore",
-  "desc": "Linqore builds fast, secure company websites, customer portals and admin panels. Clear scope and quotation before work starts.",
-  "h1": "Websites, portals and admin panels that work as hard as you do",
-  "intro": "We build company websites, customer portals and admin systems that load fast, stay secure and can be updated by your own team. Every project starts with a written scope and quotation.",
-  "build": [("Company websites", "Fast, mobile-first sites that explain what you do and turn visitors into enquiries."),
-            ("Customer portals", "Secure areas where customers log in, track orders or view their data."),
-            ("Admin panels", "Internal tools to manage records, users and content without technical help."),
-            ("IoT web dashboards", "Live charts, history and alerts for connected devices and machines.")],
-  "tech": ["HTML and CSS", "JavaScript", "REST APIs", "Databases", "HTTPS", "Responsive design"],
-  "projects": ["fingerprint", "power"],
-  "faq": [("How long does a company website take?", "A typical company website takes two to four weeks, depending on the number of pages and how quickly content is ready. You get a timeline with your quotation."),
-          ("Will my website work on mobile phones?", "Yes. Every site we build is designed for phones first and tested on phone, tablet and desktop screens."),
-          ("Can you connect my website to devices or machines?", "Yes. We build web dashboards that show live data from sensors and devices and send commands back to them.")]},
- {"slug": "embedded-systems", "icon": "chip", "nav": "Embedded systems", "short": "Firmware for ESP32, STM32 and Arduino",
-  "title": "Embedded Systems and Firmware Development | Linqore",
-  "desc": "Embedded firmware for ESP32, STM32 and Arduino: sensors, motor and relay control, low power and fault handling. Simulation before hardware.",
-  "h1": "Embedded systems and firmware, tested before the hardware exists",
-  "intro": "We write the code that runs on the device: reading sensors, controlling motors and relays, saving power and handling faults safely. We model the system first in MATLAB/Simulink or Proteus, so mistakes show up before parts are bought.",
-  "build": [("Microcontroller firmware", "Reliable C and C++ firmware for ESP32, STM32 and Arduino boards."),
-            ("Sensor and control systems", "Reading sensors, driving relays and motors, and reacting to faults."),
-            ("Low-power devices", "Battery-friendly designs with sleep modes and efficient scheduling."),
-            ("Simulation and testing", "Run the firmware against a model of the machine, tank or building first.")],
-  "tech": ["ESP32", "STM32 (ARM Cortex-M)", "Arduino", "Raspberry Pi", "C and C++", "MATLAB/Simulink", "Proteus", "UART, SPI, I2C", "RS-485, CAN"],
-  "projects": ["plug", "solar", "health"],
-  "faq": [("Which microcontrollers do you work with?", "Mainly ESP32, STM32 (ARM Cortex-M), Arduino and Raspberry Pi. Tell us what you already use and we work with it."),
-          ("Do I need hardware before we start?", "No. We can simulate the system first and advise on suitable boards and sensors before you buy anything."),
-          ("Can you fix or extend existing firmware?", "Yes. We can review existing code, fix faults and add features.")]},
- {"slug": "iot-solutions", "icon": "cloud", "nav": "IoT solutions", "short": "Devices, connectivity and cloud",
-  "title": "IoT Solutions and Cloud Connectivity | Linqore",
-  "desc": "End-to-end IoT systems: devices, Wi-Fi, GSM and Bluetooth connectivity, MQTT and HTTP cloud, remote control, alerts and over-the-air updates.",
-  "h1": "IoT solutions that connect devices, data and people",
-  "intro": "We connect devices securely to a server, with data storage, remote commands, alerts and over-the-air updates, all designed as one system. We choose the link that suits the site and the protocol your systems already speak.",
-  "build": [("Remote monitoring", "Live readings from sensors, meters and machines, viewable from anywhere."),
-            ("Remote control", "Switch relays, change settings and send commands from a dashboard or phone."),
-            ("Alerts", "SMS, app or email alerts when a value crosses a limit or a device goes offline."),
-            ("Over-the-air updates", "Update device firmware remotely without visiting the site.")],
-  "tech": ["Wi-Fi", "GSM and LTE", "Bluetooth (BLE)", "MQTT", "HTTP/HTTPS", "TCP and UDP", "WebSocket", "Modbus", "CoAP", "TLS"],
-  "projects": ["power", "fingerprint", "health"],
-  "faq": [("What if the site has no Wi-Fi?", "We use GSM or LTE mobile data, or SMS alerts, for remote sites without Wi-Fi."),
-          ("Is the data secure?", "Data in transit is encrypted with TLS, and devices authenticate to the server."),
-          ("Can you connect to systems we already use?", "Yes. We integrate with existing servers, industrial equipment over Modbus and RS-485, and third-party APIs.")]},
-
- {"slug":"product-design","icon":"layers","nav":"Product design","short":"Concept, CAD, prototyping and DFM",
-  "title":"Product Design and Development in Pakistan | Linqore",
-  "desc":"Product design support from requirements and feasibility to concept development, CAD, prototyping and design-for-manufacture planning.",
-  "h1":"Product design that connects the idea to the engineering",
-  "intro":"We help shape an early idea into a practical product definition. Work can include requirements, feasibility, system architecture, product concepts, 3D CAD and enclosure coordination, prototype planning and design-for-manufacture reviews.",
-  "build":[("Requirements and feasibility","Clarify what the product must do, who will use it and the constraints that shape a practical solution."),("Concept and system architecture","Compare approaches and define how the mechanical, electronic and software parts fit together."),("CAD and enclosure support","Develop product form and enclosure concepts with attention to board fit, connectors, access and assembly."),("Prototype and DFM planning","Prepare a prototype path and review material, component and manufacturing considerations before production.")],
+ {"slug":"product-design","icon":"layers","nav":"Product design","short":"Concept, CAD, product architecture and prototyping",
+  "title":"Product Design and Development | Linqore",
+  "desc":"Product design support from requirements and feasibility to concepts, CAD, enclosure coordination and prototype planning.",
+  "h1":"Product design that turns an idea into a practical product",
+  "intro":"We help define and develop product concepts with attention to function, usability, mechanical constraints and the electronics that will power the final product.",
+  "build":[("Requirements and feasibility","Clarify what the product must do, who will use it and the constraints that shape a practical solution."),("Concept and product architecture","Explore design directions and define how the product's mechanical and electronic parts fit together."),("CAD and enclosure design","Develop product form and enclosure concepts with attention to board fit, connectors, access and assembly."),("Prototype planning","Prepare a practical prototype path and review design-for-manufacture considerations.")],
   "tech":["Product requirements","System architecture","3D CAD","Enclosure concepts","Prototype planning","Design for manufacture"],
   "projects":[],
-  "faq":[("Can I approach you with only an idea?","Yes. We can start with a requirements discussion and feasibility review, then define a suitable next step."),("Do you manufacture products in-house?","Manufacturing arrangements depend on the project. We can prepare designs and support prototype or supplier coordination within the agreed scope."),("Can you design the electronics and software too?","Yes. Product design can be combined with PCB design, embedded firmware, applications and IoT connectivity.")]},
+  "faq":[("Can I approach you with only an idea?","Yes. We can start with a requirements discussion and feasibility review, then define a suitable next step."),("Do you manufacture products in-house?","Manufacturing arrangements depend on the project. We can prepare design files and agree prototype support separately."),("Can product design include electronics?","Yes. Product design can be coordinated with embedded systems and PCB design as part of one product scope.")]},
+ {"slug":"embedded-systems","icon":"chip","nav":"Embedded systems solutions","short":"Microcontroller firmware, sensors and control",
+  "title":"Embedded Systems Solutions and Firmware | Linqore",
+  "desc":"Embedded systems and firmware development for microcontrollers, sensors, actuators and electronic control applications.",
+  "h1":"Embedded systems solutions for real-world devices",
+  "intro":"We develop the firmware and control logic that make electronic devices work: reading sensors, controlling outputs, managing communication and handling operating conditions.",
+  "build":[("Microcontroller firmware","Develop C and C++ firmware for suitable microcontroller platforms, including ESP32 and STM32."),("Sensor and actuator integration","Read sensors and control relays, motors and other outputs according to the system requirements."),("Communication interfaces","Implement device communication using interfaces such as UART, SPI, I2C, CAN and RS-485 where suitable."),("Testing and debugging","Test system behaviour, troubleshoot firmware and document agreed functions and interfaces.")],
+  "tech":["ESP32","STM32","C and C++","GPIO and interrupts","Timers and PWM","UART · SPI · I2C","CAN · RS-485"],
+  "projects":[],
+  "faq":[("Which microcontrollers do you work with?","The platform is selected according to the requirements. Common options include ESP32 and STM32."),("Can you work with existing firmware?","Yes. Existing firmware can be reviewed, debugged or extended when the source code and hardware details are available."),("Can you integrate sensors and motors?","Yes. Sensor inputs and actuator control can be included in the agreed embedded system scope.")]},
  {"slug":"pcb-design","icon":"chip","nav":"PCB design","short":"Schematics, board layout and fabrication files",
   "title":"PCB Design and Electronics Engineering | Linqore",
-  "desc":"Electronic hardware and PCB design support, from schematic capture and component selection to board layout, design checks, BOM and Gerber documentation.",
+  "desc":"PCB and electronics design, from circuit architecture and schematic capture to component selection, board layout and fabrication files.",
   "h1":"PCB design built around the complete electronic product",
   "intro":"We develop electronic hardware with the firmware, enclosure and operating environment in mind. Scope can include circuit architecture, schematic capture, component selection, PCB placement and routing, design-rule checks and manufacturing documentation.",
   "build":[("Circuit architecture and schematics","Translate functional requirements into a circuit, select suitable components and document the design."),("PCB placement and routing","Lay out the board with attention to power, grounding, signal paths, thermal needs, connectors and mechanical constraints."),("Design checks and review","Run electrical and design-rule checks, review footprints and prepare the design for prototype fabrication."),("Fabrication handoff","Prepare agreed deliverables such as Gerber files, drill files, BOM and pick-and-place data where applicable.")],
   "tech":["KiCad","Schematic capture","PCB layout","Component selection","ERC / DRC","Gerber","BOM","DFM / DFA"],
   "projects":[],
-  "faq":[("Can you design a PCB from my existing schematic?","Yes. We can review an existing schematic and develop the board layout and fabrication package within the agreed scope."),("Can you help select components?","Yes. Component selection considers function, availability, cost, electrical ratings and lifecycle considerations."),("Do you provide assembled boards?","Board fabrication and assembly depend on the required quantities and supplier arrangements. We can prepare design files and agree prototype support separately.")]},
- {"slug": "mobile-apps", "icon": "phone", "nav": "Mobile apps and dashboards", "short": "Android, iOS and web dashboards",
-  "title": "Mobile App and Dashboard Development | Linqore",
-  "desc": "Android and iOS apps and web dashboards that show live data, send commands and raise alerts, built for the people who use them every day.",
-  "h1": "Mobile apps and dashboards your team will actually use",
-  "intro": "We build screens that show what your system is doing, send commands and raise alerts, designed for the people who use them every day. Standalone apps or apps that control a device: when hardware is involved, we design the app, firmware and connection together.",
-  "build": [("Android and iOS apps", "Control devices, view live data and receive alerts on a phone."),
-            ("Web dashboards", "Charts, history and reports in the browser for operators and managers."),
-            ("Device setup apps", "Pair and configure devices over Bluetooth or Wi-Fi from a phone."),
-            ("User and access management", "Enrol and remove users and control who can see and do what.")],
-  "tech": ["Android", "iOS", "Web dashboard", "REST APIs", "MQTT", "WebSocket", "Bluetooth setup", "Push alerts"],
-  "projects": ["rfid", "plug", "fingerprint"],
-  "faq": [("Do you build for both Android and iPhone?", "Yes. We build apps for Android and iOS, and web dashboards that work in any browser."),
-          ("Can the app control my device?", "Yes. Apps can send commands, change schedules and settings, and show live status."),
-          ("Can I get a dashboard without a mobile app?", "Yes. A web dashboard works on phones and computers without installing anything.")]},
+  "faq":[("Can you design a PCB from my existing schematic?","Yes. We can review an existing schematic and develop the board layout and fabrication package within the agreed scope."),("Can you help select components?","Yes. Component selection considers function, availability, cost, electrical ratings and lifecycle considerations."),("Do you provide assembled boards?","Board fabrication and assembly depend on the required quantities and supplier arrangements. We can prepare design files and agree prototype support separately.")]}
 ]
-SVC_LINK = {"Websites and web platforms": "web-development", "Embedded firmware": "embedded-systems",
-            "Connectivity and cloud": "iot-solutions", "Mobile apps and dashboards": "mobile-apps",
-            "Simulation and testing": "embedded-systems", "Integration and support": "iot-solutions", "Product design and development": "product-design", "PCB design and electronics": "pcb-design", "IoT and connected systems": "iot-solutions", "Simulation and engineering validation": "embedded-systems", "Mechanical and enclosure design": "product-design", "Integration, prototyping and support": "product-design"}
+SVC_LINK = {"Product design and development":"product-design", "Embedded systems solutions":"embedded-systems", "PCB design and electronics":"pcb-design"}
 PROJ = {p["v"]: p for p in A["projects"]["items"]}
 
 # ---------------------------------------------------------------- project visuals (inline animated SVG)
@@ -236,17 +186,16 @@ def page(path, title, desc, body, schemas=(), cur=""):
 <nav class="nav" id="nav" aria-label="Main">
 {nav_a("", "Home", "home") if path else '<a href="./" aria-current="page">Home</a>'}
 <div class="dd{" cur" if svc_cur else ""}"><button type="button" aria-expanded="false" aria-haspopup="true">Services {ICON["down"]}</button>
-<div class="dd-menu">{dd_items}<a class="all" href="{rel}services/">All services {ICON["arr"]}</a></div></div>
-{nav_a("projects/", "Projects", "projects")}
+<div class="dd-menu">{dd_items}</div></div>
 {nav_a("about/", "About", "about")}
 {nav_a("contact/", "Contact", "contact")}
 <a class="btn cta" href="{rel}contact/">Get a quote</a>
 </nav></div></header>'''
     footer = f'''<footer class="ftr"><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="{rel or './'}"><img src="{rel}assets/logo.svg?v={V['assets/logo.svg']}" alt="Linqore" width="122" height="32"></a><p>Engineering and software for connected products: embedded systems, IoT platforms, web applications and mobile apps.</p></div>
+<div><a class="brand" href="{rel or './'}"><img src="{rel}assets/logo.svg?v={V['assets/logo.svg']}" alt="Linqore" width="122" height="32"></a><p>Product design, embedded systems solutions and PCB design in Islamabad, Pakistan.</p></div>
 <div><h2 class="fh">Services</h2><ul>{"".join(f'<li><a href="{rel}{s["slug"]}/">{e(s["nav"])}</a></li>' for s in SERVICES)}</ul></div>
-<div><h2 class="fh">Company</h2><ul><li><a href="{rel}projects/">Projects</a></li><li><a href="{rel}about/">About us</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}privacy/">Privacy policy</a></li><li><a href="{rel}terms/">Terms of use</a></li></ul></div>
+<div><h2 class="fh">Company</h2><ul><li><a href="{rel}about/">About us</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}privacy/">Privacy policy</a></li><li><a href="{rel}terms/">Terms of use</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="tel:{TEL}">{e(PHONE)}</a></li><li><a href="{WA}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="{rel}contact/">Send a request</a></li><li>{e(C["city"])}</li></ul></div>
 </div>
 <div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span>Engineering &amp; software &middot; {e(C["city"])}</span></div>
@@ -324,7 +273,7 @@ pages = []
 
 # ---------------------------------------------------------------- HOME
 H = A["hero"]
-pipe_icons = ["layers", "chip", "chip", "cloud"]
+pipe_icons = ["layers", "chip", "chip"]
 CYCLE = '''<figure class="cycle" aria-label="Our work cycle: product definition, electronics and PCB, embedded firmware, integration and validation">
 <svg class="cy-ring" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="cyg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle class="trk" cx="200" cy="200" r="130"/><circle class="flw" cx="200" cy="200" r="130"/><circle class="in" cx="200" cy="200" r="84"/></svg>
 <div class="cy-orbit" aria-hidden="true"><span></span></div>
@@ -337,7 +286,7 @@ STAGES = "".join(
     f'<div class="cy-st s{i+1}"><span class="cy-ic">{ICON[pipe_icons[i]]}</span><span class="cy-tx"><small>0{i+1}</small><b>{e(p["t"])}</b><em>{e(p["m"].replace(chr(183), "·").split(" · ")[0])}</em></span></div>'
     for i, p in enumerate(A["pipeline"]))
 CYCLE = CYCLE.replace("{LOGO}", LOGO).replace("{STAGES}", STAGES)
-TECH = ["Product design", "3D CAD", "KiCad", "PCB layout", "ESP32", "STM32", "Arduino", "Raspberry Pi", "MQTT", "HTTP/HTTPS", "Wi-Fi", "GSM / LTE", "Bluetooth LE", "Modbus",
+TECH = ["Product design", "Requirements", "3D CAD", "Enclosure design", "ESP32", "STM32", "C / C++", "KiCad", "Schematic capture", "PCB layout", "Gerber", "BOM", "UART", "SPI", "I2C", "Prototype testing",
         "RS-485", "CAN", "MATLAB/Simulink", "Proteus", "Python", "PyTorch", "Android", "iOS", "REST APIs", "TLS"]
 MARQ = '<section class="marq" aria-label="Technologies we work with"><div class="marq-wrap"><div class="marq-in">' + \
     "".join(f"<span>{e(t)}</span>" for t in TECH) + "".join(f'<span aria-hidden="true">{e(t)}</span>' for t in TECH) + "</div></div></section>"
@@ -364,7 +313,7 @@ BENTO = "".join(
 home = f'''<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
 <div>
 <span class="eyebrow">{e(H["eyebrow"].replace(chr(183), "·"))}</span>
-<h1>From product concept to <span class="grad">a working engineered system.</span></h1>
+<h1>From product idea to <span class="grad">engineered reality.</span></h1>
 <p class="lead">{e(H["lead"])}</p>
 <div class="btns"><a class="btn btn-p" href="contact/">{e(H["cta1"])} {ICON["arr"]}</a><a class="btn btn-g" href="services/">{e(H["cta2"])}</a></div>
 <ul class="checks">{"".join(f"<li>{ICON['check']}{e(x)}</li>" for x in H["points"])}</ul>
@@ -372,27 +321,17 @@ home = f'''<section class="hero"><canvas id="net" aria-hidden="true"></canvas><d
 {CYCLE}</div></section>
 {MARQ}
 
-<section class="proof" aria-label="Results"><div class="wrap"><div class="stats" data-rv>
-<div><b>7</b><span>Projects and prototypes documented</span></div><div><b>6</b><span>Connected product engineering layers</span></div>
-<div><b>4</b><span>Connectivity options: Wi-Fi, GSM, BLE, wired</span></div><div><b>100%</b><span>Written scope before work starts</span></div>
-</div></div></section>
-
 <section class="sec"><div class="wrap">
 <div class="sec-h" data-rv><span class="kick">Services</span><h2>{e(A["services"]["title"])}</h2><p>{e(A["services"]["sub"])}</p></div>
 <div class="bento">{BENTO}</div>
 </div></section>
 
 
-<section class="sec"><div class="wrap">
-<div class="sec-h row" data-rv><div><span class="kick">Selected projects</span><h2>{e(A["projects"]["title"])}</h2><p>{e(A["projects"]["sub"])}</p></div><a class="btn btn-g" href="projects/">See all projects {ICON["arr"]}</a></div>
-<div class="pgrid">{"".join(proj_card(PROJ[k], "") for k in ["fingerprint", "power", "solar"])}</div>
-</div></section>
-
 <section class="sec alt" aria-label="Our commitment"><div class="wrap quote" data-rv><blockquote>&ldquo;{e(A["quote"]["text"])}&rdquo;</blockquote><cite>{e(A["quote"]["by"])}</cite></div></section>
 
 {cta_band("", cls="sec")}'''
 pages.append(page("", "Linqore | Product Design, PCB and Embedded Engineering",
-    "Linqore provides product design, PCB and electronics engineering, embedded systems, IoT and software development in Islamabad, Pakistan.",
+    "Linqore provides product design, embedded systems solutions and PCB design in Islamabad, Pakistan.",
     home, [dict(ORG, **{"@context": "https://schema.org"}), {"@context": "https://schema.org", "@type": "WebSite", "name": "Linqore", "url": BASE}], "home"))
 
 # ---------------------------------------------------------------- SERVICES overview
@@ -435,47 +374,21 @@ for s in SERVICES:
          "areaServed": {"@type": "Country", "name": "Pakistan"}, "url": BASE + s["slug"] + "/"},
         faq_ld(s["faq"]), crumbs_ld(trail)], s["slug"]))
 
-# ---------------------------------------------------------------- PROJECTS
-cats = []
-for p in A["projects"]["items"]:
-    if p["cat"] not in cats:
-        cats.append(p["cat"])
-proj = phero("Projects", "Our work, from the device to the app", A["projects"]["sub"], [("Home", ""), ("Projects", "projects/")], "projects") + f'''
-<section class="sec"><div class="wrap">
-<h2 class="sr">All projects</h2>
-<div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button>{"".join(f'<button type="button" data-f="{e(c)}" aria-pressed="false">{e(c)}</button>' for c in cats)}</div>
-<div class="pgrid">{"".join(proj_card(p, "../") for p in A["projects"]["items"])}</div>
-</div></section>
-{cta_band("../", "Need a system like these?", "We can adapt any of these solutions to your site, budget and timeline.")}'''
-pages.append(page("projects/", "Projects: Embedded, IoT and AI Systems | Linqore",
-    "Embedded and IoT projects by Linqore: fingerprint attendance, RFID/NFC, smart plug, remote power monitoring, solar fault detection, computer vision and health monitoring.",
-    proj, [crumbs_ld([("Home", ""), ("Projects", "projects/")]),
-           {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
-               {"@type": "ListItem", "position": i + 1, "name": p["t"]} for i, p in enumerate(A["projects"]["items"])]}], "projects"))
-
 # ---------------------------------------------------------------- ABOUT
-AB, CM = A["about"], A["comms"]
+AB = A["about"]
 link_icons = ["wifi", "signal", "bt", "cable"]
 story = "".join(f"<p>{e(x)}</p>" for x in AB["story"].strip().split("\n") if x.strip())
-about = phero("About", "One team, accountable for the whole system", AB["intro"], [("Home", ""), ("About", "about/")], "about") + f'''
+about = phero("About", "Focused engineering for practical products", AB["intro"], [("Home", ""), ("About", "about/")], "about") + f'''
 <section class="sec"><div class="wrap split">
-<div data-rv><span class="kick">Our story</span><h2 class="h2">Devices, connectivity and software that work as one</h2><div class="prose">{story}</div></div>
+<div data-rv><span class="kick">Our story</span><h2 class="h2">Product design, embedded systems and PCB engineering</h2><div class="prose">{story}</div></div>
 <div class="cards one" data-rv>{"".join(f'<div class="card"><div class="ico-b">{ICON[ic]}</div><h3>{e(v["t"])}</h3><p>{e(v["d"])}</p></div>' for v, ic in zip(AB["values"], ["sim", "layers", "doc"]))}</div>
-</div></section>
-<section class="sec alt"><div class="wrap">
-<div class="sec-h" data-rv><span class="kick">Connectivity</span><h2>{e(CM["title"])}</h2><p>{e(CM["sub"])}</p></div>
-<div class="cards four">{"".join(f'<div class="card" data-rv><div class="ico-b">{ICON[link_icons[i]]}</div><h3>{e(l["t"])}</h3><p>{e(l["d"])}</p>{tags(l["tags"])}</div>' for i, l in enumerate(CM["links"]))}</div>
-</div></section>
-<section class="sec"><div class="wrap">
-<div class="sec-h" data-rv><span class="kick">Protocols</span><h2>Industry-standard protocols, securely implemented</h2></div>
-<div class="proto" data-rv>{"".join(f'<div><b>{e(p["t"])}</b><p>{e(p["d"])}</p></div>' for p in CM["protocols"])}</div>
 </div></section>
 {cta_band("../")}'''
 pages.append(page("about/", "About Linqore: Engineering and Software Company in Islamabad",
     AB["intro"], about, [crumbs_ld([("Home", ""), ("About", "about/")])], "about"))
 
 # ---------------------------------------------------------------- CONTACT
-svc_opts = [s["t"] for s in A["services"]["items"]] + [s["nav"] for s in SERVICES if s["nav"] not in [x["t"] for x in A["services"]["items"]]]
+svc_opts = [s["nav"] for s in SERVICES]
 faq_items = [(f["q"], f["a"].replace("Send the request form on this page.", "Send the request form above.")) for f in A["faq"]["items"]]
 contact = phero("Contact", "Tell us about your project", A["request"]["sub"], [("Home", ""), ("Contact", "contact/")], "contact") + f'''
 <section class="sec" aria-label="Project request"><div class="wrap contact-grid">
@@ -533,7 +446,7 @@ src = src.replace("script-src 'self'", f"script-src 'self' {_origin}").replace("
               {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}, indent=2) + "\n")
 
 # ---------------------------------------------------------------- sitemap + robots
-pri = {"": "1.0", "services/": "0.9", "contact/": "0.9", "projects/": "0.8", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2"}
+pri = {"": "1.0", "services/": "0.9", "contact/": "0.9", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2"}
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{BASE}{p}</loc><priority>{pri.get(p, '0.8')}</priority></url>\n" for p in pages) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /scripts/\nSitemap: {BASE}sitemap.xml\n")
