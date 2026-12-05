@@ -7,6 +7,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
+const vm = require("node:vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "public");
@@ -755,6 +756,38 @@ function build() {
   const expectedProjectIds = ["battery-motor-control", "esp32-development", "pic18f-development"];
   const actualProjectIds = DATA.portfolio.projects.map((project) => project.id);
   if (JSON.stringify(actualProjectIds) !== JSON.stringify(expectedProjectIds)) throw new Error("Portfolio project order or IDs are incorrect.");
+  if (pageTitles.size !== htmlFiles.length) throw new Error("Every generated page must have a unique browser title.");
+
+  const contactHtml = fs.readFileSync(path.join(OUT, "contact", "index.html"), "utf8");
+  if (!contactHtml.includes('name="product"')) throw new Error("Product/system enquiry field is missing from Contact.");
+  if (!contactHtml.includes('data-slug="solar-fault-detection"')) throw new Error("Product enquiry options are missing from Contact.");
+
+  const researchHtml = fs.readFileSync(path.join(OUT, "research", "index.html"), "utf8");
+  if (!researchHtml.includes('class="research-entry"') || !researchHtml.includes("Engineering decisions, explained in context.")) {
+    throw new Error("Research page structure is missing or incomplete.");
+  }
+
+  for (const product of DATA.products.items) {
+    const productHtml = fs.readFileSync(path.join(OUT, "products", product.slug, "index.html"), "utf8");
+    if (!productHtml.includes('class="system-architecture"') || !productHtml.includes('class="system-architecture-track"')) {
+      throw new Error("System architecture diagram is missing: " + product.slug);
+    }
+  }
+
+  const cssSource = fs.readFileSync(path.join(ROOT, "assets/site.css"), "utf8");
+  if (cssSource.split("{").length !== cssSource.split("}").length) throw new Error("Unbalanced CSS rule braces.");
+  if (cssSource.includes(".studio-process-grid") || cssSource.includes(".studio-step")) throw new Error("Obsolete workflow CSS remains in the stylesheet.");
+  if (!cssSource.includes(".step,.step:nth-child(even)") || !cssSource.includes(".studio-phase-grid{")) {
+    throw new Error("Responsive workflow layout rules are missing.");
+  }
+
+  const siteScript = fs.readFileSync(path.join(ROOT, "assets/site.js"), "utf8");
+  try {
+    new vm.Script(siteScript, { filename: "assets/site.js" });
+  } catch (error) {
+    throw new Error("Browser JavaScript syntax check failed: " + error.message);
+  }
+
   const homeHtml = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
   const workHtml = fs.readFileSync(path.join(OUT, "work", "index.html"), "utf8");
   if (homeHtml.includes('assets/portfolio/')) throw new Error("The homepage must not contain PCB portfolio images.");
