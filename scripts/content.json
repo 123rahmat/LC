@@ -19,31 +19,43 @@
   },
   "pipeline": [
     {
-      "t": "Understand and design",
-      "d": "Clarify requirements, define the product concept and plan how its mechanical and electronic parts fit together.",
-      "m": "Requirements · Product concept · SOLIDWORKS CAD",
-      "wave": true
+      "t": "Idea, research and feasibility",
+      "d": "Clarify the problem, review possible approaches and assess technical, practical and product constraints before committing to a design direction.",
+      "m": "Requirements · Research · Feasibility"
     },
     {
-      "t": "Develop the electronics",
-      "d": "Define the embedded behaviour, select suitable components and develop the microcontroller firmware.",
-      "m": "ESP32 · STM32 · C / C++ · IoT",
-      "wave": false
+      "t": "Mechanical design and CAD",
+      "d": "Develop the product structure, 3D parts, assemblies and enclosures, with attention to dimensions, fit and the intended manufacturing route.",
+      "m": "SOLIDWORKS · 3D CAD · Assemblies"
     },
     {
-      "t": "Design and validate the PCB",
-      "d": "Create the schematic and board layout, check the design and prepare the agreed files for prototyping.",
-      "m": "Schematics · KiCad · Altium · PCB layout",
-      "wave": false
+      "t": "Embedded systems and firmware",
+      "d": "Define device behaviour and develop the firmware for the selected microcontroller, sensors, actuators and communication interfaces.",
+      "m": "ESP32 · STM32 · C / C++"
+    },
+    {
+      "t": "PCB design and electronics",
+      "d": "Develop the circuit and board layout, review component choices and prepare the agreed electronic design and fabrication package.",
+      "m": "Schematics · PCB layout · Gerber"
+    },
+    {
+      "t": "Review and handover",
+      "d": "Review the agreed deliverables, address the included feedback and organise the final design files and documentation for handover.",
+      "m": "Design review · Files · Documentation"
+    },
+    {
+      "t": "Ongoing product support",
+      "d": "Arrange follow-up guidance for product operation and troubleshooting when issues arise, with the support scope agreed separately.",
+      "m": "Operation guidance · Troubleshooting"
     }
   ],
   "services": {
     "title": "Three engineering disciplines. One clear direction.",
-    "sub": "Focused services for teams and individuals developing electronic products, devices and equipment.",
+    "sub": "Separate, practical engineering services for product design, embedded systems and PCB development. Start with the work you need, then coordinate disciplines when the product calls for it.",
     "items": [
       {
         "t": "Product design and development",
-        "d": "Shape an idea into a practical product through requirements, feasibility, concept development, SOLIDWORKS CAD and prototype planning.",
+        "d": "Develop the product concept, define requirements and constraints, create mechanical CAD in SOLIDWORKS and plan a practical route to prototyping.",
         "tags": [
           "Product design",
           "Product concept",
@@ -57,7 +69,7 @@
       },
       {
         "t": "Embedded systems solutions",
-        "d": "Develop the firmware and device logic that connect microcontrollers, sensors, actuators and electronic systems.",
+        "d": "Develop microcontroller firmware and device logic for sensors, actuators, control functions and communication interfaces.",
         "tags": [
           "Embedded systems",
           "Firmware development",
@@ -71,7 +83,7 @@
       },
       {
         "t": "PCB design and electronics",
-        "d": "Create circuit schematics and board layouts, with component selection, design checks and fabrication-ready documentation.",
+        "d": "Design electronic circuits and PCB layouts, select components, review the design and prepare the agreed fabrication files.",
         "tags": [
           "PCB design",
           "Electronics engineering",
@@ -88,25 +100,25 @@
   },
   "request": {
     "title": "Start a project conversation",
-    "sub": "Tell us what you are trying to design. We will review your requirements and respond with a practical next step, proposed deliverables and a quotation.",
+    "sub": "Describe what the product should do, what already exists and where you need help. We will review the information and discuss a suitable scope, deliverables and quotation.",
     "budgetHint": "e.g. estimated project budget"
   },
   "about": {
     "title": "About Linqore",
-    "intro": "Linqore is an engineering company focused on product design, embedded systems solutions and PCB design. We bring these disciplines together to help turn product requirements into practical engineering work.",
-    "story": "Linqore focuses on the design work behind useful electronic products.\nWe begin by understanding what a product needs to do, the environment in which it will operate and the constraints that shape its design.\nFrom there, product structure, embedded control and PCB development can be planned as connected parts of one system. Each engagement is shaped around clear requirements, agreed deliverables and a practical handover.",
+    "intro": "We help turn product requirements into practical engineering work across mechanical design, embedded systems and PCB development.",
+    "story": "We start by listening to what the product needs to do, who will use it and the conditions it must work in.\nFrom there, we help assess the idea and define a suitable engineering scope. Mechanical CAD, embedded firmware and PCB design remain distinct services, but they can be coordinated when the product needs them to work together.\nBefore work begins, we agree the deliverables and review points. At handover, we provide the files and information included in the project scope. Follow-up operation guidance and troubleshooting can be arranged separately.",
     "values": [
       {
-        "t": "Understand before designing",
-        "d": "We clarify the purpose, users and operating conditions before choosing a design direction."
+        "t": "Understand the requirement",
+        "d": "We clarify the intended function, users, operating conditions and constraints before selecting a design direction."
       },
       {
-        "t": "Think about the complete product",
-        "d": "Mechanical design, electronics, firmware and PCB decisions are considered together rather than in isolation."
+        "t": "Keep disciplines clear",
+        "d": "Mechanical CAD, embedded systems and PCB design are separate services that can be coordinated when the product requires an integrated approach."
       },
       {
-        "t": "Keep the work clear",
-        "d": "Requirements, deliverables, review points and handover files are agreed as part of the project scope."
+        "t": "Agree the work clearly",
+        "d": "Scope, deliverables, review points, handover files and any follow-up support are discussed before the project moves ahead."
       }
     ]
   },
@@ -249,7 +261,7 @@
     ]
   },
   "portfolio": {
-    "intro": "A selection of electronics development boards, presented through PCB layouts and 3D board visualisations.",
+    "intro": "Selected electronics board designs, shown through paired 2D PCB layouts and 3D visualisations. Each project description focuses on the visible design features and intended use of the board.",
     "note": "These images show PCB layouts and 3D design visualisations. They do not by themselves represent electrical test results, field performance, fabrication approval or completed manufacturing.",
     "tools": [
       {
@@ -341,13 +353,13 @@
     ]
   },
   "research": {
-    "intro": "A practical collection of technical notes on microcontrollers, embedded firmware, PCB design and product development. The focus is on understanding design choices, trade-offs and review methods before they become product decisions.",
+    "intro": "Clear, practical notes on the engineering decisions involved in microcontrollers, embedded firmware, electronics, PCB design and mechanical product development.",
     "notes": [
       {
         "id": "microcontroller-architecture",
         "kind": "MICROCONTROLLER SYSTEMS",
-        "title": "Choosing a microcontroller around the system requirements",
-        "summary": "A microcontroller should be selected by the work the device must perform—not simply by its clock speed or popularity.",
+        "title": "Selecting a microcontroller from system requirements",
+        "summary": "Choose a microcontroller by matching its peripherals, memory, timing, power needs and lifecycle to the work the device must perform.",
         "sections": [
           {
             "heading": "Start with inputs, outputs and timing",
@@ -378,8 +390,8 @@
       {
         "id": "embedded-firmware-architecture",
         "kind": "EMBEDDED FIRMWARE",
-        "title": "Superloop, interrupts and RTOS: choosing a firmware structure",
-        "summary": "The right firmware architecture depends on task timing, concurrency, complexity and the cost of coordinating shared resources.",
+        "title": "Structuring embedded firmware: superloop, interrupts and RTOS",
+        "summary": "Compare common firmware structures by looking at task timing, event handling, concurrency and the complexity they add to a device.",
         "sections": [
           {
             "heading": "A superloop can be a good starting point",
@@ -408,8 +420,8 @@
       {
         "id": "pcb-design-review",
         "kind": "PCB DESIGN",
-        "title": "A practical PCB review: from schematic to fabrication package",
-        "summary": "A board review should cover electrical intent, component footprints, placement, routing and the files needed by the next person in the workflow.",
+        "title": "Reviewing a PCB before fabrication",
+        "summary": "A sound PCB review follows the design from circuit intent and component footprints through placement, routing, design checks and manufacturing files.",
         "sections": [
           {
             "heading": "Review the schematic before the board layout",
@@ -445,8 +457,8 @@
       {
         "id": "cad-to-prototype",
         "kind": "PRODUCT DESIGN & CAD",
-        "title": "From a SOLIDWORKS model to a product that can be prototyped",
-        "summary": "A useful CAD handover must account for more than an attractive 3D render: fit, clearances, interfaces, manufacturing and assembly all matter.",
+        "title": "Preparing a SOLIDWORKS model for prototyping",
+        "summary": "A prototype-ready CAD model needs to account for interfaces, clearances, tolerances, assembly and the process that will make the parts.",
         "sections": [
           {
             "heading": "Build the model around function",
