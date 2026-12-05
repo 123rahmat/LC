@@ -77,7 +77,7 @@ const SERVICES = [
       ["CAD and enclosure design", "Develop product form and enclosure concepts with attention to board fit, connectors, access and assembly."],
       ["Prototype planning", "Prepare a practical prototype path and review design-for-manufacture considerations."]
     ],
-    tech: ["SOLIDWORKS", "Mechanical CAD", "Product architecture", "Enclosure concepts", "Prototype planning", "Design for manufacture"],
+    tech: ["SOLIDWORKS", "Mechanical CAD", "Product design", "Product architecture", "Enclosure concepts", "Prototype planning", "Design for manufacture (DFM)", "Mechanical engineering"],
     faq: [
       ["Can I approach you with only an idea?", "Yes. We can start with a requirements discussion and feasibility review, then define a suitable next step."],
       ["Do you manufacture products in-house?", "Manufacturing arrangements depend on the project. We can prepare design files and agree prototype support separately."],
@@ -97,7 +97,7 @@ const SERVICES = [
       ["Communication interfaces", "Implement device communication using interfaces such as UART, SPI, I2C, CAN and RS-485 where suitable."],
       ["Testing and debugging", "Test system behaviour, troubleshoot firmware and document agreed functions and interfaces."]
     ],
-    tech: ["ESP32", "STM32", "C and C++", "GPIO and interrupts", "Timers and PWM", "UART · SPI · I2C", "CAN · RS-485"],
+    tech: ["Embedded systems", "Firmware development", "ESP32", "STM32", "C and C++", "GPIO and interrupts", "Timers and PWM", "UART · SPI · I2C", "CAN · RS-485", "IoT devices", "RTOS"],
     faq: [
       ["Which microcontrollers do you work with?", "The platform is selected according to the requirements. Common options include ESP32 and STM32."],
       ["Can you work with existing firmware?", "Yes. Existing firmware can be reviewed, debugged or extended when the source code and hardware details are available."],
@@ -117,7 +117,7 @@ const SERVICES = [
       ["Design checks and review", "Run electrical and design-rule checks, review footprints and prepare the design for prototype fabrication."],
       ["Fabrication handoff", "Prepare agreed deliverables such as Gerber files, drill files, BOM and pick-and-place data where applicable."]
     ],
-    tech: ["Altium Designer", "EasyEDA", "KiCad", "Schematic capture", "PCB layout", "Component selection", "ERC / DRC", "Gerber", "BOM", "DFM / DFA"],
+    tech: ["PCB design", "Electronics engineering", "Circuit design", "Altium Designer", "EasyEDA", "KiCad", "Schematic capture", "PCB layout", "Component selection", "ERC / DRC", "Gerber", "BOM", "DFM / DFA", "PCB fabrication"],
     faq: [
       ["Can you design a PCB from my existing schematic?", "Yes. We can review an existing schematic and develop the board layout and fabrication package within the agreed scope."],
       ["Can you help select components?", "Yes. Component selection considers function, availability, cost, electrical ratings and lifecycle considerations."],
@@ -322,7 +322,7 @@ function buildPortfolio() {
     '<section class="sec sec-soft portfolio-tools-section"><div class="wrap"><div class="sec-h"><span class="kick">Design environments</span>' +
     '<h2>Tools for electronics and product design.</h2><p>EDA and mechanical CAD tools are selected according to the project, design constraints and required handover.</p></div>' +
     '<div class="portfolio-tool-grid">' + tools + '</div></div></section>' +
-    ctaBand("Have a board or product to develop?", "Share your schematic, board layout, product concept or existing prototype and outline the outcome you need.", "../");
+    ctaBand("Have a board or product in mind?", "Share your schematic, board layout, product concept or existing prototype, and tell us the outcome you need.", "../");
   renderPage("work/", "PCB Design Portfolio | IoT Hardware and 3D Board Layouts | Linqore",
     "Explore Linqore PCB projects: a battery charging and 12 V / 3 A motor control board, an ESP32-based development board and a PIC18F development board.",
     body, [breadcrumbSchema(trail)], "work");
@@ -406,7 +406,7 @@ function buildHome() {
     '<a class="text-link" href="about/">More about Linqore ' + ICON.arr + '</a></div></div></section>',
     '<section class="sec sec-soft faq-section"><div class="wrap"><div class="sec-h"><span class="kick">Before we start</span><h2>Common project questions</h2></div>' +
     faq(DATA.faq.items.slice(0, 6).map((item) => [item.q, item.a])) + '</div></section>',
-    ctaBand("Have a product to develop?", "Share your idea, existing design or engineering challenge. We will discuss the requirements and a practical next step.")
+    ctaBand("Ready to engineer your next product?", "Share your idea, existing design or engineering challenge. We'll confirm the requirements and the practical next step.")
   ].join("\n");
 
   renderPage("", "Linqore | Product Design, Embedded Systems and PCB Engineering",
@@ -432,7 +432,7 @@ function buildServicesOverview() {
     '<div class="service-overview-grid">' + cards + "</div></div></section>" +
     '<section class="sec sec-soft"><div class="wrap"><div class="sec-h"><span class="kick">Our process</span><h2>A clear path from requirements to prototype.</h2></div>' +
     '<div class="process">' + process + "</div></div></section>" +
-    ctaBand("Have a product to develop?", "Share the idea and the engineering support you need. We will help define the scope.", "../");
+    ctaBand("Ready to scope your project?", "Tell us what you're building and the engineering support you need. We'll propose a clear path forward.", "../");
   renderPage("services/", "Our Services | Product Design, Embedded Systems and PCB Design | Linqore",
     "Three focused engineering services from Linqore: product design, embedded systems solutions and PCB design.",
     body, [breadcrumbSchema([["Home", ""], ["Services", "services/"]])], "services");
@@ -456,7 +456,7 @@ function buildServicePages() {
       "</aside></div></section>" +
       '<section class="sec sec-soft faq-section"><div class="wrap"><div class="sec-h"><span class="kick">Project questions</span><h2>Before we begin.</h2></div>' +
       faq(service.faq) + "</div></section>" +
-      ctaBand("Ready to discuss your product?", "Tell us the problem you are solving and the stage you are at.", "../");
+      ctaBand("Ready to move your project forward?", "Tell us what you're building and where you are in the process. We'll respond with clear next steps.", "../");
 
     const serviceSchema = {
       "@context": "https://schema.org", "@type": "Service",
@@ -482,7 +482,7 @@ function buildAbout() {
     '<div class="about-copy">' + story + "</div></div></section>" +
     '<section class="sec sec-soft"><div class="wrap"><div class="sec-h"><span class="kick">How we work</span><h2>Three principles guide each engagement.</h2></div>' +
     '<div class="values-grid">' + values + "</div></div></section>" +
-    ctaBand("Have an engineering challenge?", "Start with a short description of the product and the result you need.", "../");
+    ctaBand("Have an engineering challenge?", "Describe the product and the result you need \u2014 we'll outline what it takes to get there.", "../");
   renderPage("about/", "About Linqore | Product and Electronics Engineering", DATA.about.intro,
     body, [breadcrumbSchema([["Home", ""], ["About", "about/"]])], "about");
 }
