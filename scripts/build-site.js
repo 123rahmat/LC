@@ -761,7 +761,7 @@ function build() {
       if (dimensions.width < 800 || dimensions.height < 800 || dimensions.bytes < 50000) throw new Error("Portfolio image resolution is too small: " + asset);
       if (project[view + "Width"] !== dimensions.width || project[view + "Height"] !== dimensions.height) throw new Error("Incorrect declared image dimensions: " + asset);
       if (!workHtml.includes('src="../' + asset + '"')) throw new Error("Portfolio page does not use source PNG: " + asset);
-      if (view === "render" && !homeHtml.includes('src="' + asset + '"')) throw new Error("Homepage preview does not use source 3D PNG: " + asset);
+      if (view === "render" && project.id === "esp32-development" && !homeHtml.includes('src="' + asset + '"')) throw new Error("Homepage showcase does not use the featured ESP32 3D PNG: " + asset);
     }
   }
 
