@@ -137,22 +137,28 @@ const serviceLinks = new Map(contentServices.map((service, index) => [service.t,
 
 const SERVICE_IMAGES = {
   "product-design": {
-    src: "https://cdn.prod.website-files.com/5dee491e57563e89be7a3e95/5e4158cd0c3eaf1da096dc0c_Design-Engineering-2.jpg",
-    page: "https://www.encata.net/services/enclosure-design",
-    alt: "A computer-aided 3D model of an electronic product enclosure",
-    credit: "EnCata"
+    src: "https://images.pexels.com/photos/7504746/pexels-photo-7504746.jpeg?cs=srgb&dl=pexels-cottonbro-7504746.jpg&fm=jpg",
+    page: "https://www.pexels.com/photo/a-man-using-a-computer-in-designing-7504746/",
+    alt: "Product designer using CAD software at a desktop workstation",
+    credit: "cottonbro studio"
   },
   "embedded-systems": {
-    src: "https://electricalschool.info/uploads/posts/2025-09/1758450625_1.png",
-    page: "https://electricalschool.info/electronica/3235-programmist-mikrokontrollerov-kurs-obucheniya.html",
-    alt: "A microcontroller development and testing bench with a laptop and electronic boards",
-    credit: "ElectricalSchool.info"
+    src: "https://images.pexels.com/photos/32633641/pexels-photo-32633641.jpeg?cs=srgb&dl=pexels-alexeydemidov-32633641.jpg&fm=jpg",
+    page: "https://www.pexels.com/photo/close-up-of-breadboard-and-microcontroller-on-desk-32633641/",
+    alt: "Microcontroller and breadboard on an electronics workbench",
+    credit: "Alexey Demidov"
+  },
+  "pcb-design": {
+    src: "https://images.pexels.com/photos/35652412/pexels-photo-35652412.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    page: "https://www.pexels.com/photo/high-resolution-electronics-component-close-up-35652412/",
+    alt: "Close-up of electronic circuit board components",
+    credit: "Tanha Tamanna Syed"
   },
   "prototype": {
-    src: "https://siraya.tech/cdn/shop/articles/v2-1ahu3y-o23ca_8fb54526-c6a2-49ad-bef1-ef699ddc266c.jpg?v=1778670285",
-    page: "https://siraya.tech/blogs/news/3d-printing-and-engineering",
-    alt: "An engineer inspecting a 3D-printed product prototype beside a 3D printer",
-    credit: "Siraya Tech"
+    src: "https://images.pexels.com/photos/30415869/pexels-photo-30415869.jpeg?cs=srgb&dl=pexels-jakubzerdzicki-30415869.jpg&fm=jpg",
+    page: "https://www.pexels.com/photo/3d-printing-prototype-via-tablet-in-workshop-30415869/",
+    alt: "Designer reviewing a 3D prototype on a tablet beside 3D printers",
+    credit: "Jakub Zerdzicki"
   }
 };
 const HOME_SHOWCASE = [
@@ -265,7 +271,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<footer class="ftr"><div class="wrap"><div class="cols">',
     '<div><a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a><p>Product design, embedded systems solutions and PCB design in Islamabad, Pakistan.</p></div>',
     '<div><h2 class="fh">Services</h2><ul>' + SERVICES.map((s) => '<li><a href="' + rel + s.slug + '/">' + escapeHtml(s.nav) + "</a></li>").join("") + "</ul></div>",
-    '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'products/">Products &amp; systems</a></li><li><a href=" + rel + 'work/">Work / PCB portfolio</a></li><li><a href="' + rel + 'research/">Research &amp; notes</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
+    '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'products/">Products &amp; systems</a></li><li><a href="' + rel + 'work/">Work / PCB portfolio</a></li><li><a href="' + rel + 'research/">Research &amp; notes</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
     '<div><h2 class="fh">Contact</h2><ul><li><a href="tel:' + TEL + '">' + escapeHtml(PHONE) + '</a></li><li><a href="' + WA + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="' + rel + 'contact/">Send a request</a></li><li>' + escapeHtml(CONTACT.city) + "</li></ul></div>",
     '</div><div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span>Physical product engineering &middot; ' + escapeHtml(CONTACT.city) + "</span></div></div></footer>",
     '<a class="wa-fab" href="' + WA + '" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">' + WAICON + "<span>WhatsApp</span></a>"
