@@ -337,7 +337,7 @@ STAGES = "".join(
     f'<div class="cy-st s{i+1}"><span class="cy-ic">{ICON[pipe_icons[i]]}</span><span class="cy-tx"><small>0{i+1}</small><b>{e(p["t"])}</b><em>{e(p["m"].replace(chr(183), "·").split(" · ")[0])}</em></span></div>'
     for i, p in enumerate(A["pipeline"]))
 CYCLE = CYCLE.replace("{LOGO}", LOGO).replace("{STAGES}", STAGES)
-TECH = ["ESP32", "STM32", "Arduino", "Raspberry Pi", "MQTT", "HTTP/HTTPS", "Wi-Fi", "GSM / LTE", "Bluetooth LE", "Modbus",
+TECH = ["Product design", "3D CAD", "KiCad", "PCB layout", "ESP32", "STM32", "Arduino", "Raspberry Pi", "MQTT", "HTTP/HTTPS", "Wi-Fi", "GSM / LTE", "Bluetooth LE", "Modbus",
         "RS-485", "CAN", "MATLAB/Simulink", "Proteus", "Python", "PyTorch", "Android", "iOS", "REST APIs", "TLS"]
 MARQ = '<section class="marq" aria-label="Technologies we work with"><div class="marq-wrap"><div class="marq-in">' + \
     "".join(f"<span>{e(t)}</span>" for t in TECH) + "".join(f'<span aria-hidden="true">{e(t)}</span>' for t in TECH) + "</div></div></section>"
@@ -351,9 +351,10 @@ BV = {
  "sim": '<svg viewBox="0 0 220 150" aria-hidden="true"><path d="M20 120V24M20 120h184" class="bv-line"/><path d="M24 96c20-50 36-50 56 0s36 50 56 0 36-50 56 0" class="bv-draw"/><circle cx="80" cy="96" r="5" class="bv-acc"/><circle cx="136" cy="96" r="5" class="bv-acc"/></svg>',
  "int": '<svg viewBox="0 0 320 150" aria-hidden="true">' + "".join(f'<path d="M160 75L{x} {y}" class="bv-dash"/><rect x="{x-22}" y="{y-14}" width="44" height="28" rx="8" class="bv-frame"/>' for x, y in [(50, 34), (50, 116), (270, 34), (270, 116)]) + '<circle cx="160" cy="75" r="22" class="bv-acc"/><circle cx="160" cy="75" r="8" class="bv-hole"/></svg>',
 }
-BENTO_KEYS = [("Websites and web platforms", "web", "b-web"), ("Embedded firmware", "fw", "b-fw"),
-              ("Connectivity and cloud", "con", "b-con"), ("Dashboards and mobile apps", "dash", "b-dash"),
-              ("Simulation and testing", "sim", "b-sim"), ("Integration and support", "int", "b-int"), ("Product design and development", "sim", "b-product"), ("PCB design and electronics", "fw", "b-pcb")]
+BENTO_KEYS = [("Product design and development", "sim", "b-product"), ("PCB design and electronics", "fw", "b-pcb"),
+              ("Embedded firmware", "fw", "b-fw"), ("IoT and connected systems", "con", "b-con"),
+              ("Simulation and engineering validation", "sim", "b-sim"), ("Mobile apps and dashboards", "dash", "b-dash"),
+              ("Mechanical and enclosure design", "int", "b-mechanical"), ("Integration, prototyping and support", "int", "b-int")]
 _SV = {s["t"]: s for s in A["services"]["items"]}
 BENTO = "".join(
     f'<a class="tile spot {cls}" href="{SVC_LINK[t]}/" data-rv><div class="tv">{BV[k].replace(" style-delay=", " data-d=")}</div>'
@@ -390,8 +391,8 @@ home = f'''<section class="hero"><canvas id="net" aria-hidden="true"></canvas><d
 <section class="sec alt" aria-label="Our commitment"><div class="wrap quote" data-rv><blockquote>&ldquo;{e(A["quote"]["text"])}&rdquo;</blockquote><cite>{e(A["quote"]["by"])}</cite></div></section>
 
 {cta_band("", cls="sec")}'''
-pages.append(page("", "Linqore | Embedded Systems, IoT, Web and Mobile App Development",
-    "Linqore designs, builds and supports embedded systems, IoT platforms, web applications and mobile apps, engineered together as one system. Based in Islamabad.",
+pages.append(page("", "Linqore | Product Design, PCB and Embedded Engineering",
+    "Linqore provides product design, PCB and electronics engineering, embedded systems, IoT and software development in Islamabad, Pakistan.",
     home, [dict(ORG, **{"@context": "https://schema.org"}), {"@context": "https://schema.org", "@type": "WebSite", "name": "Linqore", "url": BASE}], "home"))
 
 # ---------------------------------------------------------------- SERVICES overview
