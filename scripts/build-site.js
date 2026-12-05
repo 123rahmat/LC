@@ -304,10 +304,11 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
   return target;
 }
 
-function pageHero(kicker, heading, lead, trail, artKind) {
+function pageHero(kicker, heading, lead, trail, artKind, depth = 1) {
+  const prefix = "../".repeat(depth);
   const crumbs = trail.map(([label, href], index) =>
     index < trail.length - 1
-      ? '<li><a href="../' + href + '">' + escapeHtml(label) + "</a></li>"
+      ? '<li><a href="' + prefix + href + '">' + escapeHtml(label) + "</a></li>"
       : '<li aria-current="page">' + escapeHtml(label) + "</li>"
   ).join("");
   return '<section class="phero"><div class="grid-bg"></div><div class="wrap"><div>' +
@@ -422,6 +423,55 @@ function buildServicePages() {
   });
 }
 
+function buildProducts() {
+  const cards = DATA.products.items.map((product) =>
+    '<article class="product-card"><a class="product-card-image" href="' + escapeHtml(product.slug) + '/">' +
+    '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.imageAlt) + '" loading="lazy" decoding="async">' +
+    '<span class="product-card-number">' + escapeHtml(product.number) + '</span></a>' +
+    '<div class="product-card-copy"><span class="product-card-category">' + escapeHtml(product.category) + '</span>' +
+    '<h2><a href="' + escapeHtml(product.slug) + '/">' + escapeHtml(product.title) + '</a></h2>' +
+    '<p class="product-card-tagline">' + escapeHtml(product.tagline) + '</p><p>' + escapeHtml(product.summary) + '</p>' +
+    '<div class="product-card-credit">Reference image · <a href="' + escapeHtml(product.imageSource) +
+    '" target="_blank" rel="noopener noreferrer">' + escapeHtml(product.imageCredit) + ' / Pexels</a></div>' +
+    '<a class="product-card-link" href="' + escapeHtml(product.slug) + '/">Explore system ' + ICON.arr + '</a></div></article>'
+  ).join("");
+  const body = pageHero("Products and systems", "Engineering systems for specific, practical needs", DATA.products.intro,
+    [["Home",""],["Products","products/"]], "services") +
+    '<section class="sec products-intro"><div class="wrap"><div class="sec-h"><span class="kick">Featured systems</span>' +
+    '<h2>Three different challenges. Three dedicated system areas.</h2><p>Each system has its own overview, engineering focus and implementation considerations.</p></div>' +
+    '<div class="products-grid">' + cards + '</div><p class="products-reference-note">' + escapeHtml(DATA.products.note) + '</p></div></section>' +
+    ctaBand("Have a system requirement in mind?", "Discuss a product, integration requirement or a similar engineering challenge with Linqore.", "../");
+  renderPage("products/", "Products and Engineering Systems | Linqore",
+    "Explore Linqore engineering systems for solar fault detection, attendance management and health monitoring.",
+    body, [breadcrumbSchema([["Home",""],["Products","products/"]])], "products");
+  DATA.products.items.forEach((product) => {
+    const pagePath = "products/" + product.slug + "/";
+    const trail = [["Home",""],["Products","products/"],[product.title,pagePath]];
+    const focus = product.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
+    const considerations = product.considerations.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
+    const visual = '<figure class="system-detail-image"><img src="' + escapeHtml(product.image) + '" alt="' +
+      escapeHtml(product.imageAlt) + '" loading="lazy" decoding="async"><figcaption><span>Illustrative reference image · not a Linqore product photograph</span>' +
+      '<a href="' + escapeHtml(product.imageSource) + '" target="_blank" rel="noopener noreferrer">Photo: ' +
+      escapeHtml(product.imageCredit) + ' / Pexels</a></figcaption></figure>';
+    const detailBody = pageHero("Product system", product.title, product.tagline, trail, "services", 2) +
+      '<section class="sec system-overview"><div class="wrap system-overview-grid">' +
+      '<div class="system-overview-copy"><span class="kick">System overview</span><h2>What the system is designed to address.</h2>' +
+      '<p>' + escapeHtml(product.overview) + '</p><div class="system-boundary"><b>Image and implementation note</b><p>' +
+      escapeHtml(product.boundary) + '</p></div></div><div class="system-overview-visual">' + visual + '</div></div></section>' +
+      '<section class="sec sec-soft system-capabilities"><div class="wrap"><div class="system-two-col">' +
+      '<article><span class="kick">System focus</span><h2>Core areas of the system</h2><ul>' + focus + '</ul></article>' +
+      '<article><span class="kick">Engineering considerations</span><h2>What needs to be engineered carefully</h2><ul>' +
+      considerations + '</ul></article></div></div></section>' +
+      '<section class="sec system-contact"><div class="wrap"><div class="system-contact-panel"><div><span class="kick">PRODUCT ENQUIRY</span>' +
+      '<h2>Discuss this system or a related requirement.</h2><p>Technical scope, integration details and delivery expectations are reviewed against the actual project revision.</p></div>' +
+      '<a class="btn btn-p" href="../../contact/?product=' + encodeURIComponent(product.slug) + '">Discuss this system ' + ICON.arr + '</a></div>' +
+      '<p class="system-back-link"><a href="../../products/">Back to all products ' + ICON.arr + '</a></p></div></section>';
+    const schema = {"@context":"https://schema.org","@type":"CreativeWork","name":product.title,
+      "description":product.summary,"url":BASE+pagePath,"creator":{"@id":BASE+"#org"}};
+    renderPage(pagePath, product.title + " | Linqore Products", product.summary, detailBody,
+      [schema,breadcrumbSchema(trail)], "products");
+  });
+}
 function buildPortfolio() {
   const projects = portfolioProjectCards();
   const tools = DATA.portfolio.tools.map((group) =>
@@ -445,6 +495,21 @@ function buildPortfolio() {
     body, [breadcrumbSchema(trail)], "work");
 }
 
+function homeProductsSection() {
+  const cards = DATA.products.items.map((product) =>
+    '<article class="home-product-card"><a class="home-product-image" href="products/' + escapeHtml(product.slug) + '/">' +
+    '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.imageAlt) + '" loading="lazy" decoding="async">' +
+    '<span>' + escapeHtml(product.number) + '</span></a><div class="home-product-copy">' +
+    '<small>' + escapeHtml(product.category) + '</small><h3><a href="products/' + escapeHtml(product.slug) + '/">' +
+    escapeHtml(product.title) + '</a></h3><p>' + escapeHtml(product.tagline) + '</p>' +
+    '<a class="studio-card-link" href="products/' + escapeHtml(product.slug) + '/">Explore product ' + ICON.arr + '</a></div></article>'
+  ).join("");
+  return '<section class="studio-section studio-products"><div class="wrap"><div class="studio-section-head studio-section-head-row">' +
+    '<div><span class="studio-kicker">PRODUCTS &amp; SYSTEMS</span><h2>Systems developed around real-world needs.</h2>' +
+    '<p>Dedicated overviews for solar fault detection, attendance management and health monitoring. New systems can be added as they are ready.</p></div>' +
+    '<a class="studio-text-link" href="products/">Explore all products ' + ICON.arr + '</a></div>' +
+    '<div class="home-products-grid">' + cards + '</div></div></section>';
+}
 function buildHome() {
   const slides = HOME_SHOWCASE.map((slide,index) =>
     '<article class="studio-board-slide' + (index===0 ? ' is-active' : '') + '" data-project-slide aria-hidden="' + (index===0 ? 'false' : 'true') + '">' +
@@ -486,6 +551,7 @@ function buildHome() {
     '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>ENGINEERING CAPABILITIES</span><b>Product development</b><i></i><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>PCB design</b></div></section>',
     '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">HOW WE WORK</span><h2>A considered process, from first brief to handover.</h2><p>Every engagement is scoped around the product requirements. The relevant disciplines, review points and final outputs are agreed before development moves ahead.</p></div><div class="studio-process-grid">'+steps+'</div></div></section>',
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One connected product.</h2><p>Bring together the design, electronics and embedded work that your product actually needs.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
+    homeProductsSection(),
     '<section class="studio-section studio-work-link"><div class="wrap studio-work-link-inner"><div><span class="studio-kicker">CURRENT PROJECT PORTFOLIO</span><h2>See the PCB designs currently in our portfolio.</h2><p>The Work page shows the original 2D layouts and 3D visualisations for the current board projects. More project categories will be added as real work becomes available.</p></div><a class="btn btn-p" href="work/">Explore PCB portfolio '+ICON.arr+'</a></div></section>',
     '<section class="studio-section studio-research"><div class="wrap"><div class="studio-section-head studio-section-head-row"><div><span class="studio-kicker">RESEARCH & ENGINEERING NOTES</span><h2>Make the engineering decisions understandable.</h2><p>A growing technical library on microcontrollers, firmware architecture, PCB review and product development.</p></div><a class="studio-text-link" href="research/">Explore research and notes '+ICON.arr+'</a></div><div class="studio-note-grid">'+research+'</div><p class="studio-disclaimer">These are technical explanations and design considerations—not claims of completed experiments, certifications or measured product performance.</p></div></section>',
     '<section class="studio-section studio-about"><div class="wrap studio-about-panel"><div><span class="studio-kicker">ABOUT LINQORE</span><h2>Practical thinking for products that have to work.</h2></div><div><p>'+escapeHtml(DATA.about.intro)+'</p><p>Our approach connects requirements, mechanical fit, electronic architecture, embedded behaviour and clear technical documentation.</p><a class="studio-text-link" href="about/">Learn more about Linqore '+ICON.arr+'</a></div></div></section>',
