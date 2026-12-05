@@ -101,27 +101,55 @@
     ]
   },
   "faq": {
-    "title": "Questions before you start",
+    "title": "Straight answers before you start",
     "items": [
       {
-        "q": "What does Linqore focus on?",
-        "a": "Linqore focuses on product design and development, embedded systems solutions, and PCB design and electronics."
+        "q": "What kind of work does Linqore take on?",
+        "a": "Linqore focuses on physical product design and development, embedded systems solutions, and PCB design and electronics. A project can cover one discipline or combine them when the product needs an integrated approach."
       },
       {
-        "q": "Can I start with only an idea?",
-        "a": "Yes. A project can begin with a discussion about the idea, its requirements and the most practical next step."
+        "q": "Can I contact you if I only have an idea?",
+        "a": "Yes. You do not need a finished design. Describe the problem, what you want the product to do, who will use it and any constraints you already know. We can discuss feasibility and identify a sensible first step."
       },
       {
-        "q": "Which microcontrollers are suitable for your embedded work?",
-        "a": "The platform depends on the product requirements. Common options include ESP32 and STM32, with firmware developed in C or C++ where appropriate."
+        "q": "What information should I share for an initial discussion?",
+        "a": "Share the intended function, operating environment, expected inputs and outputs, power source, size constraints, preferred components if known, target quantity and any sketches or existing files. It is fine if some details are not decided yet."
       },
       {
-        "q": "What files can be included in a PCB handover?",
-        "a": "Depending on the agreed scope, a handover can include schematics, native PCB files, Gerbers, drill files, a bill of materials and design-check notes."
+        "q": "How does a project normally move forward?",
+        "a": "We first clarify the requirements and constraints, then agree the engineering scope, milestones and deliverables. Design and development follow, with review points to discuss decisions and resolve open questions before the agreed handover."
       },
       {
-        "q": "How do I request a quotation?",
-        "a": "Use the contact form to describe your product and select the service you need. Linqore will review the details and reply with a proposed scope and quotation."
+        "q": "Can product design, firmware and PCB design be handled together?",
+        "a": "Yes. These services can be scoped together so that enclosure requirements, component selection, firmware interfaces and PCB layout are considered as parts of the same product. The exact combination depends on the project."
+      },
+      {
+        "q": "Which microcontrollers and development languages do you work with?",
+        "a": "Platform selection depends on the required performance, peripherals, connectivity, power use, cost and development constraints. ESP32 and STM32 are common options, with embedded firmware typically developed in C or C++ where appropriate."
+      },
+      {
+        "q": "What is included in a PCB design handover?",
+        "a": "The agreed handover may include schematic files, native PCB design files, Gerber files, drill data, a bill of materials and design-rule check notes. The exact file list and revision state are confirmed in the project scope."
+      },
+      {
+        "q": "Do you manufacture or assemble the finished product?",
+        "a": "The core services described here are engineering design and development. PCB fabrication, component procurement, assembly, enclosure production and full product manufacturing are separate activities and must be discussed and agreed explicitly; they are not automatically included in a design quotation."
+      },
+      {
+        "q": "How long will my project take and what will it cost?",
+        "a": "Time and cost depend on complexity, technical risk, required deliverables, component availability and the number of review cycles. After understanding the requirements, we can propose a project-specific scope, estimate and schedule. We do not publish one fixed price for every project."
+      },
+      {
+        "q": "Will I receive the design source files?",
+        "a": "The handover file list and any licensing or ownership terms are agreed before work begins. If native source files, firmware source, CAD files or manufacturing outputs are required, they should be explicitly listed in the quotation or written scope."
+      },
+      {
+        "q": "Can you work with an existing design or incomplete prototype?",
+        "a": "Yes, an existing schematic, PCB, firmware project, CAD model or prototype can be reviewed as part of a defined task. Please share what exists, what is not working and what outcome you need. Any review or redesign work is scoped separately."
+      },
+      {
+        "q": "Can we work remotely if we are outside Islamabad?",
+        "a": "Initial discussions and many design reviews can be handled remotely. The communication method, review frequency, file exchange and any need for physical hardware or in-person work are agreed according to the project."
       }
     ]
   },
