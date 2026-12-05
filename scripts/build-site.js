@@ -508,10 +508,12 @@ function homeProductsSection() {
 }
 function buildHome() {
   const steps = [
-    ["01", "Discover", "Define the product need, users, operating conditions and engineering constraints."],
-    ["02", "Architect", "Plan the mechanical structure, electronics, interfaces and embedded behaviour."],
-    ["03", "Develop", "Coordinate CAD, circuit design, PCB layout and firmware implementation."],
-    ["04", "Verify & hand over", "Review the agreed functions, check the design and prepare the engineering outputs."]
+    ["01", "Idea & brainstorming", "Explore the initial idea, intended users, problem to solve and possible product directions."],
+    ["02", "Feasibility research", "Assess technical feasibility, key risks, operating conditions, constraints and realistic development scope."],
+    ["03", "Product research & sourcing", "Research comparable products, suitable components, modules, materials, suppliers and practical alternatives."],
+    ["04", "Product design", "Shape the product concept and engineering design across mechanical structure, electronics, PCB and embedded functions."],
+    ["05", "Integrated development", "Bring mechanical CAD, circuit and PCB engineering, firmware and system interfaces together as one coordinated product."],
+    ["06", "Review & handover", "Review the design against agreed requirements, address feedback, and hand over the agreed files, documentation and next-step guidance."]
   ].map(([number, title, description]) =>
     '<article class="studio-step"><small>STAGE ' + number + '</small><h3>' + title + '</h3><p>' + description + '</p></article>'
   ).join("");
@@ -527,7 +529,7 @@ function buildHome() {
     '</div>' + homeDisciplineMap() + '</div></section>',
     '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>ENGINEERING CAPABILITIES</span><b>Product development</b><i></i><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>PCB design</b></div></section>',
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One connected product.</h2><p>Bring together the design, electronics and embedded work that your product actually needs.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
-    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">HOW WE WORK</span><h2>A clear engineering cycle, from first brief to handover.</h2><p>Each stage has a defined purpose. The level of design, testing and documentation is agreed around the product requirements.</p></div><div class="studio-process-grid">'+steps+'</div><p class="studio-cycle-note">Review and feedback guide the next design iteration.</p></div></section>',
+    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">IDEA TO PRODUCT DEVELOPMENT</span><h2>One connected process. From the first idea to a reviewed handover.</h2><p>We can support the early thinking and research as well as the engineering itself. Mechanical design, embedded development and PCB engineering are coordinated around one product plan—not treated as disconnected tasks.</p></div><div class="studio-process-grid">'+steps+'</div><p class="studio-cycle-note">The process can begin at the idea stage or at a later stage if you already have a concept, prototype or defined requirement. Review and feedback are built into the development cycle.</p></div></section>',
     homeProductsSection(),
     '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product idea or an engineering requirement?</h2><p>Share what you are developing, what already exists and what you need to achieve. We will help define a practical next step.</p><div class="cta-details"><span>Islamabad, Pakistan</span><a href="tel:'+TEL+'">'+escapeHtml(PHONE)+'</a><a href="'+WA+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
   ].join("\n");
