@@ -333,11 +333,17 @@ function buildHome() {
     '<div class="workflow-item"><span>02</span><div><b>Define the engineering scope</b><p>Product structure, electronics, embedded behaviour and interfaces.</p></div></div>',
     '<div class="workflow-item"><span>03</span><div><b>Develop and review</b><p>Design work, technical checks and agreed documentation.</p></div></div>',
     '</div></div></section>',
+    '<section class="sec working-section"><div class="wrap"><div class="sec-h"><span class="kick">Working principles</span><h2>Clear expectations at every stage.</h2><p>Good engineering work needs clear decisions, agreed outputs and open communication. These are the principles that shape each project.</p></div><div class="working-grid">',
+    '<article><span>01</span><h3>Agree the scope first</h3><p>Define the problem, included tasks, exclusions and expected outputs before development begins.</p></article>',
+    '<article><span>02</span><h3>Make decisions visible</h3><p>Discuss key component, architecture and design choices with their practical trade-offs.</p></article>',
+    '<article><span>03</span><h3>Review as work progresses</h3><p>Use agreed checkpoints to review progress, clarify questions and confirm the next stage.</p></article>',
+    '<article><span>04</span><h3>Hand over agreed files</h3><p>List the source files, design documents and supporting notes included in the final handover.</p></article>',
+    '</div></div></section>',
     '<section class="sec company-section"><div class="wrap company-panel"><div><span class="kick">About Linqore</span><h2>Practical thinking for products that have to work.</h2></div>',
     '<div><p>' + escapeHtml(DATA.about.intro) + '</p><p>We focus on the engineering behind physical products: the design, electronics and embedded logic that need to work together.</p>',
     '<a class="text-link" href="about/">More about Linqore ' + ICON.arr + '</a></div></div></section>',
     '<section class="sec sec-soft faq-section"><div class="wrap"><div class="sec-h"><span class="kick">Before we start</span><h2>Common project questions</h2></div>' +
-    faq(DATA.faq.items.slice(0, 3).map((item) => [item.q, item.a])) + '</div></section>',
+    faq(DATA.faq.items.slice(0, 6).map((item) => [item.q, item.a])) + '</div></section>',
     ctaBand("Have a product to develop?", "Share your idea, existing design or engineering challenge. We will discuss the requirements and a practical next step.")
   ].join("\n");
 
