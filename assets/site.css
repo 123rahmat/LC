@@ -162,6 +162,7 @@ svg.arr{width:1em;height:1em;flex:none}
 /* Services workflow */
 .process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
 .step{min-width:0;padding:26px 28px 24px 0}
+.step:nth-child(3n+1){padding-left:0;border-left:0}
 .step:nth-child(3n+2),.step:nth-child(3n+3){padding-left:28px;border-left:1px solid var(--line-strong)}
 .step:nth-child(n+4){border-top:1px solid var(--line-strong);padding-top:28px}
 .step .n{display:grid;place-items:center;width:44px;height:44px;margin-bottom:18px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--blue)}
