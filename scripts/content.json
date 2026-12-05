@@ -339,5 +339,139 @@
         "renderHeight": 2241
       }
     ]
+  },
+  "research": {
+    "intro": "A practical collection of technical notes on microcontrollers, embedded firmware, PCB design and product development. The focus is on understanding design choices, trade-offs and review methods before they become product decisions.",
+    "notes": [
+      {
+        "id": "microcontroller-architecture",
+        "kind": "MICROCONTROLLER SYSTEMS",
+        "title": "Choosing a microcontroller around the system requirements",
+        "summary": "A microcontroller should be selected by the work the device must perform—not simply by its clock speed or popularity.",
+        "sections": [
+          {
+            "heading": "Start with inputs, outputs and timing",
+            "copy": "List the sensors, actuators, communication links and user interfaces the product needs. Then identify which tasks are time-critical, how often data must be sampled and which peripherals can support the design directly.",
+            "points": [
+              "GPIO count and electrical limits",
+              "Timers, PWM, capture and compare requirements",
+              "ADC channels, resolution and sampling needs",
+              "UART, SPI, I2C, CAN or other required interfaces"
+            ]
+          },
+          {
+            "heading": "Consider memory, compute and power together",
+            "copy": "Flash capacity affects the firmware image and update strategy. RAM affects buffers, stacks and runtime state. CPU performance matters, but it should be evaluated alongside peripheral capability, power consumption, package availability and the development toolchain.",
+            "points": [
+              "Flash and RAM headroom for future changes",
+              "Clock and processing needs for the actual workload",
+              "Sleep modes and power budget",
+              "Package, supply availability and lifecycle"
+            ]
+          },
+          {
+            "heading": "Make the choice traceable",
+            "copy": "A short selection table helps compare candidate devices against the same requirements. Record the reasons for the choice and any constraints that need to be revisited during schematic and firmware review."
+          }
+        ]
+      },
+      {
+        "id": "embedded-firmware-architecture",
+        "kind": "EMBEDDED FIRMWARE",
+        "title": "Superloop, interrupts and RTOS: choosing a firmware structure",
+        "summary": "The right firmware architecture depends on task timing, concurrency, complexity and the cost of coordinating shared resources.",
+        "sections": [
+          {
+            "heading": "A superloop can be a good starting point",
+            "copy": "A simple main loop repeatedly checks state and runs work that is ready. It is often sufficient for small devices with a limited number of tasks and predictable timing. Care is needed to keep each operation bounded so one slow task does not delay the rest.",
+            "points": [
+              "Keep loop work short and predictable",
+              "Avoid long blocking delays",
+              "Use state machines for multi-step behaviour"
+            ]
+          },
+          {
+            "heading": "Use interrupts for events that need prompt attention",
+            "copy": "Interrupts allow hardware or timer events to request service without waiting for the main loop. Interrupt handlers should generally do the minimum necessary: capture the event, preserve essential data and signal the main program or task to do the heavier work.",
+            "points": [
+              "Keep interrupt service routines short",
+              "Protect shared data from race conditions",
+              "Consider priority, latency and interrupt nesting"
+            ]
+          },
+          {
+            "heading": "An RTOS is not the same as multicore",
+            "copy": "A real-time operating system schedules tasks and provides mechanisms such as queues, semaphores and timers. It can help when a device has several independently timed activities, but it also introduces configuration and concurrency considerations. An RTOS does not itself mean that a microcontroller has multiple cores."
+          }
+        ]
+      },
+      {
+        "id": "pcb-design-review",
+        "kind": "PCB DESIGN",
+        "title": "A practical PCB review: from schematic to fabrication package",
+        "summary": "A board review should cover electrical intent, component footprints, placement, routing and the files needed by the next person in the workflow.",
+        "sections": [
+          {
+            "heading": "Review the schematic before the board layout",
+            "copy": "Check power paths, connector pinouts, protection, component ratings, signal direction and reference design requirements. Confirm that the schematic communicates the intended circuit clearly and that selected parts have suitable footprints.",
+            "points": [
+              "Verify net names and connector pin assignments",
+              "Check polarity, ratings and package variants",
+              "Review decoupling and power-entry arrangements"
+            ]
+          },
+          {
+            "heading": "Review placement and routing in context",
+            "copy": "Component placement affects current paths, noise, heat, service access and mechanical fit. Routing should be reviewed against the circuit's electrical needs, layer stack-up, manufacturing constraints and the enclosure or mounting arrangement.",
+            "points": [
+              "Keep critical paths short and intentional",
+              "Plan return paths and grounding",
+              "Check clearances, copper widths and thermal needs",
+              "Confirm mounting holes, connectors and board outline"
+            ]
+          },
+          {
+            "heading": "Prepare a clear handover",
+            "copy": "Electrical rule checks and design rule checks help identify issues, but they do not replace an engineering review. The fabrication package should be consistent, revision-controlled and matched to the agreed handover.",
+            "points": [
+              "Gerber and drill data",
+              "Bill of materials and assembly data where required",
+              "Native design files and revision notes",
+              "Recorded ERC / DRC results and unresolved exceptions"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cad-to-prototype",
+        "kind": "PRODUCT DESIGN & CAD",
+        "title": "From a SOLIDWORKS model to a product that can be prototyped",
+        "summary": "A useful CAD handover must account for more than an attractive 3D render: fit, clearances, interfaces, manufacturing and assembly all matter.",
+        "sections": [
+          {
+            "heading": "Build the model around function",
+            "copy": "Identify the main components, how they connect and what needs to move, be accessed or be serviced. Establish the critical dimensions and interfaces before adding cosmetic details.",
+            "points": [
+              "Overall envelope and mounting points",
+              "Connector access and cable routing",
+              "Board, battery and component clearances"
+            ]
+          },
+          {
+            "heading": "Review assemblies and tolerances",
+            "copy": "An assembly should be checked for interference, realistic fit and the clearances needed for the selected manufacturing method. Tolerances should reflect how the parts will actually be made and assembled.",
+            "points": [
+              "Interference and clearance checks",
+              "Fasteners, snap-fits and assembly access",
+              "Wall thickness and draft where relevant"
+            ]
+          },
+          {
+            "heading": "Prepare files for the next stage",
+            "copy": "A handover can include native CAD files, neutral exchange formats, dimensioned drawings and a parts list. The exact package depends on the agreed prototype or manufacturing route."
+          }
+        ]
+      }
+    ]
   }
 }
