@@ -485,9 +485,9 @@
         "number": "01",
         "title": "Solar Fault Detection System",
         "category": "ENERGY MONITORING",
-        "tagline": "Sensor-based solar fault detection using a mathematical model and Wi-Fi MQTT communication.",
-        "summary": "An embedded solar-monitoring system that evaluates sensor measurements against a mathematical model to identify abnormal operating conditions and report system status over Wi-Fi using MQTT.",
-        "overview": "The system collects operating measurements from sensors and processes them in an embedded controller. A mathematical model evaluates system behaviour and identifies conditions that indicate a possible fault. The controller communicates measurements and fault status over Wi-Fi using the MQTT messaging protocol, allowing a connected monitoring application or service to receive updates.",
+        "tagline": "A sensor-based solar fault detection system using a mathematical model and Wi-Fi MQTT communication.",
+        "summary": "Solar measurements are processed by an embedded controller and evaluated through a mathematical model. The system publishes operating data and fault status over Wi-Fi using MQTT.",
+        "overview": "Sensors collect the solar installation measurements used by the system. An embedded controller processes those readings and evaluates operating behaviour with a mathematical model to identify abnormal conditions. The controller then sends telemetry and fault status over Wi-Fi through MQTT to the connected monitoring endpoint.",
         "image": "https://images.pexels.com/photos/4254170/pexels-photo-4254170.jpeg?cs=srgb&dl=pexels-gustavo-fring-4254170.jpg&fm=jpg",
         "imageAlt": "Solar technician inspecting a solar panel installation",
         "focus": [
@@ -504,20 +504,46 @@
         ],
         "workflow": [
           {
+            "icon": "sensor",
             "title": "Measure",
-            "description": "Sensors collect the solar-system measurements required by the monitoring model."
+            "description": "Sensors collect the solar-installation measurements used by the model."
           },
           {
+            "icon": "chip",
             "title": "Process",
-            "description": "The embedded controller prepares the sensor readings for evaluation."
+            "description": "The embedded controller reads and prepares the incoming sensor data."
           },
           {
-            "title": "Detect",
-            "description": "A mathematical model evaluates operating behaviour and identifies abnormal conditions."
+            "icon": "math",
+            "title": "Evaluate",
+            "description": "The mathematical model evaluates operating behaviour and identifies abnormal conditions."
           },
           {
-            "title": "Transmit",
-            "description": "Wi-Fi sends measurements and fault information to the monitoring endpoint through MQTT."
+            "icon": "wifi",
+            "title": "Publish",
+            "description": "Wi-Fi carries measurements and fault status to the monitoring endpoint over MQTT."
+          }
+        ],
+        "architecture": [
+          {
+            "icon": "sensor",
+            "title": "Sensor inputs",
+            "detail": "Solar-system measurements"
+          },
+          {
+            "icon": "chip",
+            "title": "Embedded controller",
+            "detail": "Readings and signal processing"
+          },
+          {
+            "icon": "math",
+            "title": "Mathematical model",
+            "detail": "Operating-state evaluation"
+          },
+          {
+            "icon": "wifi",
+            "title": "Wi-Fi · MQTT",
+            "detail": "Telemetry and fault messages"
           }
         ]
       },
@@ -527,39 +553,65 @@
         "number": "02",
         "title": "Smart Attendance Management System",
         "category": "DIGITAL RECORD MANAGEMENT",
-        "tagline": "Fingerprint-based employee attendance with HTTP data transfer to a database.",
-        "summary": "An attendance system that registers employees and their fingerprint identities, captures attendance events and sends the resulting records to a database using HTTP.",
-        "overview": "The system maintains employee records and links each employee with their enrolled fingerprint. When an employee uses the fingerprint reader, the system identifies the person and records the attendance event. Attendance information is then sent to the database through an HTTP request so records can be stored and retrieved by the management application.",
+        "tagline": "Employee attendance capture with HTTP transfer to a central database.",
+        "summary": "Employee records are maintained in the system. Attendance events are captured against the relevant employee and sent to the central database through HTTP.",
+        "overview": "The system keeps employee information and records attendance events against the relevant employee. When an attendance event is captured, the controller prepares the employee and time information and sends it to the database using an HTTP request. The stored records can then be retrieved by the management side for attendance review.",
         "image": "https://images.pexels.com/photos/17155842/pexels-photo-17155842.jpeg?cs=srgb&dl=pexels-cookiecutter-17155842.jpg&fm=jpg",
         "imageAlt": "Finger being scanned at an electronic access terminal",
         "focus": [
           "Employee registration and maintenance of employee information",
-          "Fingerprint enrolment and identity matching at the attendance terminal",
-          "Attendance-event capture with the relevant employee and time information",
-          "HTTP-based transfer of attendance records to the database"
+          "Attendance-event capture associated with the correct employee",
+          "Recording the relevant attendance date and time",
+          "HTTP-based transfer of attendance records to the central database"
         ],
         "considerations": [
-          "Reliable fingerprint enrolment and matching",
           "Consistent employee identifiers and attendance timestamps",
-          "HTTP request handling, network failures and safe retry behaviour",
+          "Reliable event capture and protection against duplicate submissions",
+          "HTTP request handling, network failures and retry behaviour",
           "Database validation, access control and protection of employee records"
         ],
         "workflow": [
           {
-            "title": "Register",
-            "description": "Add each employee to the system and enrol the employee's fingerprint."
+            "icon": "users",
+            "title": "Register employees",
+            "description": "Create and maintain the employee records used by the attendance system."
           },
           {
-            "title": "Identify",
-            "description": "The fingerprint reader matches a scan to the enrolled employee record."
+            "icon": "clipboard-check",
+            "title": "Capture attendance",
+            "description": "Capture an attendance event and associate it with the relevant employee."
           },
           {
-            "title": "Record",
-            "description": "The system creates an attendance event with the employee identity and time."
+            "icon": "clock",
+            "title": "Prepare the record",
+            "description": "Add the event time and employee information to the attendance record."
           },
           {
-            "title": "Send",
-            "description": "The attendance record is transferred to the database through the HTTP protocol."
+            "icon": "database",
+            "title": "Send via HTTP",
+            "description": "Transfer the attendance record to the central database over HTTP."
+          }
+        ],
+        "architecture": [
+          {
+            "icon": "users",
+            "title": "Employee records",
+            "detail": "Employee identity and details"
+          },
+          {
+            "icon": "clipboard-check",
+            "title": "Attendance terminal",
+            "detail": "Capture employee attendance"
+          },
+          {
+            "icon": "globe",
+            "title": "HTTP request",
+            "detail": "Submit the attendance event"
+          },
+          {
+            "icon": "database",
+            "title": "Central database",
+            "detail": "Store and retrieve records"
           }
         ]
       },
@@ -569,17 +621,17 @@
         "number": "03",
         "title": "Health Monitoring System",
         "category": "SENSOR-BASED MONITORING",
-        "tagline": "Real-time patient monitoring with vital readings, GSM communication and GPS location.",
-        "summary": "A connected patient-monitoring system that measures blood pressure, heart rate and blood oxygen saturation, then uses GSM and GPS to communicate readings and patient location to a hospital or nominated family contacts.",
-        "overview": "The system brings together sensors for blood pressure, heart rate and blood oxygen saturation (SpO₂) with an embedded controller. GPS provides the patient's location, while a GSM module provides the communication link for sending real-time monitoring information and location to a hospital or nominated family contacts. The purpose is to make the latest available readings and patient location easier to communicate when assistance is needed.",
+        "tagline": "Real-time patient monitoring with blood pressure, heart rate, SpO₂, GSM and GPS.",
+        "summary": "The system measures blood pressure, heart rate and blood oxygen saturation, obtains the patient's GPS location and uses GSM to send the latest monitoring information to a hospital or nominated family contacts.",
+        "overview": "Blood-pressure, heart-rate and blood-oxygen sensors provide patient readings to an embedded controller. A GPS module obtains the patient's location when a valid signal is available. The controller prepares the latest readings and location information, then uses a GSM module to send them to a configured hospital or nominated family contacts.",
         "image": "https://images.pexels.com/photos/6291292/pexels-photo-6291292.jpeg?cs=srgb&dl=pexels-shvetsa-6291292.jpg&fm=jpg",
         "imageAlt": "Pulse oximeter measuring a patient's oxygen saturation",
         "focus": [
-          "Blood-pressure measurement through the selected pressure-monitoring sensor",
-          "Heart-rate and pulse measurement",
+          "Blood-pressure measurement using the selected pressure sensor",
+          "Heart-rate measurement",
           "Blood oxygen saturation (SpO₂) measurement",
-          "GPS location capture for the patient",
-          "GSM communication to share the readings and location with a hospital or family contacts"
+          "GPS location capture when a valid location fix is available",
+          "GSM communication of readings and location to a hospital or family contacts"
         ],
         "considerations": [
           "Sensor accuracy, calibration and correct use of each measurement module",
@@ -590,23 +642,49 @@
         ],
         "workflow": [
           {
-            "title": "Measure",
-            "description": "The monitoring sensors acquire blood-pressure, heart-rate and SpO₂ readings."
+            "icon": "heart-pulse",
+            "title": "Measure vital signs",
+            "description": "Sensors acquire blood pressure, heart rate and SpO₂ readings."
           },
           {
-            "title": "Locate",
-            "description": "The GPS module obtains the patient's current location when a valid fix is available."
+            "icon": "map-pin",
+            "title": "Obtain location",
+            "description": "The GPS module obtains the patient's location when a valid fix is available."
           },
           {
-            "title": "Prepare",
-            "description": "The embedded controller combines the latest readings with the available location information."
+            "icon": "cpu",
+            "title": "Prepare information",
+            "description": "The controller combines the latest available readings with location information."
           },
           {
-            "title": "Communicate",
-            "description": "The GSM module transmits monitoring information and location to the configured hospital or family contact."
+            "icon": "radio-tower",
+            "title": "Send to contacts",
+            "description": "The GSM module sends the monitoring information to the configured hospital or family contacts."
           }
         ],
-        "safetyNote": "This is an engineering monitoring system and is not presented as a clinically validated medical device. Its readings must not be relied on for diagnosis or treatment. Clinical accuracy, electrical safety and regulatory compliance require appropriate independent validation before medical use."
+        "safetyNote": "This is an engineering monitoring system, not a clinically validated medical device. Its readings must not be relied on for diagnosis or treatment. Clinical accuracy, electrical safety and regulatory compliance require appropriate independent validation before medical use.",
+        "architecture": [
+          {
+            "icon": "heart-pulse",
+            "title": "Vital sensors",
+            "detail": "Blood pressure · Heart rate · SpO₂"
+          },
+          {
+            "icon": "cpu",
+            "title": "Embedded controller",
+            "detail": "Collect and prepare readings"
+          },
+          {
+            "icon": "map-pin",
+            "title": "GPS location",
+            "detail": "Patient location when available"
+          },
+          {
+            "icon": "radio-tower",
+            "title": "GSM communication",
+            "detail": "Hospital and family contacts"
+          }
+        ]
       }
     ]
   }
