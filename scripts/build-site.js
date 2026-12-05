@@ -160,10 +160,6 @@ const SERVICE_IMAGES = {
   "pcb-design": {
     src: "https://images.pexels.com/photos/35652412/pexels-photo-35652412.jpeg?auto=compress&cs=tinysrgb&w=1600",
     alt: "Close-up of electronic circuit board components"
-  },
-  "prototype": {
-    src: "https://images.pexels.com/photos/30415869/pexels-photo-30415869.jpeg?cs=srgb&dl=pexels-jakubzerdzicki-30415869.jpg&fm=jpg",
-    alt: "Designer reviewing a 3D prototype on a tablet beside 3D printers"
   }
 };
 function svgArt(kind) {
