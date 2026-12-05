@@ -205,7 +205,7 @@ def ld(obj):
 
 ORG = {"@type": "ProfessionalService", "@id": BASE + "#org", "name": "Linqore", "url": BASE, "foundingDate": "2025",
        "image": BASE + "og-image.png", "logo": BASE + "og-image.png", "telephone": PHONE,
-       "description": "Engineering and software for connected products: embedded systems, IoT platforms, web applications and mobile apps.",
+       "description": "Product design, PCB and electronics engineering, embedded systems, IoT and software development.",
        "address": {"@type": "PostalAddress", "addressLocality": C["city"], "addressCountry": "PK"},
        "areaServed": {"@type": "Country", "name": "Pakistan"}, "currenciesAccepted": "PKR",
        "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "customer service", "availableLanguage": ["English", "Urdu"]}}
@@ -324,13 +324,13 @@ pages = []
 
 # ---------------------------------------------------------------- HOME
 H = A["hero"]
-pipe_icons = ["sim", "chip", "wifi", "db"]
-CYCLE = '''<figure class="cycle" aria-label="Our work cycle: simulation, embedded system, IoT connectivity, database and dashboards">
+pipe_icons = ["layers", "chip", "chip", "cloud"]
+CYCLE = '''<figure class="cycle" aria-label="Our work cycle: product definition, electronics and PCB, embedded firmware, integration and validation">
 <svg class="cy-ring" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="cyg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle class="trk" cx="200" cy="200" r="130"/><circle class="flw" cx="200" cy="200" r="130"/><circle class="in" cx="200" cy="200" r="84"/></svg>
 <div class="cy-orbit" aria-hidden="true"><span></span></div>
 <div class="cy-hub"><span class="cy-logo">{LOGO}</span></div>
 {STAGES}
-<figcaption class="sr">We simulate the system, build the embedded device, connect it through IoT and store its data in a database shown on live dashboards.</figcaption>
+<figcaption class="sr">We define the product, design the electronics and PCB, develop embedded firmware, and integrate and validate the complete prototype.</figcaption>
 </figure>
 '''
 STAGES = "".join(
@@ -373,7 +373,7 @@ home = f'''<section class="hero"><canvas id="net" aria-hidden="true"></canvas><d
 {MARQ}
 
 <section class="proof" aria-label="Results"><div class="wrap"><div class="stats" data-rv>
-<div><b>7</b><span>Systems delivered, device to app</span></div><div><b>6</b><span>Engineering disciplines in one team</span></div>
+<div><b>7</b><span>Projects and prototypes documented</span></div><div><b>6</b><span>Connected product engineering layers</span></div>
 <div><b>4</b><span>Connectivity options: Wi-Fi, GSM, BLE, wired</span></div><div><b>100%</b><span>Written scope before work starts</span></div>
 </div></div></section>
 
@@ -396,7 +396,7 @@ pages.append(page("", "Linqore | Product Design, PCB and Embedded Engineering",
     home, [dict(ORG, **{"@context": "https://schema.org"}), {"@context": "https://schema.org", "@type": "WebSite", "name": "Linqore", "url": BASE}], "home"))
 
 # ---------------------------------------------------------------- SERVICES overview
-svc = phero("Services", "Engineering services for connected products", A["services"]["sub"], [("Home", ""), ("Services", "services/")], "services") + f'''
+svc = phero("Services", "Product design and engineering services", A["services"]["sub"], [("Home", ""), ("Services", "services/")], "services") + f'''
 <section class="sec"><div class="wrap">
 <div class="sec-h" data-rv><span class="kick">Core services</span><h2>Choose the service you need</h2></div>
 <div class="cards two">{"".join(f'<a class="card" href="../{s["slug"]}/" data-rv><div class="ico-b">{ICON[s["icon"]]}</div><h3>{e(s["nav"])}</h3><p>{e(s["intro"])}</p>{tags(s["tech"][:5])}<span class="more">Explore {e(lc(s["nav"]))} {ICON["arr"]}</span></a>' for s in SERVICES)}</div>
@@ -497,7 +497,7 @@ contact = phero("Contact", "Tell us about your project", A["request"]["sub"], [(
 </div></section>
 <section class="sec alt"><div class="wrap"><div class="sec-h c" data-rv><span class="kick">FAQ</span><h2>{e(A["faq"]["title"])}</h2></div>{faq_html(faq_items)}</div></section>'''
 pages.append(page("contact/", "Contact Linqore: Request a Quotation",
-    "Request a quotation from Linqore for websites, embedded systems, IoT solutions or mobile apps. Reply by WhatsApp, phone or email.",
+    "Request a quotation from Linqore for product design, PCB and electronics engineering, embedded systems, IoT or software development.",
     contact, [crumbs_ld([("Home", ""), ("Contact", "contact/")]), faq_ld(faq_items)], "contact"))
 
 # ---------------------------------------------------------------- LEGAL
