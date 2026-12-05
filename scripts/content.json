@@ -488,8 +488,6 @@
         "tagline": "A sensor-based solar fault detection system using a mathematical model and Wi-Fi MQTT communication.",
         "summary": "Solar measurements are processed by an embedded controller and evaluated through a mathematical model. The system publishes operating data and fault status over Wi-Fi using MQTT.",
         "overview": "Sensors collect the solar installation measurements used by the system. An embedded controller processes those readings and evaluates operating behaviour with a mathematical model to identify abnormal conditions. The controller then sends telemetry and fault status over Wi-Fi through MQTT to the connected monitoring endpoint.",
-        "image": "https://images.pexels.com/photos/4254170/pexels-photo-4254170.jpeg?cs=srgb&dl=pexels-gustavo-fring-4254170.jpg&fm=jpg",
-        "imageAlt": "Solar technician inspecting a solar panel installation",
         "focus": [
           "Sensor inputs provide operating measurements from the solar installation",
           "An embedded controller processes the collected measurements",
@@ -556,8 +554,6 @@
         "tagline": "Employee attendance capture with HTTP transfer to a central database.",
         "summary": "Employee records are maintained in the system. Attendance events are captured against the relevant employee and sent to the central database through HTTP.",
         "overview": "The system keeps employee information and records attendance events against the relevant employee. When an attendance event is captured, the controller prepares the employee and time information and sends it to the database using an HTTP request. The stored records can then be retrieved by the management side for attendance review.",
-        "image": "https://images.pexels.com/photos/17155842/pexels-photo-17155842.jpeg?cs=srgb&dl=pexels-cookiecutter-17155842.jpg&fm=jpg",
-        "imageAlt": "Finger being scanned at an electronic access terminal",
         "focus": [
           "Employee registration and maintenance of employee information",
           "Attendance-event capture associated with the correct employee",
@@ -624,8 +620,6 @@
         "tagline": "Real-time patient monitoring with blood pressure, heart rate, SpO₂, GSM and GPS.",
         "summary": "The system measures blood pressure, heart rate and blood oxygen saturation, obtains the patient's GPS location and uses GSM to send the latest monitoring information to a hospital or nominated family contacts.",
         "overview": "Blood-pressure, heart-rate and blood-oxygen sensors provide patient readings to an embedded controller. A GPS module obtains the patient's location when a valid signal is available. The controller prepares the latest readings and location information, then uses a GSM module to send them to a configured hospital or nominated family contacts.",
-        "image": "https://images.pexels.com/photos/6291292/pexels-photo-6291292.jpeg?cs=srgb&dl=pexels-shvetsa-6291292.jpg&fm=jpg",
-        "imageAlt": "Pulse oximeter measuring a patient's oxygen saturation",
         "focus": [
           "Blood-pressure measurement using the selected pressure sensor",
           "Heart-rate measurement",
