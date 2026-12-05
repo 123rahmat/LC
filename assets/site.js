@@ -29,10 +29,8 @@
     nav();
     reveal();
     heroCanvas();
-    filters();
     form();
     spotlight();
-    sectionDots();
     var y = doc.getElementById('yr');
     if (y) y.textContent = String(new Date().getFullYear());
   });
