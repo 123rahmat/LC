@@ -477,7 +477,7 @@
   "products": {
     "title": "Engineering systems and product solutions",
     "intro": "A focused collection of systems designed around energy monitoring, attendance management and connected patient monitoring. Each overview explains the sensing, processing and communication flow used by the system.",
-    "note": "System descriptions reflect the design and functions outlined on each page. Hardware specifications and operating limits depend on the implemented revision.",
+    "note": "System visuals are illustrative and may not represent the final enclosure or exact hardware revision. System descriptions reflect the design and functions outlined on each page. Hardware specifications and operating limits depend on the implemented revision.",
     "items": [
       {
         "id": "solar-fault-detection",
@@ -535,7 +535,9 @@
             "title": "Wi-Fi · MQTT",
             "detail": "Telemetry and fault messages"
           }
-        ]
+        ],
+        "visual": "assets/products/solar-system.svg",
+        "visualAlt": "Isometric visualisation of a solar monitoring array, sensor connections and embedded fault-detection controller."
       },
       {
         "id": "attendance-management",
@@ -593,7 +595,9 @@
             "title": "Central database",
             "detail": "Store and retrieve records"
           }
-        ]
+        ],
+        "visual": "assets/products/attendance-system.svg",
+        "visualAlt": "Isometric visualisation of an employee attendance terminal with display and biometric reader."
       },
       {
         "id": "health-monitoring",
@@ -654,7 +658,9 @@
             "title": "GSM communication",
             "detail": "Hospital and family contacts"
           }
-        ]
+        ],
+        "visual": "assets/products/health-monitoring.svg",
+        "visualAlt": "Isometric visualisation of a portable patient vital-sign hub, blood-pressure cuff and oxygen sensor."
       }
     ]
   }
