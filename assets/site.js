@@ -29,7 +29,6 @@
     nav();
     reveal();
     portfolioImages();
-    showcaseCarousel();
     form();
     var y = doc.getElementById('yr');
     if (y) y.textContent = String(new Date().getFullYear());
@@ -83,66 +82,6 @@
     window.addEventListener('resize', function () { if (window.innerWidth > 860) close(); });
   }
 
-  /* ---------- Accessible engineering showcase carousel ---------- */
-  function showcaseCarousel() {
-    var host = doc.querySelector('[data-project-carousel]');
-    if (!host) return;
-    var slides = Array.prototype.slice.call(host.querySelectorAll('[data-project-slide]'));
-    var dots = Array.prototype.slice.call(host.querySelectorAll('[data-project-go]'));
-    var previous = host.querySelector('[data-project-prev]');
-    var next = host.querySelector('[data-project-next]');
-    var counter = host.querySelector('[data-project-count]');
-    var status = host.querySelector('[data-project-status]');
-    if (slides.length < 2) return;
-    var active = 0;
-    var timer = null;
-    var total = slides.length;
-
-    function render(index) {
-      active = (index + total) % total;
-      slides.forEach(function (slide, i) {
-        var selected = i === active;
-        slide.classList.toggle('is-active', selected);
-        slide.setAttribute('aria-hidden', String(!selected));
-      });
-      dots.forEach(function (dot, i) {
-        dot.setAttribute('aria-current', String(i === active));
-      });
-      if (counter) counter.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
-      if (status) status.textContent = 'Showcase item ' + (active + 1) + ' of ' + total + ': ' +
-        (slides[active].querySelector('h3') ? slides[active].querySelector('h3').textContent : '');
-    }
-    function stop() {
-      if (timer !== null) {
-        window.clearInterval(timer);
-        timer = null;
-      }
-    }
-    function start() {
-      if (reduce || document.hidden || timer !== null) return;
-      timer = window.setInterval(function () { render(active + 1); }, 6500);
-    }
-
-    if (previous) previous.addEventListener('click', function () { stop(); render(active - 1); start(); });
-    if (next) next.addEventListener('click', function () { stop(); render(active + 1); start(); });
-    dots.forEach(function (dot, index) {
-      dot.addEventListener('click', function () { stop(); render(index); start(); });
-    });
-    host.addEventListener('mouseenter', stop);
-    host.addEventListener('mouseleave', start);
-    host.addEventListener('focusin', stop);
-    host.addEventListener('focusout', function (event) {
-      if (!host.contains(event.relatedTarget)) start();
-    });
-    host.addEventListener('touchstart', stop, { passive: true });
-    host.addEventListener('touchend', start, { passive: true });
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop(); else start();
-    });
-    render(0);
-    start();
-  }
-
   /* ---------- Reveal on scroll (only for elements that start off-screen) ---------- */
   function reveal() {
     if (reduce || !('IntersectionObserver' in window)) return;
@@ -163,7 +102,7 @@
 
   /* ---------- Portfolio and editorial image fallback ---------- */
   function portfolioImages() {
-    doc.querySelectorAll('.portfolio-preview-image img, .project-image-zoom img, .editorial-photo img, .studio-board-slide img, .service-overview-photo img, .service-reference-image img').forEach(function (img) {
+    doc.querySelectorAll('.project-image-zoom img, .service-overview-photo img, .service-feature-image img').forEach(function (img) {
       function showFallback() {
         var frame = img.closest('.portfolio-preview-image, .project-image-zoom, .editorial-photo, .studio-board-image, .service-overview-photo, .service-reference-image');
         if (!frame || frame.querySelector('.image-fallback')) return;
