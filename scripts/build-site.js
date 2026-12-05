@@ -204,7 +204,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a>',
     '<button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>',
     '<nav class="nav" id="nav" aria-label="Main">',
-    navLink(rel, "", "Home", "home", current),
+    navLink(rel, rel ? "" : "./", "Home", "home", current),
     '<div class="dd' + (serviceCurrent ? " cur" : "") + '"><button type="button" aria-expanded="false" aria-haspopup="true">Services ' + ICON.down + '</button><div class="dd-menu">' + serviceMenu + "</div></div>",
     navLink(rel, "about/", "About", "about", current),
     navLink(rel, "contact/", "Contact", "contact", current),
