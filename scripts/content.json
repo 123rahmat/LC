@@ -6,15 +6,15 @@
     "city": "Islamabad"
   },
   "hero": {
-    "eyebrow": "Product design · PCB engineering · Embedded systems · Islamabad",
-    "title": "Websites, apps and smart devices, engineered to work as one.",
-    "lead": "Linqore helps turn engineering ideas into working products: product design, electronic hardware, PCB development, embedded firmware, IoT connectivity and the software that brings everything together.",
-    "cta1": "Get a quote",
-    "cta2": "Explore our services",
+    "eyebrow": "Product design · Embedded systems solutions · PCB design · Pakistan",
+    "title": "Engineering ideas into practical products.",
+    "lead": "Linqore focuses on three connected engineering disciplines: product design, embedded systems solutions, and PCB design. From the first product concept to tested electronics and firmware, we help shape a clear path from idea to prototype.",
+    "cta1": "Discuss your project",
+    "cta2": "Explore our solutions",
     "points": [
-      "One team from concept to prototype",
-      "Hardware and software designed together",
-      "Clear scope, testing and documentation"
+      "Product concepts and practical design",
+      "Embedded firmware and control systems",
+      "Schematics, PCB layout and design files"
     ]
   },
   "quote": {
@@ -23,115 +23,59 @@
   },
   "pipeline": [
     {
-      "t": "Product definition",
-      "d": "Clarify requirements, feasibility and the mechanical, electronic and software architecture before detailed design begins.",
-      "m": "Requirements · Product concept · System architecture",
+      "t": "Product design",
+      "d": "Define the requirements, explore concepts and plan the product architecture and prototype.",
+      "m": "Requirements · Concepts · CAD",
       "wave": true
     },
     {
-      "t": "Electronics and PCB",
-      "d": "Develop the circuit, select components and design the board around power, signals, enclosure and manufacturing constraints.",
-      "m": "Schematics · KiCad · PCB layout",
-      "wave": false
-    },
-    {
-      "t": "Embedded firmware",
-      "d": "Build the device software for sensing, control, communication, power management and safe fault handling.",
+      "t": "Embedded systems",
+      "d": "Plan device behaviour and develop firmware for microcontrollers, sensors and control.",
       "m": "ESP32 · STM32 · C / C++",
       "wave": false
     },
     {
-      "t": "Integration and validation",
-      "d": "Bring hardware, firmware, apps and cloud services together, then test the prototype and document the handover.",
-      "m": "IoT · Apps · Prototype testing",
+      "t": "PCB design",
+      "d": "Develop schematics, select components, lay out the board and prepare fabrication files.",
+      "m": "Schematics · KiCad · PCB layout",
       "wave": false
     }
   ],
   "services": {
-    "title": "Engineering services, connected end to end",
-    "sub": "From an early product concept to a tested electronic system, choose one engineering service or bring the complete development process under one team.",
+    "title": "Three focused engineering solutions",
+    "sub": "Choose the engineering support your product needs. Each service has a clear scope and practical deliverables.",
     "items": [
       {
         "t": "Product design and development",
-        "d": "Turn an early idea into an engineered product through requirements, feasibility, concept development, CAD support, prototyping and design-for-manufacture planning.",
+        "d": "Shape an idea into a practical product through requirements, feasibility, concept development, CAD and prototype planning.",
         "tags": [
           "Product concept",
           "Requirements",
-          "CAD and 3D design",
-          "Prototyping",
-          "DFM"
+          "3D CAD",
+          "Enclosure design",
+          "Prototyping"
+        ]
+      },
+      {
+        "t": "Embedded systems solutions",
+        "d": "Develop firmware and control systems for microcontrollers, sensors, actuators and connected electronic devices.",
+        "tags": [
+          "ESP32",
+          "STM32",
+          "C / C++",
+          "Sensors and actuators",
+          "UART · SPI · I2C"
         ]
       },
       {
         "t": "PCB design and electronics",
-        "d": "Develop electronic hardware from circuit architecture and schematic capture through component selection, PCB layout, design checks and fabrication-ready documentation.",
+        "d": "Design electronic circuits and printed circuit boards, from schematics and component selection to layout and fabrication-ready files.",
         "tags": [
-          "Schematic capture",
+          "Schematic design",
           "KiCad",
           "PCB layout",
           "BOM and Gerber",
           "ERC / DRC"
-        ]
-      },
-      {
-        "t": "Embedded firmware",
-        "d": "The code that runs on the device: reading sensors, controlling motors and relays, managing communication, saving power and handling faults.",
-        "tags": [
-          "ESP32",
-          "STM32",
-          "Arduino",
-          "C and C++"
-        ]
-      },
-      {
-        "t": "IoT and connected systems",
-        "d": "Connect devices to applications and cloud services for monitoring, remote control, alerts and secure data exchange.",
-        "tags": [
-          "Wi-Fi",
-          "GSM / LTE",
-          "BLE",
-          "MQTT",
-          "HTTP"
-        ]
-      },
-      {
-        "t": "Simulation and engineering validation",
-        "d": "Model system behaviour, check control logic and test key assumptions before committing to hardware and production costs.",
-        "tags": [
-          "MATLAB / Simulink",
-          "Proteus",
-          "System modelling",
-          "Test plans"
-        ]
-      },
-      {
-        "t": "Mobile apps and dashboards",
-        "d": "Build interfaces that help operators configure devices, view live data, manage users and receive alerts.",
-        "tags": [
-          "Android",
-          "iOS",
-          "Web dashboards",
-          "REST APIs"
-        ]
-      },
-      {
-        "t": "Mechanical and enclosure design",
-        "d": "Support the physical product with enclosure concepts, 3D modelling, component fit checks and practical design-for-assembly considerations.",
-        "tags": [
-          "3D CAD",
-          "Enclosures",
-          "Fit checks",
-          "DFM"
-        ]
-      },
-      {
-        "t": "Integration, prototyping and support",
-        "d": "Bring electronics, firmware, enclosures and software together, support prototype bring-up and provide clear handover documentation.",
-        "tags": [
-          "Prototype integration",
-          "Board bring-up",
-          "Testing",
-          "Documentation"
         ]
       }
     ]
@@ -142,21 +86,21 @@
     "budgetHint": "e.g. a rough range"
   },
   "about": {
-    "title": "About us",
-    "intro": "Linqore is an engineering and technology company based in Islamabad, Pakistan. We bring product design, electronics, PCB development, embedded systems and software together to help turn ideas into practical working products.",
-    "story": "A successful product is more than a circuit board or an app. Its mechanical design, electronics, firmware, connectivity and user experience must work together.\nLinqore approaches product development as one connected engineering process. We help define the requirement, explore a practical architecture, design the hardware and software, and validate the prototype against its intended use.\nYou can engage us for a focused task such as PCB layout or firmware development, or for a broader product-development scope. Each engagement begins with clear deliverables, a realistic timeline and a written quotation.\n",
+    "title": "About Linqore",
+    "intro": "Linqore is an engineering company based in Islamabad, Pakistan, focused on product design, embedded systems solutions and PCB design.",
+    "story": "Linqore focuses on the practical engineering work needed to move an idea toward a working product.\\nWe help clarify requirements, shape product concepts, plan embedded control systems and develop electronic circuit boards.\\nEach project begins with a discussion about its purpose, constraints and expected deliverables. The scope, timeline and quotation are agreed before work begins.",
     "values": [
       {
-        "t": "Test before we build",
-        "d": "We prototype, simulate and test early, so problems are caught while they are still cheap to fix, on screens and on circuit boards alike."
+        "t": "Understand the product first",
+        "d": "We start by clarifying the purpose, operating conditions and requirements before choosing a design direction."
       },
       {
-        "t": "One team, one system",
-        "d": "Firmware, connectivity and applications are designed together by one team, so every part fits and nothing falls between suppliers."
+        "t": "Design for real-world use",
+        "d": "Product structure, electronics, firmware and PCB decisions are considered together so the result can work as a complete system."
       },
       {
-        "t": "Clear scope, clear price",
-        "d": "You know exactly what will be delivered, when, and at what cost before any work begins."
+        "t": "Clear deliverables",
+        "d": "Project scope, expected files, review points and handover requirements are discussed before work begins."
       }
     ]
   },
@@ -270,104 +214,32 @@
     "title": "Common questions",
     "items": [
       {
-        "q": "How do I get a quotation?",
-        "a": "Send the request form on this page or message us on WhatsApp. We review your requirements and reply with a written scope, timeline and itemised price."
+        "q": "What services does Linqore provide?",
+        "a": "Linqore focuses on product design and development, embedded systems solutions, and PCB design and electronics."
       },
       {
-        "q": "Which technologies do you work with?",
-        "a": "Our work includes product design, electronic hardware, PCB design, ESP32 and STM32 firmware, IoT connectivity, web dashboards and mobile applications. The exact tools and deliverables depend on the project scope."
+        "q": "Can I start with only a product idea?",
+        "a": "Yes. We can begin by discussing the requirements, feasibility and a practical first design step."
       },
       {
-        "q": "Do I need hardware before we start?",
-        "a": "No. We can begin with requirements and feasibility, recommend a suitable architecture and help define the prototype before hardware is purchased."
+        "q": "Which microcontrollers do you work with?",
+        "a": "Project requirements determine the platform. Embedded work may involve ESP32, STM32 and other suitable microcontrollers."
       },
       {
-        "q": "Can I visit your office?",
-        "a": "Yes. Our office is in Islamabad. Please call or message us first so we can arrange a time."
+        "q": "What files can I receive for a PCB project?",
+        "a": "Depending on the agreed scope, deliverables can include schematics, PCB design files, Gerbers, drill files and a bill of materials."
       },
       {
-        "q": "What happens after delivery?",
-        "a": "You receive the working system, documentation and a short user guide. Ongoing maintenance and support can be agreed as part of your quotation."
+        "q": "How do I request a quotation?",
+        "a": "Send the project request form with a description of the product and the engineering support you need. We will review it and reply with a proposed scope and quotation."
       }
     ]
   },
   "comms": {
-    "title": "Hardware, firmware and communication technologies",
-    "sub": "Technology choices are made around product requirements, operating conditions, cost, availability and maintainability.",
-    "links": [
-      {
-        "t": "Wi-Fi",
-        "d": "Local networks and direct cloud access for indoor and campus systems.",
-        "tags": [
-          "ESP32",
-          "ESP8266",
-          "Provisioning"
-        ]
-      },
-      {
-        "t": "GSM and LTE",
-        "d": "Remote sites with no Wi-Fi, using mobile data or SMS alerts.",
-        "tags": [
-          "SIM800L",
-          "GPRS data",
-          "SMS"
-        ]
-      },
-      {
-        "t": "Bluetooth",
-        "d": "Short-range pairing and setup from a phone app.",
-        "tags": [
-          "BLE",
-          "Classic",
-          "App setup"
-        ]
-      },
-      {
-        "t": "Serial and wired",
-        "d": "Boards, sensors and industrial equipment on a wire.",
-        "tags": [
-          "UART",
-          "SPI",
-          "I2C",
-          "RS-485",
-          "CAN"
-        ]
-      }
-    ],
-    "protocols": [
-      {
-        "t": "MQTT",
-        "d": "Lightweight publish and subscribe for sensors and commands."
-      },
-      {
-        "t": "HTTP / HTTPS",
-        "d": "REST APIs and web services between devices and servers."
-      },
-      {
-        "t": "TCP",
-        "d": "Reliable data streams, for example device to PC or server."
-      },
-      {
-        "t": "UDP",
-        "d": "Fast, low-latency telemetry where an occasional loss is acceptable."
-      },
-      {
-        "t": "WebSocket",
-        "d": "Live two-way updates for dashboards."
-      },
-      {
-        "t": "Modbus",
-        "d": "Industrial meters, drives and controllers."
-      },
-      {
-        "t": "CoAP",
-        "d": "Constrained devices on low-power networks."
-      },
-      {
-        "t": "TLS",
-        "d": "Encryption for data in transit."
-      }
-    ]
+    "title": "Engineering technologies",
+    "sub": "Tools and platforms are selected according to the product requirements and project scope.",
+    "links": [],
+    "protocols": []
   },
   "legal": {
     "updated": "9 November 2026",
