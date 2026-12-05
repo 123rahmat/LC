@@ -1,4 +1,4 @@
-/* Linqore site script: navigation, hero canvas, reveals, filters, contact form. */
+/* Linqore site script: shared navigation, accessible reveals and contact form. */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
@@ -28,9 +28,7 @@
   ready(function () {
     nav();
     reveal();
-    heroCanvas();
     form();
-    spotlight();
     var y = doc.getElementById('yr');
     if (y) y.textContent = String(new Date().getFullYear());
   });
@@ -100,118 +98,6 @@
       io.observe(el);
     });
   }
-
-  /* ---------- Hero canvas: devices connected in a live network ---------- */
-  function heroCanvas() {
-    var cv = doc.getElementById('net');
-    if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), w = 0, h = 0, dpr = 1, nodes = [], packets = [], raf = 0, visible = true, last = 0;
-
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(70, Math.max(26, (w * h) / 22000)));
-      nodes = [];
-      for (var i = 0; i < count; i++) {
-        nodes.push({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
-          r: Math.random() < 0.18 ? 2.6 : 1.5, hub: Math.random() < 0.18
-        });
-      }
-      packets = [];
-    }
-
-    // Packet glow drawn once, then stamped each frame (cheaper than a gradient per packet).
-    var glow = doc.createElement('canvas'); glow.width = glow.height = 28;
-    var gx = glow.getContext('2d'), gg = gx.createRadialGradient(14, 14, 0, 14, 14, 14);
-    gg.addColorStop(0, 'rgba(34,211,238,.95)'); gg.addColorStop(1, 'rgba(34,211,238,0)');
-    gx.fillStyle = gg; gx.fillRect(0, 0, 28, 28);
-
-    var LINK = 150, ready = false;
-    function frame(t) {
-      raf = 0;
-      var dt = Math.min(48, t - last || 16); last = t;
-      ctx.clearRect(0, 0, w, h);
-      var i, j, a, b, dx, dy, d;
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        if (!reduce) {
-          a.x += a.vx * dt * 0.06; a.y += a.vy * dt * 0.06;
-          if (a.x < -20) a.x = w + 20; else if (a.x > w + 20) a.x = -20;
-          if (a.y < -20) a.y = h + 20; else if (a.y > h + 20) a.y = -20;
-        }
-      }
-      ctx.lineWidth = 1;
-      // Bucket links by opacity so each bucket is one path and one stroke call.
-      var bk = [[], [], [], [], [], []], n;
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        for (j = i + 1; j < nodes.length; j++) {
-          b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d = dx * dx + dy * dy;
-          if (d < LINK * LINK) {
-            var o = 1 - Math.sqrt(d) / LINK;
-            bk[Math.min(5, (o * 6) | 0)].push(a, b);
-            if (!reduce && o > 0.45 && packets.length < 18 && Math.random() < 0.0016 * dt) {
-              packets.push({ a: a, b: b, p: 0, s: 0.0006 + Math.random() * 0.0008 });
-            }
-          }
-        }
-      }
-      for (n = 0; n < 6; n++) {
-        if (!bk[n].length) continue;
-        ctx.strokeStyle = 'rgba(120,160,240,' + (((n + 0.5) / 6) * 0.28).toFixed(3) + ')';
-        ctx.beginPath();
-        for (j = 0; j < bk[n].length; j += 2) { ctx.moveTo(bk[n][j].x, bk[n][j].y); ctx.lineTo(bk[n][j + 1].x, bk[n][j + 1].y); }
-        ctx.stroke();
-      }
-      for (i = packets.length - 1; i >= 0; i--) {
-        var k = packets[i]; k.p += k.s * dt;
-        if (k.p >= 1) { packets.splice(i, 1); continue; }
-        var px = k.a.x + (k.b.x - k.a.x) * k.p, py = k.a.y + (k.b.y - k.a.y) * k.p;
-        ctx.drawImage(glow, px - 7, py - 7, 14, 14);
-      }
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        ctx.fillStyle = a.hub ? 'rgba(143,180,255,.95)' : 'rgba(143,180,255,.55)';
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
-        if (a.hub) {
-          ctx.strokeStyle = 'rgba(143,180,255,.18)';
-          ctx.beginPath(); ctx.arc(a.x, a.y, 7, 0, 6.283); ctx.stroke();
-        }
-      }
-      if (ready && !reduce && visible && !doc.hidden) raf = requestAnimationFrame(frame);
-    }
-    function start() { if (!raf) raf = requestAnimationFrame(frame); }
-
-    size();
-    start(); // one still frame now; motion starts once the page has loaded
-    function go() { ready = true; start(); }
-    function idle() { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200); }
-    if (doc.readyState === 'complete') idle(); else window.addEventListener('load', idle);
-    var rt;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); start(); }, 150); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) start(); }).observe(cv);
-    }
-    doc.addEventListener('visibilitychange', function () { if (!doc.hidden) start(); });
-  }
-
-
-  /* ---------- Spotlight hover (pointer devices only) ---------- */
-  function spotlight() {
-    if (!window.matchMedia || !matchMedia('(hover: hover)').matches) return;
-    doc.addEventListener('pointermove', function (e) {
-      var el = e.target.closest && e.target.closest('.spot');
-      if (!el) return;
-      var r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    }, { passive: true });
-  }
-
 
   /* ---------- Contact form (FormSubmit) ---------- */
   function form() {
