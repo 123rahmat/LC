@@ -314,7 +314,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     navLink(rel, "", "Home", "home", current),
     '<div class="dd' + (serviceCurrent ? " cur" : "") + '"><button type="button" aria-expanded="false" aria-haspopup="true">Services ' + ICON.down + '</button><div class="dd-menu">' + serviceMenu + "</div></div>",
     navLink(rel, "products/", "Products", "products", current),
-    navLink(rel, "work/", "Portfolio", "work", current),
+    navLink(rel, "#work", "Work", "home-work", current),
     navLink(rel, "research/", "Research", "research", current),
     navLink(rel, "about/", "About", "about", current),
     navLink(rel, "contact/", "Contact", "contact", current),
@@ -327,8 +327,8 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<div><a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a><p>Product research, mechanical design, embedded systems, PCB development and post-handover support in Islamabad, Pakistan.</p></div>',
     '<div><h2 class="fh">Services</h2><ul>' + SERVICES.map((s) => '<li><a href="' + rel + s.slug + '/">' + escapeHtml(s.nav) + "</a></li>").join("") + "</ul></div>",
     '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'products/">Products &amp; systems</a></li><li><a href="' + rel + 'work/">PCB portfolio</a></li><li><a href="' + rel + 'research/">Research &amp; notes</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
-    '<div><h2 class="fh">Contact</h2><ul><li><a href="tel:' + TEL + '">' + escapeHtml(PHONE) + '</a></li><li><a href="' + WA + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="' + rel + 'contact/">Send a request</a></li><li>' + escapeHtml(CONTACT.city) + "</li></ul></div>",
-    '</div><div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span>Physical product engineering &middot; ' + escapeHtml(CONTACT.city) + "</span></div></div></footer>",
+    '<div><h2 class="fh">Contact</h2><ul><li><a href="' + WA + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="' + rel + 'contact/">Project enquiry</a></li><li>' + escapeHtml(CONTACT.city) + "</li></ul></div>",
+    '</div><div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span class="bot-contact"><a href="tel:' + TEL + '">' + escapeHtml(PHONE) + '</a><span aria-hidden="true">·</span><a href="mailto:' + escapeHtml(CONTACT.email) + '">' + escapeHtml(CONTACT.email) + '</a></span></div></div></footer>",
     '<a class="wa-fab" href="' + WA + '" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">' + WAICON + "<span>WhatsApp</span></a>"
   ].join("");
 
@@ -614,6 +614,27 @@ function buildPortfolio() {
     body, [breadcrumbSchema(trail)], "work");
 }
 
+function homeWorkSection() {
+  const cards = DATA.portfolio.projects.map((project) => {
+    const target = "work/#" + encodeURIComponent(project.id);
+    return '<article class="home-work-card" data-rv>' +
+      '<a class="home-work-visuals" href="' + target + '" aria-label="View project details for ' + escapeHtml(project.title) + '">' +
+      '<figure class="home-work-view"><img src="' + escapeHtml(project.layout) + '" width="' + project.layoutWidth + '" height="' + project.layoutHeight +
+      '" alt="' + escapeHtml(project.layoutAlt) + '" loading="lazy" decoding="async"><figcaption>2D PCB layout</figcaption></figure>' +
+      '<figure class="home-work-view"><img src="' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight +
+      '" alt="' + escapeHtml(project.renderAlt) + '" loading="lazy" decoding="async"><figcaption>3D board visualisation</figcaption></figure></a>' +
+      '<div class="home-work-copy"><span class="home-work-meta">' + escapeHtml(project.number) + ' / ' + escapeHtml(project.category) + '</span>' +
+      '<h3><a href="' + target + '">' + escapeHtml(project.title) + '</a></h3><p>' + escapeHtml(project.summary) + '</p>' +
+      '<a class="studio-card-link" href="' + target + '">View project details ' + ICON.arr + '</a></div></article>';
+  }).join("");
+  return '<section class="studio-section studio-work" id="work"><div class="wrap">' +
+    '<div class="studio-section-head studio-section-head-row"><div><span class="studio-kicker">SELECTED WORK</span>' +
+    '<h2>Engineering work, shown in detail.</h2><p>Explore original PCB layouts alongside their matching 3D board views, with notes on each project’s design focus.</p></div>' +
+    '<a class="studio-text-link" href="work/">View full portfolio ' + ICON.arr + '</a></div>' +
+    '<div class="home-work-grid">' + cards + '</div>' +
+    '<p class="home-work-note">These are design layouts and visualisations. They do not by themselves represent electrical test results, production approval or completed manufacturing.</p>' +
+    '</div></section>';
+}
 function homeProductsSection() {
   const cards = DATA.products.items.map((product) =>
     '<article class="home-product-card"><a class="home-product-image" href="products/' + escapeHtml(product.slug) + '/">' +
@@ -680,7 +701,8 @@ function buildHome() {
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One coordinated approach.</h2><p>Commission mechanical design, embedded development or PCB work on its own — or coordinate the disciplines when the product needs an integrated solution.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
     '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head studio-process-head"><div class="studio-process-heading"><span class="studio-kicker">HOW WE WORK</span><h2>A clear process, shaped around your product.</h2></div><div class="studio-process-intro"><p>We help you assess the idea, choose the right engineering services, and take the agreed work through review and handover.</p><p>Mechanical CAD, embedded systems and PCB design are distinct services. Commission one on its own or bring them together when your product needs an integrated solution. Follow-up support can be arranged after delivery.</p></div></div>'+steps+'<div class="studio-cycle-note"><b>Start where you are.</b><span>Bring us an early idea, a specific engineering task or an existing product that needs technical support. We will discuss the requirement and agree a suitable scope before work begins.</span></div></div></section>',
     homeProductsSection(),
-    '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product idea or an engineering requirement?</h2><p>Share what you are developing, what already exists and what you need to achieve. We will help define a practical next step.</p><div class="cta-details"><span>Islamabad, Pakistan</span><a href="tel:'+TEL+'">'+escapeHtml(PHONE)+'</a><a href="'+WA+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
+    homeWorkSection(),
+    '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product idea or an engineering requirement?</h2><p>Share what you are developing, what already exists and what you need to achieve. We will help define a practical next step.</p></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
   ].join("\n");
   renderPage("", "Linqore | Product Design, Embedded Systems and PCB Engineering",
     "Linqore connects product design, embedded systems, and PCB design for practical hardware development.",
@@ -961,7 +983,27 @@ function build() {
 
   const homeHtml = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
   const workHtml = fs.readFileSync(path.join(OUT, "work", "index.html"), "utf8");
-  if (homeHtml.includes('assets/portfolio/')) throw new Error("The homepage must not contain PCB portfolio images.");
+  if (!homeHtml.includes('id="work"') || !homeHtml.includes('class="home-work-grid"')) {
+    throw new Error("The homepage Work section is missing.");
+  }
+  if (!homeHtml.includes('href="#work">Work</a>')) throw new Error("The homepage Work navigation anchor is missing.");
+  for (const project of DATA.portfolio.projects) {
+    for (const view of ["layout", "render"]) {
+      if (!homeHtml.includes('src="' + project[view] + '"')) {
+        throw new Error("The homepage Work section is missing a project view: " + project[view]);
+      }
+    }
+  }
+  const serviceHtml = fs.readFileSync(path.join(OUT, "product-design", "index.html"), "utf8");
+  const nestedProductHtml = fs.readFileSync(path.join(OUT, "products", "attendance-management", "index.html"), "utf8");
+  if (!serviceHtml.includes('href="../#work">Work</a>') ||
+      !nestedProductHtml.includes('href="../../#work">Work</a>')) {
+    throw new Error("Work navigation does not resolve to the homepage section from inner pages.");
+  }
+  if (!homeHtml.includes('class="bot-contact"') ||
+      homeHtml.includes('class="cta-details"')) {
+    throw new Error("Contact details must be compact in the footer, not the homepage CTA.");
+  }
   for (const product of DATA.products.items) {
     if (!Array.isArray(product.architecture) || product.architecture.length < 3) throw new Error("System architecture diagram is missing or incomplete: " + product.id);
     if (!Array.isArray(product.workflow) || product.workflow.length !== 4) throw new Error("Operating sequence is incomplete: " + product.id);
