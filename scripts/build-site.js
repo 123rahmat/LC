@@ -297,8 +297,8 @@ function portfolioProjectCards() {
     '<h2>' + escapeHtml(project.title) + '</h2><p>' + escapeHtml(project.summary) + '</p>' +
     '<ul class="project-focus">' + project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div>' +
     '<div class="portfolio-project-media">' +
-    '<figure class="project-image layout-view"><img src="../' + escapeHtml(project.layout) + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="lazy" decoding="async"><figcaption>PCB layout · 2D</figcaption></figure>' +
-    '<figure class="project-image render-view"><img src="../' + escapeHtml(project.render) + '" alt="' + escapeHtml(project.renderAlt) + '" loading="lazy" decoding="async"><figcaption>Board visualisation · 3D</figcaption></figure>' +
+    '<figure class="project-image layout-view"><a class="project-image-zoom" href="../' + escapeHtml(project.layout) + '" target="_blank" rel="noopener" aria-label="Open full-size 2D PCB layout for ' + escapeHtml(project.title) + '"><img src="../' + escapeHtml(project.layout) + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="lazy" decoding="async"></a><figcaption>2D PCB layout <span>Open full size ↗</span></figcaption></figure>' +
+    '<figure class="project-image render-view"><a class="project-image-zoom" href="../' + escapeHtml(project.render) + '" target="_blank" rel="noopener" aria-label="Open full-size 3D board visualisation for ' + escapeHtml(project.title) + '"><img src="../' + escapeHtml(project.render) + '" alt="' + escapeHtml(project.renderAlt) + '" loading="lazy" decoding="async"></a><figcaption>3D board visualisation <span>Open full size ↗</span></figcaption></figure>' +
     '</div></article>'
   ).join("");
 }

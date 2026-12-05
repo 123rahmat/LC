@@ -483,12 +483,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 .project-focus{display:grid;gap:8px;margin:19px 0 0;padding:0;list-style:none}
 .project-focus li{position:relative;padding-left:17px;color:var(--navy-2);font-size:12px;line-height:1.5}
 .project-focus li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
-.portfolio-project-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
-.project-image{min-width:0;overflow:hidden;border:1px solid rgba(11,29,51,.12);border-radius:12px;background:#edf3f8}
-.project-image img{display:block;width:100%;height:245px;object-fit:contain}
+.portfolio-project-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+.project-image{min-width:0;overflow:hidden;border:1px solid rgba(11,29,51,.13);border-radius:13px;background:#edf3f8;box-shadow:0 5px 18px rgba(11,29,51,.07)}
+.project-image-zoom{display:grid;place-items:center;width:100%;height:clamp(300px,29vw,400px);overflow:hidden;cursor:zoom-in}
+.project-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .28s ease}
+.project-image-zoom:hover img{transform:scale(1.055)}
 .project-image.layout-view{background:#071323}
-.project-image.render-view{background:#eaf1f8}
-.project-image figcaption{padding:9px 12px;background:#ffffff;color:var(--navy-2);font-size:11px;font-weight:650;letter-spacing:.02em}
+.project-image.render-view{background:#edf3f8}
+.project-image figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px;background:#ffffff;color:var(--navy-2);font-size:11px;font-weight:650;letter-spacing:.02em}
+.project-image figcaption span{color:var(--blue-2);font-size:10px;font-weight:550}
 .portfolio-note{max-width:920px;margin:22px auto 0;color:var(--muted-2);font-size:12px;line-height:1.7;text-align:center}
 .portfolio-tools-section{background:#f4f7fb}
 .portfolio-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -508,6 +511,7 @@ a,button{-webkit-tap-highlight-color:transparent}
  .portfolio-preview-image{height:190px}
  .portfolio-project{padding:19px}
  .portfolio-project-media{grid-template-columns:1fr}
- .project-image img{height:230px}
+ .project-image-zoom{height:clamp(270px,72vw,360px)}
+.project-image img{height:100%}
  .portfolio-project-copy h2{font-size:25px}
 }
