@@ -80,7 +80,6 @@ SERVICES = [
   "intro":"We help define and develop product concepts with attention to function, usability, mechanical constraints and the electronics that will power the final product.",
   "build":[("Requirements and feasibility","Clarify what the product must do, who will use it and the constraints that shape a practical solution."),("Concept and product architecture","Explore design directions and define how the product's mechanical and electronic parts fit together."),("CAD and enclosure design","Develop product form and enclosure concepts with attention to board fit, connectors, access and assembly."),("Prototype planning","Prepare a practical prototype path and review design-for-manufacture considerations.")],
   "tech":["Product requirements","System architecture","3D CAD","Enclosure concepts","Prototype planning","Design for manufacture"],
-  "projects":[],
   "faq":[("Can I approach you with only an idea?","Yes. We can start with a requirements discussion and feasibility review, then define a suitable next step."),("Do you manufacture products in-house?","Manufacturing arrangements depend on the project. We can prepare design files and agree prototype support separately."),("Can product design include electronics?","Yes. Product design can be coordinated with embedded systems and PCB design as part of one product scope.")]},
  {"slug":"embedded-systems","icon":"chip","nav":"Embedded systems solutions","short":"Microcontroller firmware, sensors and control",
   "title":"Embedded Systems Solutions and Firmware | Linqore",
@@ -89,7 +88,6 @@ SERVICES = [
   "intro":"We develop the firmware and control logic that make electronic devices work: reading sensors, controlling outputs, managing communication and handling operating conditions.",
   "build":[("Microcontroller firmware","Develop C and C++ firmware for suitable microcontroller platforms, including ESP32 and STM32."),("Sensor and actuator integration","Read sensors and control relays, motors and other outputs according to the system requirements."),("Communication interfaces","Implement device communication using interfaces such as UART, SPI, I2C, CAN and RS-485 where suitable."),("Testing and debugging","Test system behaviour, troubleshoot firmware and document agreed functions and interfaces.")],
   "tech":["ESP32","STM32","C and C++","GPIO and interrupts","Timers and PWM","UART · SPI · I2C","CAN · RS-485"],
-  "projects":[],
   "faq":[("Which microcontrollers do you work with?","The platform is selected according to the requirements. Common options include ESP32 and STM32."),("Can you work with existing firmware?","Yes. Existing firmware can be reviewed, debugged or extended when the source code and hardware details are available."),("Can you integrate sensors and motors?","Yes. Sensor inputs and actuator control can be included in the agreed embedded system scope.")]},
  {"slug":"pcb-design","icon":"chip","nav":"PCB design","short":"Schematics, board layout and fabrication files",
   "title":"PCB Design and Electronics Engineering | Linqore",
@@ -98,50 +96,14 @@ SERVICES = [
   "intro":"We develop electronic hardware with the firmware, enclosure and operating environment in mind. Scope can include circuit architecture, schematic capture, component selection, PCB placement and routing, design-rule checks and manufacturing documentation.",
   "build":[("Circuit architecture and schematics","Translate functional requirements into a circuit, select suitable components and document the design."),("PCB placement and routing","Lay out the board with attention to power, grounding, signal paths, thermal needs, connectors and mechanical constraints."),("Design checks and review","Run electrical and design-rule checks, review footprints and prepare the design for prototype fabrication."),("Fabrication handoff","Prepare agreed deliverables such as Gerber files, drill files, BOM and pick-and-place data where applicable.")],
   "tech":["KiCad","Schematic capture","PCB layout","Component selection","ERC / DRC","Gerber","BOM","DFM / DFA"],
-  "projects":[],
   "faq":[("Can you design a PCB from my existing schematic?","Yes. We can review an existing schematic and develop the board layout and fabrication package within the agreed scope."),("Can you help select components?","Yes. Component selection considers function, availability, cost, electrical ratings and lifecycle considerations."),("Do you provide assembled boards?","Board fabrication and assembly depend on the required quantities and supplier arrangements. We can prepare design files and agree prototype support separately.")]}
 ]
 SVC_LINK = {"Product design and development":"product-design", "Embedded systems solutions":"embedded-systems", "PCB design and electronics":"pcb-design"}
-PROJ = {p["v"]: p for p in A["projects"]["items"]}
-
-# ---------------------------------------------------------------- project visuals (inline animated SVG)
-def pv(v):
-    s = {
-     "fingerprint": '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".9" transform="translate(200 125)">' +
-        "".join(f'<path d="M{-r} 10a{r} {r} 0 0 1 {2*r} 0" opacity="{1-i*.12:.2f}"/>' for i, r in enumerate([12, 22, 32, 42, 52, 62])) +
-        '<path d="M-62 10v18M62 10v14M-42 10v26M42 10v24M-22 10v30M22 10v28M0 0v44"/>'
-        '<rect class="a-scan" x="-75" y="-60" width="150" height="3" rx="1.5" fill="#22D3EE" stroke="none" opacity=".8"/></g>',
-     "rfid": '<g transform="translate(200 125)"><rect x="-80" y="-48" width="110" height="72" rx="10" fill="rgba(143,180,255,.1)" stroke="currentColor" stroke-width="2"/>'
-        '<rect x="-64" y="-30" width="26" height="20" rx="3" fill="none" stroke="#22D3EE" stroke-width="2"/><path d="M-64 6h70M-64 14h44" stroke="currentColor" stroke-width="2" opacity=".6"/>'
-        '<g fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"><path class="a-pulse" d="M48 -18a26 26 0 0 1 0 36"/><path class="a-pulse" d="M60 -30a42 42 0 0 1 0 60" opacity=".7"/><path class="a-pulse" d="M72 -42a58 58 0 0 1 0 84" opacity=".45"/></g></g>',
-     "plug": '<g transform="translate(200 125)" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
-        '<rect x="-90" y="-44" width="70" height="88" rx="16"/><path d="M-65 -14v14M-45 -14v14"/><circle cx="-55" cy="24" r="5"/>'
-        '<circle cx="50" cy="0" r="40" stroke="#22D3EE"/><path d="M50 -24v24l16 10" stroke="#22D3EE"/><path class="a-dash" d="M-20 0h50"/></g>',
-     "power": '<g fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M20 160h360" stroke="rgba(143,180,255,.2)"/>'
-        '<path class="a-draw" stroke="#22D3EE" d="M20 125c30-60 50-60 80 0s50 60 80 0 50-60 80 0 50 60 80 0 40-50 40-50"/>'
-        '<path class="a-draw" stroke="currentColor" opacity=".6" d="M20 135c30-40 50-40 80 0s50 40 80 0 50-40 80 0 50 40 80 0 40-30 40-30"/></g>'
-        '<g font-family="IBM Plex Mono,monospace" font-size="13" fill="currentColor" text-anchor="end"><text x="376" y="36">V 229.8</text><text x="376" y="56" fill="#22D3EE">A 4.12</text><text x="376" y="76" class="a-blink">MQTT</text></g>',
-     "solar": '<g transform="translate(70 70) skewX(-12)" fill="rgba(143,180,255,.08)" stroke="currentColor" stroke-width="1.5">' +
-        "".join(f'<rect x="{c*36}" y="{r*28}" width="32" height="24" rx="2"/>' for r in range(4) for c in range(4)) +
-        '<rect x="72" y="28" width="32" height="24" rx="2" fill="rgba(217,119,6,.35)" stroke="#F59E0B" class="a-pulse"/></g>'
-        '<g fill="none" stroke-width="2.5"><path d="M250 190V70M250 190h120" stroke="rgba(143,180,255,.3)"/><path class="a-draw" stroke="#22D3EE" d="M252 90h70c20 0 30 10 38 40l8 58"/></g><circle cx="330" cy="104" r="5" fill="#22D3EE" class="a-pulse"/>',
-     "vision": '<g transform="translate(200 146) scale(.82)"><g fill="currentColor" opacity=".55"><circle cx="-60" cy="-38" r="14"/><path d="M-82 40c0-38 8-58 22-58s22 20 22 58z"/><circle cx="50" cy="-30" r="12"/><path d="M31 40c0-32 7-50 19-50s19 18 19 50z"/></g>'
-        '<g fill="none" stroke="#22D3EE" stroke-width="2"><rect class="a-pulse" x="-92" y="-62" width="64" height="108" rx="3"/><rect class="a-pulse" x="22" y="-52" width="56" height="98" rx="3"/></g>'
-        '<g font-family="IBM Plex Mono,monospace" font-size="11" fill="#22D3EE"><text x="-92" y="62">person 0.97</text><text x="22" y="62">person 0.94</text></g></g>',
-     "health": '<g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 130h360" stroke="rgba(143,180,255,.15)"/>'
-        '<path class="a-draw" stroke="#22D3EE" d="M20 130h80l14-36 20 82 18-70 12 24h56l14-36 20 82 18-70 12 24h96"/></g>'
-        '<path class="a-pulse" fill="#F87171" d="M330 52c-6-10-24-8-24 6 0 12 24 26 24 26s24-14 24-26c0-14-18-16-24-6z"/>'
-        '<g font-family="IBM Plex Mono,monospace" font-size="13" fill="currentColor"><text x="24" y="82">HR 76</text><text x="24" y="102">SpO2 98%</text></g>',
-    }[v]
-    return f'<svg viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid meet">{s}</svg>'
-
-
 # ---------------------------------------------------------------- page arts (inner hero illustrations)
 def art(kind):
     common = '<svg viewBox="0 0 320 240" fill="none" aria-hidden="true">'
     body = {
      "services": '<g stroke="currentColor" stroke-width="1.6"><rect x="20" y="30" width="120" height="80" rx="10"/><rect x="180" y="30" width="120" height="80" rx="10"/><rect x="100" y="140" width="120" height="80" rx="10" stroke="#22D3EE"/><path class="a-dash" d="M80 110v30h40M240 110v30h-40"/></g>',
-     "projects": '<g stroke="currentColor" stroke-width="1.6"><rect x="30" y="40" width="260" height="160" rx="14"/><path d="M30 80h260"/><circle cx="52" cy="60" r="5"/><circle cx="70" cy="60" r="5"/><path class="a-draw" stroke="#22D3EE" stroke-width="2.4" d="M50 170l40-30 30 18 40-50 40 26 50-40"/></g>',
      "about": '<g stroke="currentColor" stroke-width="1.6"><circle cx="160" cy="120" r="80"/><circle cx="160" cy="120" r="50" stroke="#22D3EE"/><circle cx="160" cy="120" r="8" fill="#22D3EE"/><circle cx="240" cy="120" r="6" fill="currentColor"/><circle cx="104" cy="64" r="6" fill="currentColor"/><circle cx="110" cy="166" r="6" fill="currentColor"/></g>',
      "contact": '<g stroke="currentColor" stroke-width="1.6"><rect x="40" y="60" width="240" height="140" rx="14"/><path d="m44 66 116 80 116-80" stroke="#22D3EE"/><circle class="a-pulse" cx="270" cy="60" r="16" fill="#0F7A43" stroke="none"/></g>',
      "web-development": '<g stroke="currentColor" stroke-width="1.6"><rect x="20" y="36" width="280" height="176" rx="12"/><path d="M20 68h280"/><circle cx="40" cy="52" r="5"/><circle cx="58" cy="52" r="5"/><circle cx="76" cy="52" r="5"/><rect x="40" y="88" width="120" height="14" rx="4" fill="rgba(143,180,255,.25)" stroke="none"/><rect x="40" y="112" width="90" height="8" rx="4" fill="rgba(143,180,255,.15)" stroke="none"/><rect class="a-pulse" x="40" y="140" width="70" height="26" rx="6" stroke="#22D3EE"/><rect x="180" y="88" width="100" height="100" rx="8" stroke="#22D3EE"/><path class="a-draw" stroke="#22D3EE" stroke-width="2.2" d="M192 170l20-24 18 12 26-34"/></g>',
@@ -255,13 +217,6 @@ def phero(kick, h1, lead, trail, art_kind, rel="../"):
 
 def tags(items):
     return '<ul class="tags">' + "".join(f"<li>{e(t)}</li>" for t in items) + "</ul>"
-
-
-def proj_card(p, rel):
-    cat = p["cat"]
-    yr = f'<span>{e(p["year"])}</span>' if p.get("year") else ""
-    return (f'<article class="proj spot" data-cat="{e(cat)}" data-rv><div class="pv">{pv(p["v"])}<span class="badge">{e(p["status"])}</span></div>'
-            f'<div class="pb"><div class="cat">{e(cat)}{yr}</div><h3>{e(p["t"])}</h3><p>{e(p["d"])}</p>{tags(p["tags"][:5])}</div></article>')
 
 
 def cta_band(rel, title="Have a project in mind? Let us build it right.", text="Share your requirements. We will reply with a written scope, a realistic timeline and an itemised quotation, with no obligation.", cls="sec"):
@@ -435,7 +390,7 @@ contact = phero("Contact", "Tell us about your project", A["request"]["sub"], [(
 <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required></div>
 <div class="f"><label for="f-contact">Phone or email</label><input id="f-contact" name="contact" autocomplete="email" maxlength="120" required></div>
 <div class="f"><label for="f-city">City <small>(optional)</small></label><input id="f-city" name="city" autocomplete="address-level2" maxlength="80"></div>
-<div class="f"><label for="f-service">Service</label><select id="f-service" name="service"><option value="">Choose a service</option>{"".join(f'<option>{e(o)}</option>' for o in svc_opts)}<option>Something else</option></select></div>
+<div class="f"><label for="f-service">Service</label><select id="f-service" name="service"><option value="">Choose a service</option>{"".join(f'<option>{e(o)}</option>' for o in svc_opts)}</select></div>
 <div class="f full"><label for="f-budget">Budget <small>(optional)</small></label><input id="f-budget" name="budget" maxlength="80" placeholder="{e(A["request"]["budgetHint"])}"></div>
 <div class="f full"><label for="f-details">Project details</label><textarea id="f-details" name="details" maxlength="2000" required placeholder="What should it do? Who will use it? Any deadline?"></textarea></div>
 <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
