@@ -48,7 +48,7 @@ const icon = (paths, extra = "") =>
   extra + ">" + paths + "</svg>";
 
 const ICON = {
-  board: icon('<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><circle cx="12" cy="12" r="1"/>'),
+  board: icon('<rect x="4.5" y="4.5" width="15" height="15" rx="1.8"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 12H6.5L4 14.5H1.5M15 12h2.5L20 10h2.5M12 9V6.5L14 4.5V2M12 15v2.5L10 19.5V22"/>'),
   chip: icon('<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>'),
   check: icon('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   arr: icon('<path d="M5 12h14M13 6l6 6-6 6"/>', ' class="arr"'),
@@ -77,7 +77,7 @@ const SERVICES = [
       ["CAD and enclosure design", "Develop product form and enclosure concepts with attention to board fit, connectors, access and assembly."],
       ["Prototype planning", "Prepare a practical prototype path and review design-for-manufacture considerations."]
     ],
-    tech: ["Product requirements", "System architecture", "3D CAD", "Enclosure concepts", "Prototype planning", "Design for manufacture"],
+    tech: ["SOLIDWORKS", "Mechanical CAD", "Product architecture", "Enclosure concepts", "Prototype planning", "Design for manufacture"],
     faq: [
       ["Can I approach you with only an idea?", "Yes. We can start with a requirements discussion and feasibility review, then define a suitable next step."],
       ["Do you manufacture products in-house?", "Manufacturing arrangements depend on the project. We can prepare design files and agree prototype support separately."],
@@ -117,7 +117,7 @@ const SERVICES = [
       ["Design checks and review", "Run electrical and design-rule checks, review footprints and prepare the design for prototype fabrication."],
       ["Fabrication handoff", "Prepare agreed deliverables such as Gerber files, drill files, BOM and pick-and-place data where applicable."]
     ],
-    tech: ["KiCad", "Schematic capture", "PCB layout", "Component selection", "ERC / DRC", "Gerber", "BOM", "DFM / DFA"],
+    tech: ["Altium Designer", "EasyEDA", "KiCad", "Schematic capture", "PCB layout", "Component selection", "ERC / DRC", "Gerber", "BOM", "DFM / DFA"],
     faq: [
       ["Can you design a PCB from my existing schematic?", "Yes. We can review an existing schematic and develop the board layout and fabrication package within the agreed scope."],
       ["Can you help select components?", "Yes. Component selection considers function, availability, cost, electrical ratings and lifecycle considerations."],
@@ -133,7 +133,7 @@ const serviceLinks = new Map(contentServices.map((service, index) => [service.t,
 function svgArt(kind) {
   const arts = {
     "product-design": '<g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m160 35 82 45v90l-82 45-82-45V80z"/><path d="m78 80 82 47 82-47M160 127v88" class="a2"/><path d="m118 56 82 46M118 146l82 46" stroke-dasharray="5 6"/></g>',
-    "pcb-design": '<g stroke="currentColor" stroke-width="1.7"><rect x="66" y="42" width="188" height="156" rx="12"/><rect x="135" y="88" width="50" height="50" rx="6" class="a2"/><path d="M135 100H105V75H86M185 100h32V75h15M135 126h-28v34H86M185 126h28v34h25M160 88V65M160 138v34" fill="none" class="a2"/><circle cx="86" cy="75" r="4"/><circle cx="232" cy="75" r="4"/><circle cx="86" cy="160" r="4"/><circle cx="240" cy="160" r="4"/></g>',
+    "pcb-design": '<g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="48" y="28" width="224" height="184" rx="12"/><rect x="127" y="82" width="66" height="66" rx="7" class="a2"/><rect x="143" y="98" width="34" height="34" rx="3"/><path d="M127 94H98L82 78H68M127 112H105L91 126H68M127 136H105L91 150H68M193 94H222L238 78H252M193 112H215L229 126H252M193 136H215L229 150H252M160 82V63L145 48V42M160 148v18l15 15v16M143 82V68h-18M177 148v18h18" class="a2"/><circle cx="68" cy="78" r="5"/><circle cx="68" cy="126" r="5"/><circle cx="68" cy="150" r="5"/><circle cx="252" cy="78" r="5"/><circle cx="252" cy="126" r="5"/><circle cx="252" cy="150" r="5"/><circle cx="70" cy="50" r="4"/><circle cx="250" cy="190" r="4"/><circle cx="70" cy="190" r="4"/><circle cx="250" cy="50" r="4"/></g>',
     "embedded-systems": '<g stroke="currentColor" stroke-width="1.7"><rect x="100" y="55" width="120" height="120" rx="12"/><rect x="132" y="87" width="56" height="56" rx="5" class="a2"/><path d="M120 55V35M140 55V35M160 55V35M180 55V35M200 55V35M120 175v20M140 175v20M160 175v20M180 175v20M200 175v20M100 75H80M100 95H80M100 115H80M100 135H80M220 75h20M220 95h20M220 115h20M220 135h20" class="a2"/><circle cx="160" cy="115" r="7" class="a2f"/></g>',
     services: '<g stroke="currentColor" stroke-width="1.6"><rect x="20" y="30" width="120" height="80" rx="10"/><rect x="180" y="30" width="120" height="80" rx="10"/><rect x="100" y="140" width="120" height="80" rx="10" class="a2"/><path d="M80 110v30h40M240 110v30h-40" class="a2" stroke-dasharray="5 6"/></g>',
     about: '<g stroke="currentColor" stroke-width="1.6"><circle cx="160" cy="120" r="80"/><circle cx="160" cy="120" r="50" class="a2"/><circle cx="160" cy="120" r="8" class="a2f"/><circle cx="240" cy="120" r="6" fill="currentColor"/><circle cx="104" cy="64" r="6" fill="currentColor"/><circle cx="110" cy="166" r="6" fill="currentColor"/></g>',
@@ -206,6 +206,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<nav class="nav" id="nav" aria-label="Main">',
     navLink(rel, rel ? "" : "./", "Home", "home", current),
     '<div class="dd' + (serviceCurrent ? " cur" : "") + '"><button type="button" aria-expanded="false" aria-haspopup="true">Services ' + ICON.down + '</button><div class="dd-menu">' + serviceMenu + "</div></div>",
+    navLink(rel, "work/", "Portfolio", "work", current),
     navLink(rel, "about/", "About", "about", current),
     navLink(rel, "contact/", "Contact", "contact", current),
     '<a class="btn cta" href="' + rel + 'contact/">Get a quote</a>',
@@ -216,7 +217,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<footer class="ftr"><div class="wrap"><div class="cols">',
     '<div><a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a><p>Product design, embedded systems solutions and PCB design in Islamabad, Pakistan.</p></div>',
     '<div><h2 class="fh">Services</h2><ul>' + SERVICES.map((s) => '<li><a href="' + rel + s.slug + '/">' + escapeHtml(s.nav) + "</a></li>").join("") + "</ul></div>",
-    '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
+    '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'work/">Portfolio</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
     '<div><h2 class="fh">Contact</h2><ul><li><a href="tel:' + TEL + '">' + escapeHtml(PHONE) + '</a></li><li><a href="' + WA + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="' + rel + 'contact/">Send a request</a></li><li>' + escapeHtml(CONTACT.city) + "</li></ul></div>",
     '</div><div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span>Physical product engineering &middot; ' + escapeHtml(CONTACT.city) + "</span></div></div></footer>",
     '<a class="wa-fab" href="' + WA + '" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">' + WAICON + "<span>WhatsApp</span></a>"
@@ -280,6 +281,50 @@ function ctaBand(title, description, prefix = "") {
     "</div></div></div></section>";
 }
 
+
+function portfolioPreviewCards() {
+  return DATA.portfolio.projects.map((project) =>
+    '<a class="portfolio-preview-card" href="work/#' + escapeHtml(project.id) + '">' +
+    '<div class="portfolio-preview-image"><img src="' + escapeHtml(project.render) + '" alt="' + escapeHtml(project.renderAlt) + '" loading="lazy" decoding="async"></div>' +
+    '<div class="portfolio-preview-copy"><span>' + escapeHtml(project.category) + '</span><h3>' + escapeHtml(project.title) + '</h3>' +
+    '<p>' + escapeHtml(project.summary) + '</p><b>View project <span aria-hidden="true">→</span></b></div></a>'
+  ).join("");
+}
+function portfolioProjectCards() {
+  return DATA.portfolio.projects.map((project) =>
+    '<article class="portfolio-project" id="' + escapeHtml(project.id) + '" data-rv>' +
+    '<div class="portfolio-project-copy"><span class="project-kicker">' + escapeHtml(project.number) + ' / ' + escapeHtml(project.category) + '</span>' +
+    '<h2>' + escapeHtml(project.title) + '</h2><p>' + escapeHtml(project.summary) + '</p>' +
+    '<ul class="project-focus">' + project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div>' +
+    '<div class="portfolio-project-media">' +
+    '<figure class="project-image layout-view"><img src="../' + escapeHtml(project.layout) + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="lazy" decoding="async"><figcaption>PCB layout · 2D</figcaption></figure>' +
+    '<figure class="project-image render-view"><img src="../' + escapeHtml(project.render) + '" alt="' + escapeHtml(project.renderAlt) + '" loading="lazy" decoding="async"><figcaption>Board visualisation · 3D</figcaption></figure>' +
+    '</div></article>'
+  ).join("");
+}
+function buildPortfolio() {
+  const projects = portfolioProjectCards();
+  const tools = DATA.portfolio.tools.map((group) =>
+    '<article class="portfolio-tool-card"><span class="kick">' + escapeHtml(group.title) + '</span>' +
+    '<p>' + escapeHtml(group.description) + '</p><ul class="tags">' +
+    group.items.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></article>'
+  ).join("");
+  const trail = [["Home", ""], ["Portfolio", "work/"]];
+  const body = pageHero("Engineering portfolio", "PCB layouts, IoT hardware and 3D board views", DATA.portfolio.intro,
+    trail, "pcb-design") +
+    '<section class="sec portfolio-section"><div class="wrap"><div class="sec-h"><span class="kick">Selected PCB work</span>' +
+    '<h2>From board layout to a visualised assembly.</h2><p>Each project below pairs its 2D board layout with a corresponding 3D view so component placement, interfaces and board packaging can be reviewed together.</p></div>' +
+    '<div class="portfolio-project-list">' + projects + '</div>' +
+    '<p class="portfolio-note">' + escapeHtml(DATA.portfolio.note) + '</p></div></section>' +
+    '<section class="sec sec-soft portfolio-tools-section"><div class="wrap"><div class="sec-h"><span class="kick">Design environments</span>' +
+    '<h2>Tools for electronics and product design.</h2><p>EDA and mechanical CAD tools are selected according to the project, design constraints and required handover.</p></div>' +
+    '<div class="portfolio-tool-grid">' + tools + '</div></div></section>' +
+    ctaBand("Have a board or product to develop?", "Share your schematic, board layout, product concept or existing prototype and outline the outcome you need.", "../");
+  renderPage("work/", "PCB Design Portfolio | IoT Hardware and 3D Board Layouts | Linqore",
+    "Explore Linqore PCB design examples, including an IoT-oriented controller, a battery carrier PCB and a microcontroller expansion board.",
+    body, [breadcrumbSchema(trail)], "work");
+}
+
 function buildHome() {
   const stageIcons = [ICON.layers, ICON.chip, ICON.board];
   const circuitNodes = [
@@ -328,7 +373,7 @@ function buildHome() {
     '<div class="btns"><a class="btn btn-p" href="contact/">Discuss your project ' + ICON.arr +
     '</a><a class="btn btn-g" href="#services">Explore our capabilities</a></div>',
     '<ul class="checks"><li>' + ICON.check + 'Product-focused engineering support</li><li>' + ICON.check + 'Hardware and firmware considered together</li><li>' + ICON.check + 'Clear scope and practical deliverables</li><li>' + ICON.check + 'Remote discussions and design reviews</li></ul>',
-    '<ul class="stack" aria-label="Platforms and tools"><li>ESP32</li><li>STM32</li><li>C / C++</li><li>KiCad</li><li>3D CAD</li><li>Gerber &middot; BOM</li></ul>',
+    '<ul class="stack" aria-label="Platforms and design tools"><li>ESP32</li><li>STM32</li><li>C / C++</li><li>KiCad</li><li>EasyEDA</li><li>Altium Designer</li><li>SOLIDWORKS</li><li>Gerber · BOM</li></ul>',
     '</div><div class="hero-visual">' + cycle + '</div></div></section>',
     '<section class="intro-band"><div class="wrap"><div class="intro-grid">',
     '<div><span class="number">01</span><b>Understand</b><p>Define the product, its purpose and constraints.</p></div>',
@@ -337,6 +382,7 @@ function buildHome() {
     '</div></div></section>',
     '<section class="sec services-section" id="services"><div class="wrap"><div class="sec-h"><span class="kick">Core capabilities</span><h2>Three disciplines. One connected product.</h2><p>Bring the right engineering disciplines together around the needs of your product.</p></div>',
     '<div class="bento">' + cards + '</div></div></section>',
+    '<section class="sec portfolio-preview-section"><div class="wrap"><div class="sec-h"><span class="kick">Selected engineering work</span><h2>PCB layouts and board visualisation.</h2><p>Explore battery-oriented hardware, an IoT-focused controller layout and a microcontroller expansion board.</p></div><div class="portfolio-preview-grid">' + portfolioPreviewCards() + '</div><div class="portfolio-preview-link"><a class="text-link" href="work/">View the engineering portfolio ' + ICON.arr + '</a></div></div></section>',
     '<section class="sec sec-soft workflow-section"><div class="wrap workflow-grid"><div class="workflow-copy"><span class="kick">How we approach a project</span>',
     '<h2>Clear engineering, from the first discussion.</h2>',
     '<p>Every project starts by understanding the intended function, operating conditions and technical constraints. We then define the relevant design work, align the hardware and firmware decisions, and agree what will be delivered.</p>',
@@ -515,9 +561,9 @@ function buildMetadata() {
   fs.writeFileSync(path.join(OUT, "site.webmanifest"), JSON.stringify(manifest, null, 2) + "\n", "utf8");
   const pages = [
     "", "services/", "product-design/", "embedded-systems/", "pcb-design/",
-    "about/", "contact/", "privacy/", "terms/"
+    "work/", "about/", "contact/", "privacy/", "terms/"
   ];
-  const priority = { "": "1.0", "services/": "0.9", "contact/": "0.9", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2" };
+  const priority = { "": "1.0", "services/": "0.9", "work/": "0.85", "contact/": "0.9", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2" };
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     pages.map((url) => '  <url><loc>' + BASE + url + '</loc><priority>' + (priority[url] || "0.8") + "</priority></url>").join("\n") +
     "\n</urlset>\n";
@@ -538,6 +584,7 @@ function build() {
   fs.mkdirSync(OUT, { recursive: true });
   buildHome();
   buildServicesOverview();
+  buildPortfolio();
   buildServicePages();
   buildAbout();
   buildContact();
@@ -555,7 +602,7 @@ function build() {
     }
   }
   walk(OUT);
-  if (htmlFiles.length !== 10) throw new Error("Expected 9 site pages plus 404; built " + htmlFiles.length + " HTML files.");
+  if (htmlFiles.length !== 11) throw new Error("Expected 10 site pages plus 404; built " + htmlFiles.length + " HTML files.");
   for (const file of htmlFiles) {
     const document = fs.readFileSync(file, "utf8");
     if (!document.includes('http-equiv="Content-Security-Policy"')) throw new Error("Missing CSP: " + file);
@@ -569,7 +616,10 @@ function build() {
     "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest",
     "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
-    "services/index.html", "about/index.html", "contact/index.html",
+    "services/index.html", "work/index.html", "about/index.html", "contact/index.html",
+    "assets/portfolio/battery-board-2d.webp", "assets/portfolio/battery-board-3d.webp",
+    "assets/portfolio/compact-controller-2d.webp", "assets/portfolio/compact-controller-3d.webp",
+    "assets/portfolio/expansion-board-2d.webp", "assets/portfolio/expansion-board-3d.webp",
     "privacy/index.html", "terms/index.html"
   ];
   for (const file of required) {

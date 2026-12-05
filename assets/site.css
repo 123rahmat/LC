@@ -461,3 +461,53 @@ a,button{-webkit-tap-highlight-color:transparent}
   .hero,.phero,.working-section{background:#fff;color:#000}
   .hero h1,.phero h1,.hero .lead,.phero .lead{color:#000;-webkit-text-fill-color:#000}
 }
+
+
+/* Engineering portfolio: authentic PCB work presented as paired 2D and 3D views */
+.portfolio-preview-section{background:#ffffff}
+.portfolio-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.portfolio-preview-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#ffffff;box-shadow:0 7px 24px rgba(11,29,51,.055);color:inherit;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.portfolio-preview-card:hover{transform:translateY(-4px);border-color:rgba(36,91,145,.42);box-shadow:0 17px 36px rgba(11,29,51,.11)}
+.portfolio-preview-image{height:205px;display:grid;place-items:center;overflow:hidden;background:#edf3f8;padding:12px}
+.portfolio-preview-image img{width:100%;height:100%;object-fit:contain}
+.portfolio-preview-copy{padding:19px 21px 21px}
+.portfolio-preview-copy>span,.project-kicker{color:var(--blue-2);font:10px/1.5 var(--mono);letter-spacing:.08em}
+.portfolio-preview-copy h3{margin:8px 0 8px;font-size:18px;line-height:1.27}
+.portfolio-preview-copy p{font-size:13px;line-height:1.7}
+.portfolio-preview-copy>b{display:inline-flex;gap:8px;margin-top:14px;color:var(--blue-2);font-size:12px}
+.portfolio-preview-link{margin-top:25px;text-align:center}
+.portfolio-project-list{display:grid;gap:25px}
+.portfolio-project{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1.25fr);align-items:center;gap:clamp(24px,4vw,52px);padding:30px;border:1px solid var(--line);border-radius:17px;background:#ffffff;box-shadow:0 7px 26px rgba(11,29,51,.045);scroll-margin-top:100px}
+.portfolio-project-copy h2{margin:12px 0 13px;font-size:clamp(24px,2.7vw,32px);line-height:1.17;letter-spacing:-.04em}
+.portfolio-project-copy>p{font-size:14px;line-height:1.8}
+.project-focus{display:grid;gap:8px;margin:19px 0 0;padding:0;list-style:none}
+.project-focus li{position:relative;padding-left:17px;color:var(--navy-2);font-size:12px;line-height:1.5}
+.project-focus li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.portfolio-project-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.project-image{min-width:0;overflow:hidden;border:1px solid rgba(11,29,51,.12);border-radius:12px;background:#edf3f8}
+.project-image img{display:block;width:100%;height:245px;object-fit:contain}
+.project-image.layout-view{background:#071323}
+.project-image.render-view{background:#eaf1f8}
+.project-image figcaption{padding:9px 12px;background:#ffffff;color:var(--navy-2);font-size:11px;font-weight:650;letter-spacing:.02em}
+.portfolio-note{max-width:920px;margin:22px auto 0;color:var(--muted-2);font-size:12px;line-height:1.7;text-align:center}
+.portfolio-tools-section{background:#f4f7fb}
+.portfolio-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.portfolio-tool-card{padding:25px;border:1px solid var(--line);border-radius:15px;background:#ffffff;box-shadow:0 5px 19px rgba(11,29,51,.04)}
+.portfolio-tool-card>p{margin-top:9px;font-size:13px;line-height:1.7}
+.portfolio-tool-card .tags{margin-top:16px}
+@media(max-width:1000px){
+ .portfolio-project{grid-template-columns:1fr;gap:22px}
+ .portfolio-project-copy{max-width:760px}
+ .portfolio-project-media .project-image img{height:260px}
+ .portfolio-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .portfolio-preview-card:last-child{grid-column:1/-1;max-width:calc(50% - 10px);justify-self:center;width:100%}
+}
+@media(max-width:650px){
+ .portfolio-preview-grid,.portfolio-tool-grid{grid-template-columns:1fr}
+ .portfolio-preview-card:last-child{grid-column:auto;max-width:none}
+ .portfolio-preview-image{height:190px}
+ .portfolio-project{padding:19px}
+ .portfolio-project-media{grid-template-columns:1fr}
+ .project-image img{height:230px}
+ .portfolio-project-copy h2{font-size:25px}
+}

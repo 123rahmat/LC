@@ -237,5 +237,77 @@
         ]
       }
     ]
+  },
+  "portfolio": {
+    "intro": "A selection of PCB layout and 3D board-visualisation examples, including a battery-oriented board, an IoT-focused controller layout and a microcontroller expansion board.",
+    "note": "These images show design layouts and 3D visualisations. They do not by themselves represent electrical test results, field performance, fabrication approval or completed manufacturing.",
+    "tools": [
+      {
+        "title": "PCB layout and electronics",
+        "description": "EDA environments for schematic capture, component placement, routing and board documentation.",
+        "items": [
+          "Altium Designer",
+          "EasyEDA",
+          "KiCad"
+        ]
+      },
+      {
+        "title": "Mechanical and product CAD",
+        "description": "Mechanical CAD for product form, enclosure concepts, board fit and component packaging.",
+        "items": [
+          "SOLIDWORKS"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "battery-board",
+        "number": "01",
+        "category": "POWER ELECTRONICS · PCB DESIGN",
+        "title": "Three-position battery carrier PCB",
+        "summary": "A battery-oriented board layout that brings three cell-holder positions together with a dedicated electronics area. The paired views make the board arrangement, polarity markings, connectors and supporting component placement easier to review.",
+        "focus": [
+          "Battery-holder layout",
+          "Power and control area",
+          "2D layout and 3D assembly view"
+        ],
+        "layout": "assets/portfolio/battery-board-2d.webp",
+        "render": "assets/portfolio/battery-board-3d.webp",
+        "layoutAlt": "Top-view PCB layout showing three battery-holder footprints and a separate component area.",
+        "renderAlt": "3D board visualisation showing three battery holders and the supporting electronics."
+      },
+      {
+        "id": "compact-iot-board",
+        "number": "02",
+        "category": "IOT HARDWARE · PCB DESIGN",
+        "title": "Compact USB-C IoT controller PCB",
+        "summary": "A compact controller-board concept with a module and antenna region, USB-C connector, tactile controls and an expansion header. The layout and 3D visualisation show how the main electronics and external interfaces are arranged on a compact footprint.",
+        "focus": [
+          "Module and antenna region",
+          "USB-C interface",
+          "Tactile controls and header"
+        ],
+        "layout": "assets/portfolio/compact-controller-2d.webp",
+        "render": "assets/portfolio/compact-controller-3d.webp",
+        "layoutAlt": "2D PCB layout of a compact controller board with a module region, USB-C connector, buttons and header.",
+        "renderAlt": "3D visualisation of the compact controller PCB showing its module, USB-C connector and user controls."
+      },
+      {
+        "id": "mcu-expansion-board",
+        "number": "03",
+        "category": "MICROCONTROLLER · BOARD LAYOUT",
+        "title": "Microcontroller expansion board",
+        "summary": "A development-board layout arranged around a central controller, with long side headers, routed connections, USB-C and reset access. The paired views show the routing approach, board outline and connector arrangement.",
+        "focus": [
+          "Central controller layout",
+          "Side-header breakouts",
+          "USB-C and reset access"
+        ],
+        "layout": "assets/portfolio/expansion-board-2d.webp",
+        "render": "assets/portfolio/expansion-board-3d.webp",
+        "layoutAlt": "2D PCB layout of a tall microcontroller expansion board with side headers and central routing.",
+        "renderAlt": "3D visualisation of the microcontroller expansion board with long side headers, controller and USB-C connector."
+      }
+    ]
   }
 }
