@@ -289,7 +289,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">',
     '<meta name="referrer" content="strict-origin-when-cross-origin">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-    "<title>Linqore</title>",
+    "<title>" + escapeHtml(title) + "</title>",
     '<meta name="description" content="' + escapeHtml(description) + '">',
     '<link rel="canonical" href="' + canonical + '">',
     '<meta name="theme-color" content="#0b1d33">',
@@ -346,20 +346,20 @@ function ctaBand(title, description, prefix = "") {
 
 function portfolioProjectCards() {
   return DATA.portfolio.projects.map((project, index) => {
-    const loading = index < 2 ? "eager" : "lazy";
+    const loading = index === 0 ? "eager" : "lazy";
     const layoutShape = project.layoutHeight / project.layoutWidth > 1.12 ? "is-portrait" : "is-landscape";
     const renderShape = project.renderHeight / project.renderWidth > 1.12 ? "is-portrait" : "is-landscape";
-    const priority = index === 1 ? ' fetchpriority="high"' : "";
+    const layoutPriority = index === 0 ? ' fetchpriority="high"' : "";
     return '<article class="portfolio-project" id="' + escapeHtml(project.id) + '" data-rv>' +
       '<div class="portfolio-project-copy"><span class="project-kicker">' + escapeHtml(project.number) + ' / ' + escapeHtml(project.category) + '</span>' +
       '<h2>' + escapeHtml(project.title) + '</h2><p>' + escapeHtml(project.summary) + '</p>' +
       '<ul class="project-focus">' + project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div>' +
       '<div class="portfolio-project-media">' +
       '<figure class="project-image layout-view ' + layoutShape + '"><a class="project-image-zoom" href="../' + escapeHtml(project.layout) + '" target="_blank" rel="noopener noreferrer" aria-label="Open original full-resolution 2D PCB layout for ' + escapeHtml(project.title) + '">' +
-      '<img src="../' + escapeHtml(project.layout) + '" width="' + project.layoutWidth + '" height="' + project.layoutHeight + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="' + loading + '" decoding="async"></a>' +
+      '<img src="../' + escapeHtml(project.layout) + '" width="' + project.layoutWidth + '" height="' + project.layoutHeight + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="' + loading + '" decoding="async"' + layoutPriority + '></a>' +
       '<figcaption><span>2D PCB layout</span><span class="project-image-link-label">View full size ↗</span></figcaption></figure>' +
       '<figure class="project-image render-view ' + renderShape + '"><a class="project-image-zoom" href="../' + escapeHtml(project.render) + '" target="_blank" rel="noopener noreferrer" aria-label="Open original full-resolution 3D board visualisation for ' + escapeHtml(project.title) + '">' +
-      '<img src="../' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + loading + '" decoding="async"' + priority + '></a>' +
+      '<img src="../' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + loading + '" decoding="async"></a>' +
       '<figcaption><span>3D board visualisation</span><span class="project-image-link-label">View full size ↗</span></figcaption></figure>' +
       '</div></article>';
   }).join("");
@@ -454,6 +454,7 @@ function buildProducts() {
       '<p>' + escapeHtml(product.overview) + '</p>' +
       (product.safetyNote ? '<div class="system-boundary"><b>Safety and validation</b><p>' + escapeHtml(product.safetyNote) + '</p></div>' : '') +
       '</div><div class="system-overview-visual">' + visual + '</div></div></section>' +
+      '<section class="sec system-architecture-section"><div class="wrap">' + architectureDiagram(product) + '</div></section>' +
       '<section class="sec sec-soft system-capabilities"><div class="wrap"><div class="system-two-col">' +
       '<article><span class="kick">System focus</span><h2>Core areas of the system</h2><ul>' + focus + '</ul></article>' +
       '<article><span class="kick">Engineering considerations</span><h2>What needs to be engineered carefully</h2><ul>' +
@@ -601,6 +602,7 @@ function buildAbout() {
 
 function buildContact() {
   const serviceOptions = SERVICES.map((service) => '<option>' + escapeHtml(service.nav) + "</option>").join("");
+  const productOptions = DATA.products.items.map((product) => '<option value="' + escapeHtml(product.title) + '" data-slug="' + escapeHtml(product.slug) + '">' + escapeHtml(product.title) + "</option>").join("");
   const faqItems = DATA.faq.items.map((item) => [item.q, item.a.replace("Send the request form on this page.", "Send the request form above.")]);
   const body = pageHero("Contact", "Tell us about your product", DATA.request.sub,
     [["Home", ""], ["Contact", "contact/"]], "contact") +
@@ -610,6 +612,7 @@ function buildContact() {
     '<div class="f"><label for="f-contact">Phone or email</label><input id="f-contact" name="contact" autocomplete="email" maxlength="120" required></div>' +
     '<div class="f"><label for="f-city">City <small>(optional)</small></label><input id="f-city" name="city" autocomplete="address-level2" maxlength="80"></div>' +
     '<div class="f"><label for="f-service">Service</label><select id="f-service" name="service"><option value="">Choose a service</option>' + serviceOptions + "</select></div>" +
+    '<div class="f full"><label for="f-product">Product or system <small>(optional)</small></label><select id="f-product" name="product"><option value="">Not selected / not sure</option>' + productOptions + "</select></div>" +
     '<div class="f full"><label for="f-budget">Budget <small>(optional)</small></label><input id="f-budget" name="budget" maxlength="80" placeholder="' + escapeHtml(DATA.request.budgetHint) + '"></div>' +
     '<div class="f full"><label for="f-details">Product requirements</label><textarea id="f-details" name="details" maxlength="2000" required placeholder="What should the product do? What stage is the design at? Any important requirements?"></textarea></div>' +
     '<div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>' +
@@ -721,11 +724,15 @@ function build() {
   }
   walk(OUT);
   if (htmlFiles.length !== 16) throw new Error("Expected 15 site pages plus 404; built " + htmlFiles.length + " HTML files.");
+  const pageTitles = new Set();
   for (const file of htmlFiles) {
     const document = fs.readFileSync(file, "utf8");
     if (!document.includes('http-equiv="Content-Security-Policy"')) throw new Error("Missing CSP: " + file);
     if (/<script>[^<]/.test(document)) throw new Error("Inline script found in generated page: " + file);
-    if (!document.includes("<title>Linqore</title>")) throw new Error("Browser tab title is not Linqore: " + file);
+    const titleMatch = document.match(/<title>([^<]+)<\/title>/);
+    if (!titleMatch || titleMatch[1].trim().length < 5 || titleMatch[1].trim() === "Linqore") throw new Error("Missing page-specific browser title: " + file);
+    if (pageTitles.has(titleMatch[1])) throw new Error("Duplicate browser title: " + file);
+    pageTitles.add(titleMatch[1]);
     if (/Illustrative reference|Image source:|Pexels/.test(document)) throw new Error("Unwanted image-source label in generated page: " + file);
     if (document.includes("web-development") || document.includes("iot-solutions") || document.includes("mobile-apps") || document.includes("/projects/")) {
       throw new Error("Legacy service or portfolio reference in generated page: " + file);
