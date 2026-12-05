@@ -760,7 +760,7 @@ function buildContact() {
     '<div class="f full"><label for="f-budget">Budget <small>(optional)</small></label><input id="f-budget" name="budget" maxlength="80" placeholder="' + escapeHtml(DATA.request.budgetHint) + '"></div>' +
     '<div class="f full"><label for="f-details">Product requirements</label><textarea id="f-details" name="details" maxlength="2000" required placeholder="What should the product do? What stage is the design at? Any important requirements?"></textarea></div>' +
     '<div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>' +
-    '</div><div class="row"><button class="btn btn-p" type="submit">Send request</button><span class="note">No obligation. Your details are used only to reply to you.</span></div>' +
+    '</div><div class="row"><button class="btn btn-p" type="submit">Send request</button><span class="note">No obligation. Your details are used to respond to your enquiry and handle related project discussion.</span></div>' +
     '<div class="msg" id="form-msg" role="status" aria-live="polite" hidden></div></form>' +
     '<aside class="side"><div class="card"><a class="line" href="' + WA + '" target="_blank" rel="noopener noreferrer"><span class="ico-b">' + WAICON +
     '</span><span><small>WhatsApp</small><b>Chat with us</b></span></a></div>' +
