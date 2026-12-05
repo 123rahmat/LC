@@ -1018,7 +1018,7 @@ function build() {
       if (dimensions.width < 800 || dimensions.height < 800 || dimensions.bytes < 50000) throw new Error("Portfolio image resolution is too small: " + asset);
       if (project[view + "Width"] !== dimensions.width || project[view + "Height"] !== dimensions.height) throw new Error("Incorrect declared image dimensions: " + asset);
       if (!workHtml.includes('src="../' + asset + '"')) throw new Error("Portfolio page does not use source PNG: " + asset);
-      if (homeHtml.includes('src="' + asset + '"')) throw new Error("A PCB portfolio image must not appear on the homepage: " + asset);
+      if (!homeHtml.includes('src="' + asset + '"')) throw new Error("The homepage Work section is missing the portfolio image: " + asset);
     }
   }
 
