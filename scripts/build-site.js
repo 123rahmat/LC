@@ -380,7 +380,7 @@ function buildServicesOverview() {
     const item = contentServices.find((entry) => service.slug === serviceLinks.get(entry.t));
     const photo = SERVICE_IMAGES[service.slug] || SERVICE_IMAGES["product-design"];
     return '<article class="service-overview-card"><figure class="service-overview-photo"><img src="' + escapeHtml(photo.src) +
-      '" alt="' + escapeHtml(photo.alt) + '" loading="lazy" decoding="async"></figure>' +
+      '" alt="' + escapeHtml(photo.alt) + '" loading="lazy" decoding="async"><figcaption>ILLUSTRATIVE REFERENCE</figcaption></figure>' +
       '<div class="service-overview-copy"><span class="ico-b">' + ICON[service.icon] + '</span><h3>' +
       escapeHtml(service.nav) + '</h3><p>' + escapeHtml(item.d) + '</p><a class="text-link" href="../' +
       service.slug + '/">View service details ' + ICON.arr + '</a></div></article>';
