@@ -172,6 +172,10 @@
       {
         "q": "Can we work remotely if we are outside Islamabad?",
         "a": "Initial discussions and many design reviews can be handled remotely. The communication method, review frequency, file exchange and any need for physical hardware or in-person work are agreed according to the project."
+      },
+      {
+        "q": "Can I get help after the product is handed over?",
+        "a": "Yes. Follow-up support can be arranged for setup, operation questions, troubleshooting and fault investigation. The coverage, response arrangements and any fees are agreed separately; ongoing support is not assumed to be included unless it is listed in the project scope."
       }
     ]
   },
