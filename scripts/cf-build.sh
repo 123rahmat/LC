@@ -5,7 +5,7 @@ python3 scripts/build_site.py
 rm -rf public
 mkdir -p public
 items=(index.html 404.html robots.txt sitemap.xml site.webmanifest og-image.png _headers assets fonts services product-design embedded-systems pcb-design about contact privacy terms)
-for item in "\${items[@]}"; do
+for item in "${items[@]}"; do
   if [[ -e "$item" ]]; then
     cp -R "$item" public/
   else
