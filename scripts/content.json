@@ -1,433 +1,457 @@
 {
- "contact": {
-  "wa": "923412010948",
-  "phone": "+92 341 2010948",
-  "email": "rahmat.uetm.edu@gmail.com",
-  "city": "Islamabad"
- },
- "hero": {
-  "eyebrow": "Embedded · IoT · Web · Mobile — Islamabad",
-  "title": "Websites, apps and smart devices, engineered to work as one.",
-  "lead": "Linqore designs, builds and supports digital systems end to end: web platforms, mobile apps, embedded firmware and IoT connectivity. Take one piece or the whole system, and get one team that answers for all of it.",
-  "cta1": "Get a quote",
-  "cta2": "Explore our services",
-  "points": [
-   "Simulation before hardware",
-   "One accountable team",
-   "Support after launch"
-  ]
- },
- "quote": {
-  "text": "Clear scope, careful engineering and honest communication, from the first conversation to long after launch.",
-  "by": "Our commitment on every project"
- },
- "pipeline": [
-  {
-   "t": "Simulation",
-   "d": "Model the system and test the control logic on a computer before any hardware is bought.",
-   "m": "MATLAB/Simulink · Proteus",
-   "wave": true
+  "contact": {
+    "wa": "923412010948",
+    "phone": "+92 341 2010948",
+    "email": "rahmat.uetm.edu@gmail.com",
+    "city": "Islamabad"
   },
-  {
-   "t": "Embedded system",
-   "d": "Build and program the device: sensors, control logic, alerts and low power use on the board.",
-   "m": "ESP32 · STM32 · Arduino",
-   "wave": false
+  "hero": {
+    "eyebrow": "Product design · PCB engineering · Embedded systems · Islamabad",
+    "title": "Websites, apps and smart devices, engineered to work as one.",
+    "lead": "Linqore helps turn engineering ideas into working products: product design, electronic hardware, PCB development, embedded firmware, IoT connectivity and the software that brings everything together.",
+    "cta1": "Get a quote",
+    "cta2": "Explore our services",
+    "points": [
+      "One team from concept to prototype",
+      "Hardware and software designed together",
+      "Clear scope, testing and documentation"
+    ]
   },
-  {
-   "t": "IoT connectivity",
-   "d": "Connect devices securely to the cloud, sending data up and commands and updates back down.",
-   "m": "Wi-Fi · GSM · Bluetooth · MQTT",
-   "wave": false
+  "quote": {
+    "text": "Clear scope, careful engineering and honest communication, from the first conversation to long after launch.",
+    "by": "Our commitment on every project"
   },
-  {
-   "t": "Database & dashboards",
-   "d": "Device data is stored in a cloud database and shown on live dashboards with history, reports and alerts for your team.",
-   "m": "Cloud database · Dashboards",
-   "wave": false
-  }
- ],
- "services": {
-  "title": "What we build",
-  "sub": "Hardware and software engineering under one roof, delivered against a single written scope.",
-  "items": [
-   {
-    "t": "Websites and web platforms",
-    "d": "Company websites, customer portals and admin systems that load fast, stay secure and can be updated by your own team without calling a developer.",
-    "tags": [
-     "Websites",
-     "Portals",
-     "Admin panels"
-    ]
-   },
-   {
-    "t": "Embedded firmware",
-    "d": "The code that runs on the device: reading sensors, controlling motors and relays, saving power and handling faults.",
-    "tags": [
-     "ESP32",
-     "STM32",
-     "Arduino",
-     "C and C++"
-    ]
-   },
-   {
-    "t": "Connectivity and cloud",
-    "d": "Secure connection between the device and a server, data storage, remote commands and over-the-air updates.",
-    "tags": [
-     "Wi-Fi",
-     "GSM",
-     "Bluetooth",
-     "Serial",
-     "MQTT",
-     "HTTP",
-     "TCP/UDP"
-    ]
-   },
-   {
-    "t": "Dashboards and mobile apps",
-    "d": "Screens that show what your system is doing, send commands and raise alerts, built for the people who use the system every day.",
-    "tags": [
-     "Web dashboard",
-     "Android and iOS app",
-     "Alerts"
-    ]
-   },
-   {
-    "t": "Simulation and testing",
-    "d": "Model the machine, tank, motor or building and run the firmware against it, so mistakes show up before real hardware is involved.",
-    "tags": [
-     "MATLAB/Simulink",
-     "Proteus",
-     "Test benches"
-    ]
-   },
-   {
-    "t": "Integration and support",
-    "d": "Connect devices to the systems you already use, help with installation and keep the software working after delivery.",
-    "tags": [
-     "Installation help",
-     "Maintenance",
-     "Documentation"
-    ]
-   }
-  ]
- },
- "request": {
-  "title": "Request a project",
-  "sub": "Share your requirements and we will come back with a written scope, a realistic timeline and an itemised quotation. No obligation.",
-  "budgetHint": "e.g. a rough range"
- },
- "about": {
-  "title": "About us",
-  "intro": "Linqore is an engineering and software company based in Islamabad. We build websites, apps and connected devices, and when they need to work together, we take ownership of the whole system.",
-  "story": "Most organisations do not need another isolated tool. They need devices, connectivity, platforms and applications that work together reliably as one system.\nThat is the responsibility we take on, whether the job is a single website or a full device-to-dashboard system. We define the requirement, prototype and test before committing your budget, and hand over something your team can run with confidence.\nEvery engagement begins with a written scope and quotation, and ends with a documented, working system and an agreed support arrangement.\n",
-  "values": [
-   {
-    "t": "Test before we build",
-    "d": "We prototype, simulate and test early, so problems are caught while they are still cheap to fix, on screens and on circuit boards alike."
-   },
-   {
-    "t": "One team, one system",
-    "d": "Firmware, connectivity and applications are designed together by one team, so every part fits and nothing falls between suppliers."
-   },
-   {
-    "t": "Clear scope, clear price",
-    "d": "You know exactly what will be delivered, when, and at what cost before any work begins."
-   }
-  ]
- },
- "projects": {
-  "title": "Projects",
-  "sub": "A selection of systems we have designed and delivered, from firmware on the device to the application that controls it.",
-  "items": [
-   {
-    "t": "Smart attendance system",
-    "cat": "Embedded and IoT",
-    "v": "fingerprint",
-    "status": "Completed",
-    "year": "2025",
-    "d": "Fingerprint attendance on ESP32. Admins enrol and remove people from a mobile app, each scan is time-stamped and sent to the server over HTTP, and removing a company revokes access for all of its users.",
-    "tags": [
-     "ESP32",
-     "Fingerprint sensor",
-     "HTTP",
-     "Mobile app"
-    ]
-   },
-   {
-    "t": "RFID and NFC read-write system",
-    "cat": "Embedded and IoT",
-    "v": "rfid",
-    "status": "Completed",
-    "year": "2025",
-    "d": "Reads and writes NFC card data from a mobile app in text and hex form, and copies the contents of one card onto another.",
-    "tags": [
-     "RFID",
-     "NFC",
-     "Hex",
-     "Mobile app"
-    ]
-   },
-   {
-    "t": "Smart plug with scheduling",
-    "cat": "Embedded and IoT",
-    "v": "plug",
-    "status": "Completed",
-    "year": "2025",
-    "d": "Switches a relay on a schedule taken from an RTC or from the network, with timer mode in minutes and direct control from a mobile app.",
-    "tags": [
-     "ESP32",
-     "Relay",
-     "RTC",
-     "Wi-Fi"
-    ]
-   },
-   {
-    "t": "Real-time remote power monitoring",
-    "cat": "Power and energy",
-    "v": "power",
-    "status": "Completed",
-    "year": "2025",
-    "d": "Measures voltage and current with sensors on an ESP32 and publishes the readings over MQTT, so power use can be monitored remotely on a mobile screen.",
-    "tags": [
-     "ESP32",
-     "MQTT",
-     "Voltage and current sensors"
-    ]
-   },
-   {
-    "t": "Solar fault and damage detection",
-    "cat": "Power and energy",
-    "v": "solar",
-    "status": "Completed",
-    "year": "2023",
-    "d": "Measures irradiance, temperature and operating voltage and current, plots the I-V curve and operating point in Python, locates a fault on screen and disconnects the faulty panel through a relay.",
-    "tags": [
-     "Arduino",
-     "ESP32",
-     "TCP",
-     "Python",
-     "I-V curve"
-    ]
-   },
-   {
-    "t": "Human detection with computer vision",
-    "cat": "AI and vision",
-    "v": "vision",
-    "status": "Completed",
-    "year": "2024",
-    "d": "A YOLOv5 model trained on a labelled human dataset in PyTorch, with tuned hyperparameters and epochs, for real-time person detection.",
-    "tags": [
-     "YOLOv5",
-     "PyTorch",
-     "Google Colab",
-     "Python"
-    ]
-   },
-   {
-    "t": "Smart health monitoring system",
-    "cat": "Health and wellness",
-    "v": "health",
-    "status": "Completed",
-    "year": "",
-    "d": "Reads heart rate, blood oxygen, body temperature and GPS location with an ESP32 and sends them over GSM to the Blynk IoT app for remote viewing.",
-    "tags": [
-     "ESP32",
-     "MAX30102",
-     "MLX90614",
-     "GPS",
-     "SIM800L",
-     "Blynk"
-    ]
-   }
-  ]
- },
- "faq": {
-  "title": "Common questions",
-  "items": [
-   {
-    "q": "How do I get a quotation?",
-    "a": "Send the request form on this page or message us on WhatsApp. We review your requirements and reply with a written scope, timeline and itemised price."
-   },
-   {
-    "q": "Which technologies do you work with?",
-    "a": "For devices: ESP32, STM32 (ARM Cortex-M), Arduino and Raspberry Pi. For software: web platforms, Android and iOS apps, cloud APIs and MQTT. If you already have systems in place, we build on them."
-   },
-   {
-    "q": "Do I need hardware before we start?",
-    "a": "No. Many projects are software only. When a device is needed, we simulate it first and recommend suitable boards and sensors before anything is purchased."
-   },
-   {
-    "q": "Can I visit your office?",
-    "a": "Yes. Our office is in Islamabad. Please call or message us first so we can arrange a time."
-   },
-   {
-    "q": "What happens after delivery?",
-    "a": "You receive the working system, documentation and a short user guide. Ongoing maintenance and support can be agreed as part of your quotation."
-   }
-  ]
- },
- "comms": {
-  "title": "Communication links and protocols",
-  "sub": "We connect devices over the link that suits the site, and use the protocol your systems already speak.",
-  "links": [
-   {
-    "t": "Wi-Fi",
-    "d": "Local networks and direct cloud access for indoor and campus systems.",
-    "tags": [
-     "ESP32",
-     "ESP8266",
-     "Provisioning"
-    ]
-   },
-   {
-    "t": "GSM and LTE",
-    "d": "Remote sites with no Wi-Fi, using mobile data or SMS alerts.",
-    "tags": [
-     "SIM800L",
-     "GPRS data",
-     "SMS"
-    ]
-   },
-   {
-    "t": "Bluetooth",
-    "d": "Short-range pairing and setup from a phone app.",
-    "tags": [
-     "BLE",
-     "Classic",
-     "App setup"
-    ]
-   },
-   {
-    "t": "Serial and wired",
-    "d": "Boards, sensors and industrial equipment on a wire.",
-    "tags": [
-     "UART",
-     "SPI",
-     "I2C",
-     "RS-485",
-     "CAN"
-    ]
-   }
+  "pipeline": [
+    {
+      "t": "Simulation",
+      "d": "Model the system and test the control logic on a computer before any hardware is bought.",
+      "m": "MATLAB/Simulink · Proteus",
+      "wave": true
+    },
+    {
+      "t": "Embedded system",
+      "d": "Build and program the device: sensors, control logic, alerts and low power use on the board.",
+      "m": "ESP32 · STM32 · Arduino",
+      "wave": false
+    },
+    {
+      "t": "IoT connectivity",
+      "d": "Connect devices securely to the cloud, sending data up and commands and updates back down.",
+      "m": "Wi-Fi · GSM · Bluetooth · MQTT",
+      "wave": false
+    },
+    {
+      "t": "Database & dashboards",
+      "d": "Device data is stored in a cloud database and shown on live dashboards with history, reports and alerts for your team.",
+      "m": "Cloud database · Dashboards",
+      "wave": false
+    }
   ],
-  "protocols": [
-   {
-    "t": "MQTT",
-    "d": "Lightweight publish and subscribe for sensors and commands."
-   },
-   {
-    "t": "HTTP / HTTPS",
-    "d": "REST APIs and web services between devices and servers."
-   },
-   {
-    "t": "TCP",
-    "d": "Reliable data streams, for example device to PC or server."
-   },
-   {
-    "t": "UDP",
-    "d": "Fast, low-latency telemetry where an occasional loss is acceptable."
-   },
-   {
-    "t": "WebSocket",
-    "d": "Live two-way updates for dashboards."
-   },
-   {
-    "t": "Modbus",
-    "d": "Industrial meters, drives and controllers."
-   },
-   {
-    "t": "CoAP",
-    "d": "Constrained devices on low-power networks."
-   },
-   {
-    "t": "TLS",
-    "d": "Encryption for data in transit."
-   }
-  ]
- },
- "legal": {
-  "updated": "9 November 2026",
-  "docs": [
-   {
-    "id": "privacy",
-    "title": "Privacy policy",
-    "sections": [
-     {
-      "t": "Who we are",
-      "b": "This website is run by Linqore (\"we\", \"us\"), an engineering and software company in Islamabad. We decide why and how the personal data described here is used. You can reach us at the email address or phone number in the Contact section."
-     },
-     {
-      "t": "What we collect",
-      "b": "Only what you type into the contact form: your name, a phone number or email, your city, the service you are interested in, an optional budget, and your message. We do not ask for anything else, and we do not ask for sensitive data. Please do not put passwords, payment details or health information in the form."
-     },
-     {
-      "t": "What we do not collect",
-      "b": "This website has no accounts and no advertising, and it does not use analytics, tracking pixels or cookies. We do not profile visitors or make automated decisions about them."
-     },
-     {
-      "t": "Why we use it and our legal basis",
-      "b": "We use your details only to reply to your enquiry, prepare a quotation and, if you go ahead, deliver the work. We handle your data in line with the laws of Pakistan, including the Prevention of Electronic Crimes Act 2016. We rely on taking steps at your request before a contract, and on our legitimate interest in answering the people who contact us. Where we rely on consent, you can withdraw it at any time."
-     },
-     {
-      "t": "Who receives your data",
-      "b": "The contact form is sent by our own website server straight to our email inbox, which is hosted by Google (Gmail). If that route is unavailable, it is delivered by FormSubmit, a form-to-email service. These providers may process data in other countries. We do not sell your data, rent it, or share it for advertising."
-     },
-     {
-      "t": "How long we keep it",
-      "b": "We keep an enquiry for as long as it takes to deal with it, and afterwards only as long as we need to keep a record of our work together or meet legal duties. Enquiries that do not lead to work are deleted within 12 months."
-     },
-     {
-      "t": "Your rights",
-      "b": "Depending on where you live, you may have the right to ask for a copy of your data, to have it corrected or deleted, to restrict or object to its use, to receive it in a portable format, and to withdraw consent. Residents of California and other US states may also ask what we hold, and we do not sell or share personal information. We will not treat you differently for asking. Contact us to use any of these rights; we will reply within one month. You may also complain to your local data protection authority."
-     },
-     {
-      "t": "Security",
-      "b": "The site is served over HTTPS, has no accounts and keeps no database of visitors, and restricts what scripts can run in your browser. No online service is perfectly secure, so we cannot guarantee absolute security."
-     },
-     {
-      "t": "Children",
-      "b": "This website is for businesses and adults. It is not directed at anyone under 16, and we do not knowingly collect data from children. If you think a child has sent us data, tell us and we will delete it."
-     },
-     {
-      "t": "Changes and contact",
-      "b": "If we change this policy we will update the date above. For any privacy question or request, use the email address or phone number in the Contact section."
-     }
+  "services": {
+    "title": "Engineering services, connected end to end",
+    "sub": "From an early product concept to a tested electronic system, choose one engineering service or bring the complete development process under one team.",
+    "items": [
+      {
+        "t": "Product design and development",
+        "d": "Turn an early idea into an engineered product through requirements, feasibility, concept development, CAD support, prototyping and design-for-manufacture planning.",
+        "tags": [
+          "Product concept",
+          "Requirements",
+          "CAD and 3D design",
+          "Prototyping",
+          "DFM"
+        ]
+      },
+      {
+        "t": "PCB design and electronics",
+        "d": "Develop electronic hardware from circuit architecture and schematic capture through component selection, PCB layout, design checks and fabrication-ready documentation.",
+        "tags": [
+          "Schematic capture",
+          "KiCad",
+          "PCB layout",
+          "BOM and Gerber",
+          "ERC / DRC"
+        ]
+      },
+      {
+        "t": "Embedded firmware",
+        "d": "The code that runs on the device: reading sensors, controlling motors and relays, managing communication, saving power and handling faults.",
+        "tags": [
+          "ESP32",
+          "STM32",
+          "Arduino",
+          "C and C++"
+        ]
+      },
+      {
+        "t": "IoT and connected systems",
+        "d": "Connect devices to applications and cloud services for monitoring, remote control, alerts and secure data exchange.",
+        "tags": [
+          "Wi-Fi",
+          "GSM / LTE",
+          "BLE",
+          "MQTT",
+          "HTTP"
+        ]
+      },
+      {
+        "t": "Simulation and engineering validation",
+        "d": "Model system behaviour, check control logic and test key assumptions before committing to hardware and production costs.",
+        "tags": [
+          "MATLAB / Simulink",
+          "Proteus",
+          "System modelling",
+          "Test plans"
+        ]
+      },
+      {
+        "t": "Mobile apps and dashboards",
+        "d": "Build interfaces that help operators configure devices, view live data, manage users and receive alerts.",
+        "tags": [
+          "Android",
+          "iOS",
+          "Web dashboards",
+          "REST APIs"
+        ]
+      },
+      {
+        "t": "Mechanical and enclosure design",
+        "d": "Support the physical product with enclosure concepts, 3D modelling, component fit checks and practical design-for-assembly considerations.",
+        "tags": [
+          "3D CAD",
+          "Enclosures",
+          "Fit checks",
+          "DFM"
+        ]
+      },
+      {
+        "t": "Integration, prototyping and support",
+        "d": "Bring electronics, firmware, enclosures and software together, support prototype bring-up and provide clear handover documentation.",
+        "tags": [
+          "Prototype integration",
+          "Board bring-up",
+          "Testing",
+          "Documentation"
+        ]
+      }
     ]
-   },
-   {
-    "id": "terms",
-    "title": "Terms of use",
-    "sections": [
-     {
-      "t": "About this website",
-      "b": "This website describes the services of Linqore and lets you contact us. By using it you agree to these terms. If you do not agree, please do not use it."
-     },
-     {
-      "t": "Information and quotations",
-      "b": "We try to keep the content accurate, but it is general information and not an offer. Descriptions of projects and technologies are illustrative. A price, scope or timeline only binds us when we confirm it to you in writing."
-     },
-     {
-      "t": "Acceptable use",
-      "b": "Do not misuse the site: do not send spam or unlawful content through the contact form, try to disrupt or probe the site, or use automated means to overload it."
-     },
-     {
-      "t": "Intellectual property",
-      "b": "The site design, text, illustrations and code belong to Linqore or its licensors. You may view it and share its address, but you may not copy or republish it without our written permission. Project names and technologies mentioned belong to their owners."
-     },
-     {
-      "t": "Links and third parties",
-      "b": "The site links to or uses third-party services such as Gmail, FormSubmit and WhatsApp. We do not control them and are not responsible for their content or practices."
-     },
-     {
-      "t": "No warranty and liability",
-      "b": "The site is provided as it is, without promises that it will always be available or error-free. To the fullest extent the law allows, we are not liable for loss arising from using the site. Nothing here limits any right you have by law that cannot be excluded, or liability that cannot be excluded by law."
-     },
-     {
-      "t": "Changes and governing law",
-      "b": "We may update these terms; the date above shows the latest version. They are governed by the laws of Pakistan, and the courts of Islamabad have jurisdiction, without affecting any mandatory consumer rights you have by law."
-     }
+  },
+  "request": {
+    "title": "Request a project",
+    "sub": "Share your requirements and we will come back with a written scope, a realistic timeline and an itemised quotation. No obligation.",
+    "budgetHint": "e.g. a rough range"
+  },
+  "about": {
+    "title": "About us",
+    "intro": "Linqore is an engineering and technology company based in Islamabad, Pakistan. We bring product design, electronics, PCB development, embedded systems and software together to help turn ideas into practical working products.",
+    "story": "A successful product is more than a circuit board or an app. Its mechanical design, electronics, firmware, connectivity and user experience must work together.\nLinqore approaches product development as one connected engineering process. We help define the requirement, explore a practical architecture, design the hardware and software, and validate the prototype against its intended use.\nYou can engage us for a focused task such as PCB layout or firmware development, or for a broader product-development scope. Each engagement begins with clear deliverables, a realistic timeline and a written quotation.\n",
+    "values": [
+      {
+        "t": "Test before we build",
+        "d": "We prototype, simulate and test early, so problems are caught while they are still cheap to fix, on screens and on circuit boards alike."
+      },
+      {
+        "t": "One team, one system",
+        "d": "Firmware, connectivity and applications are designed together by one team, so every part fits and nothing falls between suppliers."
+      },
+      {
+        "t": "Clear scope, clear price",
+        "d": "You know exactly what will be delivered, when, and at what cost before any work begins."
+      }
     ]
-   }
-  ]
- }
+  },
+  "projects": {
+    "title": "Projects",
+    "sub": "Selected completed projects and prototypes that demonstrate our work across embedded electronics, connected devices, applications and engineering software.",
+    "items": [
+      {
+        "t": "Smart attendance system",
+        "cat": "Embedded and IoT",
+        "v": "fingerprint",
+        "status": "Completed",
+        "year": "2025",
+        "d": "Fingerprint attendance on ESP32. Admins enrol and remove people from a mobile app, each scan is time-stamped and sent to the server over HTTP, and removing a company revokes access for all of its users.",
+        "tags": [
+          "ESP32",
+          "Fingerprint sensor",
+          "HTTP",
+          "Mobile app"
+        ]
+      },
+      {
+        "t": "RFID and NFC read-write system",
+        "cat": "Embedded and IoT",
+        "v": "rfid",
+        "status": "Completed",
+        "year": "2025",
+        "d": "Reads and writes NFC card data from a mobile app in text and hex form, and copies the contents of one card onto another.",
+        "tags": [
+          "RFID",
+          "NFC",
+          "Hex",
+          "Mobile app"
+        ]
+      },
+      {
+        "t": "Smart plug with scheduling",
+        "cat": "Embedded and IoT",
+        "v": "plug",
+        "status": "Completed",
+        "year": "2025",
+        "d": "Switches a relay on a schedule taken from an RTC or from the network, with timer mode in minutes and direct control from a mobile app.",
+        "tags": [
+          "ESP32",
+          "Relay",
+          "RTC",
+          "Wi-Fi"
+        ]
+      },
+      {
+        "t": "Real-time remote power monitoring",
+        "cat": "Power and energy",
+        "v": "power",
+        "status": "Completed",
+        "year": "2025",
+        "d": "Measures voltage and current with sensors on an ESP32 and publishes the readings over MQTT, so power use can be monitored remotely on a mobile screen.",
+        "tags": [
+          "ESP32",
+          "MQTT",
+          "Voltage and current sensors"
+        ]
+      },
+      {
+        "t": "Solar fault and damage detection",
+        "cat": "Power and energy",
+        "v": "solar",
+        "status": "Completed",
+        "year": "2023",
+        "d": "Measures irradiance, temperature and operating voltage and current, plots the I-V curve and operating point in Python, locates a fault on screen and disconnects the faulty panel through a relay.",
+        "tags": [
+          "Arduino",
+          "ESP32",
+          "TCP",
+          "Python",
+          "I-V curve"
+        ]
+      },
+      {
+        "t": "Human detection with computer vision",
+        "cat": "AI and vision",
+        "v": "vision",
+        "status": "Completed",
+        "year": "2024",
+        "d": "A YOLOv5 model trained on a labelled human dataset in PyTorch, with tuned hyperparameters and epochs, for real-time person detection.",
+        "tags": [
+          "YOLOv5",
+          "PyTorch",
+          "Google Colab",
+          "Python"
+        ]
+      },
+      {
+        "t": "Smart health monitoring system",
+        "cat": "Health and wellness",
+        "v": "health",
+        "status": "Completed",
+        "year": "",
+        "d": "Reads heart rate, blood oxygen, body temperature and GPS location with an ESP32 and sends them over GSM to the Blynk IoT app for remote viewing.",
+        "tags": [
+          "ESP32",
+          "MAX30102",
+          "MLX90614",
+          "GPS",
+          "SIM800L",
+          "Blynk"
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "title": "Common questions",
+    "items": [
+      {
+        "q": "How do I get a quotation?",
+        "a": "Send the request form on this page or message us on WhatsApp. We review your requirements and reply with a written scope, timeline and itemised price."
+      },
+      {
+        "q": "Which technologies do you work with?",
+        "a": "Our work includes product design, electronic hardware, PCB design, ESP32 and STM32 firmware, IoT connectivity, web dashboards and mobile applications. The exact tools and deliverables depend on the project scope."
+      },
+      {
+        "q": "Do I need hardware before we start?",
+        "a": "No. We can begin with requirements and feasibility, recommend a suitable architecture and help define the prototype before hardware is purchased."
+      },
+      {
+        "q": "Can I visit your office?",
+        "a": "Yes. Our office is in Islamabad. Please call or message us first so we can arrange a time."
+      },
+      {
+        "q": "What happens after delivery?",
+        "a": "You receive the working system, documentation and a short user guide. Ongoing maintenance and support can be agreed as part of your quotation."
+      }
+    ]
+  },
+  "comms": {
+    "title": "Hardware, firmware and communication technologies",
+    "sub": "Technology choices are made around product requirements, operating conditions, cost, availability and maintainability.",
+    "links": [
+      {
+        "t": "Wi-Fi",
+        "d": "Local networks and direct cloud access for indoor and campus systems.",
+        "tags": [
+          "ESP32",
+          "ESP8266",
+          "Provisioning"
+        ]
+      },
+      {
+        "t": "GSM and LTE",
+        "d": "Remote sites with no Wi-Fi, using mobile data or SMS alerts.",
+        "tags": [
+          "SIM800L",
+          "GPRS data",
+          "SMS"
+        ]
+      },
+      {
+        "t": "Bluetooth",
+        "d": "Short-range pairing and setup from a phone app.",
+        "tags": [
+          "BLE",
+          "Classic",
+          "App setup"
+        ]
+      },
+      {
+        "t": "Serial and wired",
+        "d": "Boards, sensors and industrial equipment on a wire.",
+        "tags": [
+          "UART",
+          "SPI",
+          "I2C",
+          "RS-485",
+          "CAN"
+        ]
+      }
+    ],
+    "protocols": [
+      {
+        "t": "MQTT",
+        "d": "Lightweight publish and subscribe for sensors and commands."
+      },
+      {
+        "t": "HTTP / HTTPS",
+        "d": "REST APIs and web services between devices and servers."
+      },
+      {
+        "t": "TCP",
+        "d": "Reliable data streams, for example device to PC or server."
+      },
+      {
+        "t": "UDP",
+        "d": "Fast, low-latency telemetry where an occasional loss is acceptable."
+      },
+      {
+        "t": "WebSocket",
+        "d": "Live two-way updates for dashboards."
+      },
+      {
+        "t": "Modbus",
+        "d": "Industrial meters, drives and controllers."
+      },
+      {
+        "t": "CoAP",
+        "d": "Constrained devices on low-power networks."
+      },
+      {
+        "t": "TLS",
+        "d": "Encryption for data in transit."
+      }
+    ]
+  },
+  "legal": {
+    "updated": "9 November 2026",
+    "docs": [
+      {
+        "id": "privacy",
+        "title": "Privacy policy",
+        "sections": [
+          {
+            "t": "Who we are",
+            "b": "This website is run by Linqore (\"we\", \"us\"), an engineering and software company in Islamabad. We decide why and how the personal data described here is used. You can reach us at the email address or phone number in the Contact section."
+          },
+          {
+            "t": "What we collect",
+            "b": "Only what you type into the contact form: your name, a phone number or email, your city, the service you are interested in, an optional budget, and your message. We do not ask for anything else, and we do not ask for sensitive data. Please do not put passwords, payment details or health information in the form."
+          },
+          {
+            "t": "What we do not collect",
+            "b": "This website has no accounts and no advertising, and it does not use analytics, tracking pixels or cookies. We do not profile visitors or make automated decisions about them."
+          },
+          {
+            "t": "Why we use it and our legal basis",
+            "b": "We use your details only to reply to your enquiry, prepare a quotation and, if you go ahead, deliver the work. We handle your data in line with the laws of Pakistan, including the Prevention of Electronic Crimes Act 2016. We rely on taking steps at your request before a contract, and on our legitimate interest in answering the people who contact us. Where we rely on consent, you can withdraw it at any time."
+          },
+          {
+            "t": "Who receives your data",
+            "b": "The contact form is sent by our own website server straight to our email inbox, which is hosted by Google (Gmail). If that route is unavailable, it is delivered by FormSubmit, a form-to-email service. These providers may process data in other countries. We do not sell your data, rent it, or share it for advertising."
+          },
+          {
+            "t": "How long we keep it",
+            "b": "We keep an enquiry for as long as it takes to deal with it, and afterwards only as long as we need to keep a record of our work together or meet legal duties. Enquiries that do not lead to work are deleted within 12 months."
+          },
+          {
+            "t": "Your rights",
+            "b": "Depending on where you live, you may have the right to ask for a copy of your data, to have it corrected or deleted, to restrict or object to its use, to receive it in a portable format, and to withdraw consent. Residents of California and other US states may also ask what we hold, and we do not sell or share personal information. We will not treat you differently for asking. Contact us to use any of these rights; we will reply within one month. You may also complain to your local data protection authority."
+          },
+          {
+            "t": "Security",
+            "b": "The site is served over HTTPS, has no accounts and keeps no database of visitors, and restricts what scripts can run in your browser. No online service is perfectly secure, so we cannot guarantee absolute security."
+          },
+          {
+            "t": "Children",
+            "b": "This website is for businesses and adults. It is not directed at anyone under 16, and we do not knowingly collect data from children. If you think a child has sent us data, tell us and we will delete it."
+          },
+          {
+            "t": "Changes and contact",
+            "b": "If we change this policy we will update the date above. For any privacy question or request, use the email address or phone number in the Contact section."
+          }
+        ]
+      },
+      {
+        "id": "terms",
+        "title": "Terms of use",
+        "sections": [
+          {
+            "t": "About this website",
+            "b": "This website describes the services of Linqore and lets you contact us. By using it you agree to these terms. If you do not agree, please do not use it."
+          },
+          {
+            "t": "Information and quotations",
+            "b": "We try to keep the content accurate, but it is general information and not an offer. Descriptions of projects and technologies are illustrative. A price, scope or timeline only binds us when we confirm it to you in writing."
+          },
+          {
+            "t": "Acceptable use",
+            "b": "Do not misuse the site: do not send spam or unlawful content through the contact form, try to disrupt or probe the site, or use automated means to overload it."
+          },
+          {
+            "t": "Intellectual property",
+            "b": "The site design, text, illustrations and code belong to Linqore or its licensors. You may view it and share its address, but you may not copy or republish it without our written permission. Project names and technologies mentioned belong to their owners."
+          },
+          {
+            "t": "Links and third parties",
+            "b": "The site links to or uses third-party services such as Gmail, FormSubmit and WhatsApp. We do not control them and are not responsible for their content or practices."
+          },
+          {
+            "t": "No warranty and liability",
+            "b": "The site is provided as it is, without promises that it will always be available or error-free. To the fullest extent the law allows, we are not liable for loss arising from using the site. Nothing here limits any right you have by law that cannot be excluded, or liability that cannot be excluded by law."
+          },
+          {
+            "t": "Changes and governing law",
+            "b": "We may update these terms; the date above shows the latest version. They are governed by the laws of Pakistan, and the courts of Islamabad have jurisdiction, without affecting any mandatory consumer rights you have by law."
+          }
+        ]
+      }
+    ]
+  }
 }
