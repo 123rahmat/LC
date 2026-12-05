@@ -476,8 +476,8 @@
   },
   "products": {
     "title": "Engineering systems and product solutions",
-    "intro": "A dedicated view of the systems being developed across energy monitoring, attendance management and health monitoring. Each page explains the purpose and engineering focus of the system without mixing these products into the PCB portfolio.",
-    "note": "Images in this section are illustrative references credited to their original publishers. They are not photographs of Linqore-built devices or proof of a particular implementation.",
+    "intro": "A focused collection of systems designed around energy monitoring, attendance management and connected patient monitoring. Each overview explains the sensing, processing and communication flow used by the system.",
+    "note": "System descriptions reflect the design and functions outlined on each page. Hardware specifications and operating limits depend on the implemented revision.",
     "items": [
       {
         "id": "solar-fault-detection",
@@ -485,26 +485,41 @@
         "number": "01",
         "title": "Solar Fault Detection System",
         "category": "ENERGY MONITORING",
-        "tagline": "Monitoring solar installations and identifying abnormal operating conditions.",
-        "summary": "An engineering system focused on observing solar installation conditions and helping identify abnormal behaviour that may need inspection or maintenance.",
-        "overview": "The system brings together measurement inputs, embedded processing and a clear fault-identification workflow. The exact monitored parameters, sensing hardware, detection logic, thresholds and communications are defined by the implemented system revision.",
+        "tagline": "Sensor-based solar fault detection using a mathematical model and Wi-Fi MQTT communication.",
+        "summary": "An embedded solar-monitoring system that evaluates sensor measurements against a mathematical model to identify abnormal operating conditions and report system status over Wi-Fi using MQTT.",
+        "overview": "The system collects operating measurements from sensors and processes them in an embedded controller. A mathematical model evaluates system behaviour and identifies conditions that indicate a possible fault. The controller communicates measurements and fault status over Wi-Fi using the MQTT messaging protocol, allowing a connected monitoring application or service to receive updates.",
         "image": "https://images.pexels.com/photos/4254170/pexels-photo-4254170.jpeg?cs=srgb&dl=pexels-gustavo-fring-4254170.jpg&fm=jpg",
         "imageAlt": "Solar technician inspecting a solar panel installation",
-        "imageSource": "https://www.pexels.com/photo/solar-technician-inspecting-solar-panel-4254170/",
-        "imageCredit": "Gustavo Fring",
         "focus": [
-          "Observation of selected solar-system operating parameters",
-          "Identification and indication of abnormal conditions",
-          "Fault visibility to support inspection and troubleshooting",
-          "A monitoring workflow that can be reviewed during maintenance"
+          "Sensor inputs provide operating measurements from the solar installation",
+          "An embedded controller processes the collected measurements",
+          "A mathematical model evaluates operating behaviour and identifies abnormal conditions",
+          "Wi-Fi connectivity carries telemetry and fault status using MQTT"
         ],
         "considerations": [
-          "Electrical measurement range, isolation and protection",
-          "Clear definitions for faults, thresholds and abnormal states",
-          "Reliable operation in the expected outdoor environment",
-          "Readable status information and traceable event records"
+          "Sensor selection, measurement range and calibration",
+          "Mathematical-model assumptions, thresholds and fault classification",
+          "Wi-Fi coverage, MQTT topic design and reconnect behaviour",
+          "Electrical protection and reliable operation in the installation environment"
         ],
-        "boundary": "The reference photograph illustrates solar-panel inspection. It does not imply that the Linqore system uses thermal imaging or the same detection method."
+        "workflow": [
+          {
+            "title": "Measure",
+            "description": "Sensors collect the solar-system measurements required by the monitoring model."
+          },
+          {
+            "title": "Process",
+            "description": "The embedded controller prepares the sensor readings for evaluation."
+          },
+          {
+            "title": "Detect",
+            "description": "A mathematical model evaluates operating behaviour and identifies abnormal conditions."
+          },
+          {
+            "title": "Transmit",
+            "description": "Wi-Fi sends measurements and fault information to the monitoring endpoint through MQTT."
+          }
+        ]
       },
       {
         "id": "attendance-management",
@@ -512,26 +527,41 @@
         "number": "02",
         "title": "Smart Attendance Management System",
         "category": "DIGITAL RECORD MANAGEMENT",
-        "tagline": "A structured way to capture, organise and review attendance records.",
-        "summary": "A digital attendance system designed to make attendance information easier to record, manage and review for an organisation or institution.",
-        "overview": "The product area covers the attendance-record workflow and the supporting system structure. Identity capture, connected hardware, user roles, data storage, reports and integrations depend on the actual deployment and version.",
+        "tagline": "Fingerprint-based employee attendance with HTTP data transfer to a database.",
+        "summary": "An attendance system that registers employees and their fingerprint identities, captures attendance events and sends the resulting records to a database using HTTP.",
+        "overview": "The system maintains employee records and links each employee with their enrolled fingerprint. When an employee uses the fingerprint reader, the system identifies the person and records the attendance event. Attendance information is then sent to the database through an HTTP request so records can be stored and retrieved by the management application.",
         "image": "https://images.pexels.com/photos/17155842/pexels-photo-17155842.jpeg?cs=srgb&dl=pexels-cookiecutter-17155842.jpg&fm=jpg",
         "imageAlt": "Finger being scanned at an electronic access terminal",
-        "imageSource": "https://www.pexels.com/photo/finger-scan-17155842/",
-        "imageCredit": "panumas nikhomkhai",
         "focus": [
-          "Attendance entry and record capture",
-          "Daily and historical attendance review",
-          "Organised records for authorised users",
-          "Administrative workflows and reporting"
+          "Employee registration and maintenance of employee information",
+          "Fingerprint enrolment and identity matching at the attendance terminal",
+          "Attendance-event capture with the relevant employee and time information",
+          "HTTP-based transfer of attendance records to the database"
         ],
         "considerations": [
-          "Identity-capture method and user access roles",
-          "Accurate timekeeping and consistent record handling",
-          "Data integrity, export and backup requirements",
-          "Privacy, access control and retention of personal records"
+          "Reliable fingerprint enrolment and matching",
+          "Consistent employee identifiers and attendance timestamps",
+          "HTTP request handling, network failures and safe retry behaviour",
+          "Database validation, access control and protection of employee records"
         ],
-        "boundary": "The reference image shows a third-party biometric terminal and dashboard. It is illustrative only and does not specify the attendance hardware or identification method used by the Linqore system."
+        "workflow": [
+          {
+            "title": "Register",
+            "description": "Add each employee to the system and enrol the employee's fingerprint."
+          },
+          {
+            "title": "Identify",
+            "description": "The fingerprint reader matches a scan to the enrolled employee record."
+          },
+          {
+            "title": "Record",
+            "description": "The system creates an attendance event with the employee identity and time."
+          },
+          {
+            "title": "Send",
+            "description": "The attendance record is transferred to the database through the HTTP protocol."
+          }
+        ]
       },
       {
         "id": "health-monitoring",
@@ -539,26 +569,44 @@
         "number": "03",
         "title": "Health Monitoring System",
         "category": "SENSOR-BASED MONITORING",
-        "tagline": "Capturing selected health-related readings for observation and review.",
-        "summary": "A sensor-based monitoring system that brings measurement inputs, embedded processing and a user-facing monitoring workflow together.",
-        "overview": "The system is intended to acquire selected health-related readings and make them available for review. The sensors, measured parameters, signal processing, communications and display depend on the implemented hardware and software revision.",
+        "tagline": "Real-time patient monitoring with vital readings, GSM communication and GPS location.",
+        "summary": "A connected patient-monitoring system that measures blood pressure, heart rate and blood oxygen saturation, then uses GSM and GPS to communicate readings and patient location to a hospital or nominated family contacts.",
+        "overview": "The system brings together sensors for blood pressure, heart rate and blood oxygen saturation (SpO₂) with an embedded controller. GPS provides the patient's location, while a GSM module provides the communication link for sending real-time monitoring information and location to a hospital or nominated family contacts. The purpose is to make the latest available readings and patient location easier to communicate when assistance is needed.",
         "image": "https://images.pexels.com/photos/6291292/pexels-photo-6291292.jpeg?cs=srgb&dl=pexels-shvetsa-6291292.jpg&fm=jpg",
         "imageAlt": "Pulse oximeter measuring a patient's oxygen saturation",
-        "imageSource": "https://www.pexels.com/photo/hand-of-patient-in-operating-room-6291292/",
-        "imageCredit": "Anna Shvets",
         "focus": [
-          "Acquisition of readings from the selected sensors",
-          "Embedded handling and presentation of monitoring data",
-          "A clear interface for observation and review",
-          "Defined alert behaviour only where supported and validated"
+          "Blood-pressure measurement through the selected pressure-monitoring sensor",
+          "Heart-rate and pulse measurement",
+          "Blood oxygen saturation (SpO₂) measurement",
+          "GPS location capture for the patient",
+          "GSM communication to share the readings and location with a hospital or family contacts"
         ],
         "considerations": [
-          "Sensor suitability, accuracy and calibration",
-          "Electrical safety, enclosure and user comfort",
-          "Secure handling of sensitive monitoring information",
-          "Clinical and regulatory evaluation before any medical use"
+          "Sensor accuracy, calibration and correct use of each measurement module",
+          "Clear handling of missing, invalid or out-of-range readings",
+          "GSM network availability, message delivery and retry handling",
+          "GPS signal availability and protection of patient location data",
+          "Clinical validation and regulatory review before any medical use"
         ],
-        "boundary": "This page describes an engineering system, not a clinically validated medical device. It must not be used for diagnosis or treatment, and any medical application requires appropriate validation and regulatory review. The reference image is a third-party product image, not the Linqore device."
+        "workflow": [
+          {
+            "title": "Measure",
+            "description": "The monitoring sensors acquire blood-pressure, heart-rate and SpO₂ readings."
+          },
+          {
+            "title": "Locate",
+            "description": "The GPS module obtains the patient's current location when a valid fix is available."
+          },
+          {
+            "title": "Prepare",
+            "description": "The embedded controller combines the latest readings with the available location information."
+          },
+          {
+            "title": "Communicate",
+            "description": "The GSM module transmits monitoring information and location to the configured hospital or family contact."
+          }
+        ],
+        "safetyNote": "This is an engineering monitoring system and is not presented as a clinically validated medical device. Its readings must not be relied on for diagnosis or treatment. Clinical accuracy, electrical safety and regulatory compliance require appropriate independent validation before medical use."
       }
     ]
   }
