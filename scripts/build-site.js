@@ -1,0 +1,553 @@
+/* Linqore static-site builder.
+ * JavaScript only: reads scripts/content.json and writes the complete site to /public.
+ * Run with: node scripts/build-site.js
+ */
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+
+const ROOT = path.resolve(__dirname, "..");
+const OUT = path.join(ROOT, "public");
+const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "content.json"), "utf8"));
+const BASE = "https://123rahmat.github.io/NX/";
+const CONTACT = DATA.contact;
+const PHONE = CONTACT.phone;
+const TEL = PHONE.replace(/\s+/g, "");
+const FORM_TO = CONTACT.email;
+const WA = "https://wa.me/" + CONTACT.wa + "?text=" + encodeURIComponent("Hi Linqore, I'd like to discuss a product engineering requirement.");
+
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[ch]));
+
+const read = (relativePath) => fs.readFileSync(path.join(ROOT, relativePath));
+const version = (relativePath) => crypto.createHash("sha256").update(read(relativePath)).digest("hex").slice(0, 10);
+const V = Object.fromEntries([
+  "assets/site.css", "assets/site.js", "assets/logo.svg",
+  "assets/apple-touch-icon.png", "assets/favicon-32.png"
+].map((file) => [file, version(file)]));
+
+const CSP = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "font-src 'self'",
+  "img-src 'self' data:",
+  "connect-src 'self' https://formsubmit.co",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "object-src 'none'",
+  "manifest-src 'self'",
+  "upgrade-insecure-requests"
+].join("; ");
+
+const icon = (paths, extra = "") =>
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' +
+  extra + ">" + paths + "</svg>";
+
+const ICON = {
+  board: icon('<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><circle cx="12" cy="12" r="1"/>'),
+  chip: icon('<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>'),
+  check: icon('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  arr: icon('<path d="M5 12h14M13 6l6 6-6 6"/>', ' class="arr"'),
+  down: icon('<path d="m6 9 6 6 6-6"/>'),
+  call: icon('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+  pin: icon('<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  layers: icon('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>')
+};
+
+const WAICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.7 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>';
+
+const MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#173f6b"/><g transform="translate(8 8) scale(.75)"><rect x="20.5" y="20.5" width="23" height="23" rx="6.5" fill="none" stroke="#fff" stroke-width="5.5" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5" fill="#fff"/><path d="M32 14V8.6" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="6.4" r="4" fill="#a8bfd7"/><path d="M32 14V8.6" stroke="#fff" stroke-width="3.4" stroke-linecap="round" transform="rotate(90 32 32)"/><circle cx="32" cy="6.4" r="4" fill="#a8bfd7" transform="rotate(90 32 32)"/><path d="M32 14V8.6" stroke="#fff" stroke-width="3.4" stroke-linecap="round" transform="rotate(180 32 32)"/><circle cx="32" cy="6.4" r="4" fill="#a8bfd7" transform="rotate(180 32 32)"/><path d="M32 14V8.6" stroke="#fff" stroke-width="3.4" stroke-linecap="round" transform="rotate(270 32 32)"/><circle cx="32" cy="6.4" r="4" fill="#a8bfd7" transform="rotate(270 32 32)"/></g></svg>';
+const FAVICON = "assets/favicon-32.png?v=" + V["assets/favicon-32.png"];
+
+const SERVICES = [
+  {
+    slug: "product-design", icon: "layers", nav: "Product design",
+    short: "Concept, CAD, product architecture and prototyping",
+    title: "Product Design and Development | Linqore",
+    desc: "Product design support from requirements and feasibility to concepts, CAD, enclosure coordination and prototype planning.",
+    h1: "Product design that turns an idea into a practical product",
+    intro: "We help define and develop product concepts with attention to function, usability, mechanical constraints and the electronics that will power the final product.",
+    build: [
+      ["Requirements and feasibility", "Clarify what the product must do, who will use it and the constraints that shape a practical solution."],
+      ["Concept and product architecture", "Explore design directions and define how the product's mechanical and electronic parts fit together."],
+      ["CAD and enclosure design", "Develop product form and enclosure concepts with attention to board fit, connectors, access and assembly."],
+      ["Prototype planning", "Prepare a practical prototype path and review design-for-manufacture considerations."]
+    ],
+    tech: ["Product requirements", "System architecture", "3D CAD", "Enclosure concepts", "Prototype planning", "Design for manufacture"],
+    faq: [
+      ["Can I approach you with only an idea?", "Yes. We can start with a requirements discussion and feasibility review, then define a suitable next step."],
+      ["Do you manufacture products in-house?", "Manufacturing arrangements depend on the project. We can prepare design files and agree prototype support separately."],
+      ["Can product design include electronics?", "Yes. Product design can be coordinated with embedded systems and PCB design as part of one product scope."]
+    ]
+  },
+  {
+    slug: "embedded-systems", icon: "chip", nav: "Embedded systems solutions",
+    short: "Microcontroller firmware, sensors and control",
+    title: "Embedded Systems Solutions and Firmware | Linqore",
+    desc: "Embedded systems and firmware development for microcontrollers, sensors, actuators and electronic control applications.",
+    h1: "Embedded systems solutions for real-world devices",
+    intro: "We develop the firmware and control logic that make electronic devices work: reading sensors, controlling outputs, managing communication and handling operating conditions.",
+    build: [
+      ["Microcontroller firmware", "Develop C and C++ firmware for suitable microcontroller platforms, including ESP32 and STM32."],
+      ["Sensor and actuator integration", "Read sensors and control relays, motors and other outputs according to the system requirements."],
+      ["Communication interfaces", "Implement device communication using interfaces such as UART, SPI, I2C, CAN and RS-485 where suitable."],
+      ["Testing and debugging", "Test system behaviour, troubleshoot firmware and document agreed functions and interfaces."]
+    ],
+    tech: ["ESP32", "STM32", "C and C++", "GPIO and interrupts", "Timers and PWM", "UART · SPI · I2C", "CAN · RS-485"],
+    faq: [
+      ["Which microcontrollers do you work with?", "The platform is selected according to the requirements. Common options include ESP32 and STM32."],
+      ["Can you work with existing firmware?", "Yes. Existing firmware can be reviewed, debugged or extended when the source code and hardware details are available."],
+      ["Can you integrate sensors and motors?", "Yes. Sensor inputs and actuator control can be included in the agreed embedded system scope."]
+    ]
+  },
+  {
+    slug: "pcb-design", icon: "chip", nav: "PCB design",
+    short: "Schematics, board layout and fabrication files",
+    title: "PCB Design and Electronics Engineering | Linqore",
+    desc: "PCB and electronics design, from circuit architecture and schematic capture to component selection, board layout and fabrication files.",
+    h1: "PCB design built around the complete electronic product",
+    intro: "We develop electronic hardware with the firmware, enclosure and operating environment in mind. Scope can include circuit architecture, schematic capture, component selection, PCB placement and routing, design-rule checks and manufacturing documentation.",
+    build: [
+      ["Circuit architecture and schematics", "Translate functional requirements into a circuit, select suitable components and document the design."],
+      ["PCB placement and routing", "Lay out the board with attention to power, grounding, signal paths, thermal needs, connectors and mechanical constraints."],
+      ["Design checks and review", "Run electrical and design-rule checks, review footprints and prepare the design for prototype fabrication."],
+      ["Fabrication handoff", "Prepare agreed deliverables such as Gerber files, drill files, BOM and pick-and-place data where applicable."]
+    ],
+    tech: ["KiCad", "Schematic capture", "PCB layout", "Component selection", "ERC / DRC", "Gerber", "BOM", "DFM / DFA"],
+    faq: [
+      ["Can you design a PCB from my existing schematic?", "Yes. We can review an existing schematic and develop the board layout and fabrication package within the agreed scope."],
+      ["Can you help select components?", "Yes. Component selection considers function, availability, cost, electrical ratings and lifecycle considerations."],
+      ["Do you provide assembled boards?", "Board fabrication and assembly depend on the required quantities and supplier arrangements. We can prepare design files and agree prototype support separately."]
+    ]
+  }
+];
+
+const contentServices = DATA.services.items;
+if (contentServices.length !== 3) throw new Error("Exactly three core service definitions are required.");
+const serviceLinks = new Map(contentServices.map((service, index) => [service.t, SERVICES[index].slug]));
+
+function svgArt(kind) {
+  const arts = {
+    "product-design": '<g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m160 35 82 45v90l-82 45-82-45V80z"/><path d="m78 80 82 47 82-47M160 127v88" stroke="#718ba8"/><path d="m118 56 82 46M118 146l82 46" stroke-dasharray="5 6"/></g>',
+    "pcb-design": '<g stroke="currentColor" stroke-width="1.7"><rect x="66" y="42" width="188" height="156" rx="12"/><rect x="135" y="88" width="50" height="50" rx="6" stroke="#718ba8"/><path d="M135 100H105V75H86M185 100h32V75h15M135 126h-28v34H86M185 126h28v34h25M160 88V65M160 138v34" fill="none" stroke="#718ba8"/><circle cx="86" cy="75" r="4"/><circle cx="232" cy="75" r="4"/><circle cx="86" cy="160" r="4"/><circle cx="240" cy="160" r="4"/></g>',
+    "embedded-systems": '<g stroke="currentColor" stroke-width="1.7"><rect x="100" y="55" width="120" height="120" rx="12"/><rect x="132" y="87" width="56" height="56" rx="5" stroke="#718ba8"/><path d="M120 55V35M140 55V35M160 55V35M180 55V35M200 55V35M120 175v20M140 175v20M160 175v20M180 175v20M200 175v20M100 75H80M100 95H80M100 115H80M100 135H80M220 75h20M220 95h20M220 115h20M220 135h20" stroke="#718ba8"/><circle cx="160" cy="115" r="7" fill="#718ba8"/></g>',
+    services: '<g stroke="currentColor" stroke-width="1.6"><rect x="20" y="30" width="120" height="80" rx="10"/><rect x="180" y="30" width="120" height="80" rx="10"/><rect x="100" y="140" width="120" height="80" rx="10" stroke="#718ba8"/><path d="M80 110v30h40M240 110v30h-40" stroke="#718ba8" stroke-dasharray="5 6"/></g>',
+    about: '<g stroke="currentColor" stroke-width="1.6"><circle cx="160" cy="120" r="80"/><circle cx="160" cy="120" r="50" stroke="#718ba8"/><circle cx="160" cy="120" r="8" fill="#718ba8"/><circle cx="240" cy="120" r="6" fill="currentColor"/><circle cx="104" cy="64" r="6" fill="currentColor"/><circle cx="110" cy="166" r="6" fill="currentColor"/></g>',
+    contact: '<g stroke="currentColor" stroke-width="1.6"><rect x="40" y="60" width="240" height="140" rx="14"/><path d="m44 66 116 80 116-80" stroke="#718ba8"/></g>',
+    legal: '<g stroke="currentColor" stroke-width="1.6"><path d="M160 30 90 58v56c0 44 30 76 70 92 40-16 70-48 70-92V58z"/><path d="m130 118 22 22 40-44" stroke="#718ba8" stroke-width="2.4"/></g>'
+  };
+  return '<svg viewBox="0 0 320 240" fill="none" aria-hidden="true">' + (arts[kind] || arts.services) + "</svg>";
+}
+
+function schemaScript(value) {
+  return '<script type="application/ld+json">' + JSON.stringify(value).replace(/<\//g, "<\\/") + "</script>";
+}
+const ORG = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": BASE + "#org",
+  "name": "Linqore",
+  "url": BASE,
+  "image": BASE + "og-image.png",
+  "logo": BASE + "og-image.png",
+  "telephone": PHONE,
+  "description": "Physical product design, embedded systems solutions and PCB design in Pakistan.",
+  "address": { "@type": "PostalAddress", "addressLocality": CONTACT.city, "addressCountry": "PK" },
+  "areaServed": { "@type": "Country", "name": "Pakistan" },
+  "currenciesAccepted": "PKR",
+  "contactPoint": {
+    "@type": "ContactPoint", "telephone": PHONE,
+    "contactType": "customer service", "availableLanguage": ["English", "Urdu"]
+  }
+};
+
+function breadcrumbSchema(trail) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": trail.map(([name, url], index) => ({
+      "@type": "ListItem", "position": index + 1, "name": name, "item": BASE + url
+    }))
+  };
+}
+function faqSchema(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": items.map(([question, answer]) => ({
+      "@type": "Question", "name": question,
+      "acceptedAnswer": { "@type": "Answer", "text": answer }
+    }))
+  };
+}
+function navLink(rel, href, label, key, current) {
+  return '<a href="' + rel + href + '"' + (current === key ? ' aria-current="page"' : "") + ">" + label + "</a>";
+}
+
+function renderPage(pagePath, title, description, body, schemas = [], current = "") {
+  const depth = pagePath.split("/").filter(Boolean).length;
+  const rel = "../".repeat(depth);
+  const serviceMenu = SERVICES.map((service) =>
+    '<a href="' + rel + service.slug + '/"' + (current === service.slug ? ' aria-current="page"' : "") +
+    '><span class="ico">' + ICON[service.icon] + '</span><span><b>' + escapeHtml(service.nav) +
+    '</b><small>' + escapeHtml(service.short) + "</small></span></a>"
+  ).join("");
+  const serviceCurrent = current === "services" || SERVICES.some((service) => service.slug === current);
+
+  const header = [
+    '<a class="skip" href="#main">Skip to content</a>',
+    '<header class="hdr"><div class="wrap">',
+    '<a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a>',
+    '<button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>',
+    '<nav class="nav" id="nav" aria-label="Main">',
+    navLink(rel, "", "Home", "home", current),
+    '<div class="dd' + (serviceCurrent ? " cur" : "") + '"><button type="button" aria-expanded="false" aria-haspopup="true">Services ' + ICON.down + '</button><div class="dd-menu">' + serviceMenu + "</div></div>",
+    navLink(rel, "about/", "About", "about", current),
+    navLink(rel, "contact/", "Contact", "contact", current),
+    '<a class="btn cta" href="' + rel + 'contact/">Get a quote</a>',
+    "</nav></div></header>"
+  ].join("");
+
+  const footer = [
+    '<footer class="ftr"><div class="wrap"><div class="cols">',
+    '<div><a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a><p>Product design, embedded systems solutions and PCB design in Islamabad, Pakistan.</p></div>',
+    '<div><h2 class="fh">Services</h2><ul>' + SERVICES.map((s) => '<li><a href="' + rel + s.slug + '/">' + escapeHtml(s.nav) + "</a></li>").join("") + "</ul></div>",
+    '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
+    '<div><h2 class="fh">Contact</h2><ul><li><a href="tel:' + TEL + '">' + escapeHtml(PHONE) + '</a></li><li><a href="' + WA + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="' + rel + 'contact/">Send a request</a></li><li>' + escapeHtml(CONTACT.city) + "</li></ul></div>",
+    '</div><div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span>Physical product engineering &middot; ' + escapeHtml(CONTACT.city) + "</span></div></div></footer>",
+    '<a class="wa-fab" href="' + WA + '" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">' + WAICON + "<span>WhatsApp</span></a>"
+  ].join("");
+
+  const canonical = BASE + pagePath;
+  const head = [
+    '<!doctype html><html lang="en"><head>',
+    '<meta charset="utf-8">',
+    '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">',
+    '<meta name="referrer" content="strict-origin-when-cross-origin">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    "<title>" + escapeHtml(title) + "</title>",
+    '<meta name="description" content="' + escapeHtml(description) + '">',
+    '<link rel="canonical" href="' + canonical + '">',
+    '<meta name="theme-color" content="#10243e">',
+    '<meta name="format-detection" content="telephone=no">',
+    '<meta property="og:type" content="website"><meta property="og:site_name" content="Linqore"><meta property="og:locale" content="en_PK">',
+    '<meta property="og:title" content="' + escapeHtml(title) + '"><meta property="og:description" content="' + escapeHtml(description) + '">',
+    '<meta property="og:url" content="' + canonical + '"><meta property="og:image" content="' + BASE + 'og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + escapeHtml(title) + '"><meta name="twitter:description" content="' + escapeHtml(description) + '"><meta name="twitter:image" content="' + BASE + 'og-image.png">',
+    '<link rel="icon" href="' + rel + FAVICON + '" sizes="32x32" type="image/png">',
+    '<link rel="manifest" href="' + rel + 'site.webmanifest">',
+    '<link rel="apple-touch-icon" href="' + rel + 'assets/apple-touch-icon.png?v=' + V["assets/apple-touch-icon.png"] + '">',
+    '<link rel="preload" href="' + rel + 'fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>',
+    '<link rel="stylesheet" href="' + rel + 'assets/site.css?v=' + V["assets/site.css"] + '">',
+    '<script src="' + rel + 'assets/site.js?v=' + V["assets/site.js"] + '" defer></script>',
+    schemas.map(schemaScript).join(""),
+    "</head><body>", header, '<main id="main">', body, "</main>", footer, "</body></html>"
+  ].join("\n");
+  const target = pagePath ? path.join(OUT, pagePath, "index.html") : path.join(OUT, "index.html");
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, head + "\n", "utf8");
+  return target;
+}
+
+function pageHero(kicker, heading, lead, trail, artKind) {
+  const crumbs = trail.map(([label, href], index) =>
+    index < trail.length - 1
+      ? '<li><a href="../' + href + '">' + escapeHtml(label) + "</a></li>"
+      : '<li aria-current="page">' + escapeHtml(label) + "</li>"
+  ).join("");
+  return '<section class="phero"><div class="grid-bg"></div><div class="wrap"><div>' +
+    '<ol class="crumbs">' + crumbs + "</ol><span class=\"kick\">" + escapeHtml(kicker) + "</span>" +
+    "<h1>" + escapeHtml(heading) + '</h1><p class="lead">' + escapeHtml(lead) + '</p></div><div class="art">' +
+    svgArt(artKind) + "</div></div></section>";
+}
+function tags(items) {
+  return '<ul class="tags">' + items.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul>";
+}
+function faq(items) {
+  return '<div class="faq">' + items.map(([q, a]) =>
+    '<details data-rv><summary>' + escapeHtml(q) + "</summary><p>" + escapeHtml(a) + "</p></details>"
+  ).join("") + "</div>";
+}
+function ctaBand(title, description, prefix = "") {
+  return '<section class="sec"><div class="wrap"><div class="cta-band" data-rv><div><h2>' +
+    escapeHtml(title) + "</h2><p>" + escapeHtml(description) + '</p></div><div class="btns">' +
+    '<a class="btn btn-l" href="' + prefix + 'contact/">Get a quote ' + ICON.arr + "</a>" +
+    '<a class="btn btn-wa" href="' + WA + '" target="_blank" rel="noopener noreferrer">' + WAICON + " WhatsApp</a>" +
+    "</div></div></div></section>";
+}
+
+function buildHome() {
+  const pipeline = DATA.pipeline;
+  const stageIcons = [ICON.layers, ICON.chip, ICON.board];
+  const stages = pipeline.map((step, index) =>
+    '<div class="cy-st s' + (index + 1) + '"><span class="cy-ic">' + stageIcons[index] +
+    '</span><span class="cy-tx"><small>0' + (index + 1) + "</small><b>" + escapeHtml(step.t) +
+    "</b><em>" + escapeHtml(step.m.split(" · ")[0]) + "</em></span></div>"
+  ).join("");
+  const cycle = '<figure class="cycle" aria-label="Product design, embedded systems solutions and PCB design">' +
+    '<svg class="cy-ring" viewBox="0 0 400 400" aria-hidden="true"><circle class="trk" cx="200" cy="200" r="130"/><circle class="flw" cx="200" cy="200" r="130"/><circle class="in" cx="200" cy="200" r="84"/></svg>' +
+    '<div class="cy-orbit" aria-hidden="true"><span></span></div><div class="cy-hub"><span class="cy-logo">' + MARK + "</span></div>" +
+    stages + '<figcaption class="sr">Product requirements, product structure, embedded firmware, electronics and PCB design are considered together.</figcaption></figure>';
+
+  const cards = contentServices.map((service, index) => {
+    const key = ["product-design", "embedded-systems", "pcb-design"][index];
+    const artwork = svgArt(key);
+    const href = serviceLinks.get(service.t);
+    return '<a class="tile" href="' + href + '/" data-rv><div class="tv">' + artwork + '</div><div class="tt">' +
+      "<h3>" + escapeHtml(service.t) + "</h3><p>" + escapeHtml(service.d) +
+      '</p><span class="more">Explore service ' + ICON.arr + "</span></div></a>";
+  }).join("");
+
+  const deliverables = [
+    ["Product design", "Requirements, concept direction, CAD models and enclosure design references.", ICON.layers],
+    ["Embedded systems", "Firmware source, microcontroller configuration, interface notes and test records.", ICON.chip],
+    ["PCB design", "Schematics, board source files, Gerbers, drill files and bill of materials.", ICON.board]
+  ].map(([title, text, art]) => '<div class="deliverable"><span class="d-icon">' + art + "</span><b>" + title +
+    "</b><p>" + text + "</p></div>").join("");
+
+  const body = [
+    '<section class="hero" id="top"><div class="wrap hero-grid"><div class="hero-copy">',
+    '<span class="eyebrow">' + escapeHtml(DATA.hero.eyebrow) + "</span>",
+    '<h1>From product idea to <span class="grad">a working product.</span></h1>',
+    '<p class="lead">' + escapeHtml(DATA.hero.lead) + "</p>",
+    '<div class="btns"><a class="btn btn-p" href="contact/">' + escapeHtml(DATA.hero.cta1) + " " + ICON.arr +
+    '</a><a class="btn btn-g" href="#services">' + escapeHtml(DATA.hero.cta2) + "</a></div>",
+    '<ul class="checks">' + DATA.hero.points.map((point) => "<li>" + ICON.check + escapeHtml(point) + "</li>").join("") + "</ul>",
+    "</div><div class=\"hero-visual\">" + cycle + "</div></div></section>",
+    '<section class="intro-band"><div class="wrap intro-grid">',
+    '<div><span class="number">01</span><b>Product design</b><p>Define the product and how it should work</p></div>',
+    '<div><span class="number">02</span><b>Embedded systems</b><p>Plan device logic, control and firmware</p></div>',
+    '<div><span class="number">03</span><b>PCB design</b><p>Develop the circuits and physical electronics</p></div>',
+    "</div></section>",
+    '<section class="sec services-section" id="services"><div class="wrap"><div class="sec-h"><span class="kick">What we do</span><h2>' +
+    escapeHtml(DATA.services.title) + "</h2><p>" + escapeHtml(DATA.services.sub) + "</p></div>",
+    '<div class="bento">' + cards + "</div></div></section>",
+    '<section class="sec workflow-section"><div class="wrap workflow-grid"><div class="workflow-copy"><span class="kick">A connected workflow</span>',
+    "<h2>Each engineering decision supports the complete product.</h2>",
+    "<p>Product design, embedded development and PCB engineering are closely related. We keep requirements, device behaviour and electronics aligned from the start, so the design has a clear direction before prototyping.</p>",
+    '<a class="text-link" href="services/">See how we work ' + ICON.arr + '</a></div><div class="workflow-panel">',
+    '<div class="workflow-item"><span>01</span><div><b>Define the requirement</b><p>Function, operating conditions, constraints and priorities</p></div></div>',
+    '<div class="workflow-item"><span>02</span><div><b>Develop the design</b><p>Product structure, embedded logic and circuit design</p></div></div>',
+    '<div class="workflow-item"><span>03</span><div><b>Prepare for prototyping</b><p>Review, documentation and agreed design files</p></div></div>',
+    "</div></div></section>",
+    '<section class="sec deliverables-section"><div class="wrap"><div class="sec-h"><span class="kick">Clear deliverables</span>',
+    "<h2>Know what the engineering work includes.</h2><p>Project outputs depend on the agreed scope. Typical deliverables can include:</p></div>",
+    '<div class="deliverable-grid">' + deliverables + "</div></div></section>",
+    '<section class="sec company-section"><div class="wrap company-panel"><div><span class="kick">About Linqore</span><h2>Engineering with a product-first mindset.</h2></div>',
+    '<div><p>' + escapeHtml(DATA.about.intro) + '</p><p>Our focus is practical design, connected engineering decisions and clearly defined project outputs.</p>',
+    '<a class="text-link" href="about/">Learn about Linqore ' + ICON.arr + "</a></div></div></section>",
+    '<section class="sec faq-section"><div class="wrap"><div class="sec-h"><span class="kick">FAQ</span><h2>' +
+    escapeHtml(DATA.faq.title) + "</h2></div>" + faq(DATA.faq.items.map((item) => [item.q, item.a])) + "</div></section>",
+    ctaBand("Have a product idea?", "Tell us what you want to build. We will help define the engineering scope and the next practical step.")
+  ].join("\n");
+
+  renderPage("", "Linqore | Product Design, Embedded Systems and PCB Engineering",
+    "Linqore provides product design and development, embedded systems solutions and PCB design in Pakistan.",
+    body, [ORG, { "@context": "https://schema.org", "@type": "WebSite", "name": "Linqore", "url": BASE }], "home");
+}
+
+function buildServicesOverview() {
+  const cards = SERVICES.map((service) => {
+    const item = contentServices.find((entry) => service.slug === serviceLinks.get(entry.t));
+    return '<a class="service-overview-card" href="../' + service.slug + '/"><span class="ico-b">' +
+      ICON[service.icon] + "</span><h3>" + escapeHtml(service.nav) + "</h3><p>" +
+      escapeHtml(item.d) + '</p><span class="text-link">View service details ' + ICON.arr + "</span></a>";
+  }).join("");
+  const process = DATA.pipeline.map((step, index) =>
+    '<div class="step"><div class="n">' + [ICON.layers, ICON.chip, ICON.board][index] +
+    "</div><small>STEP 0" + (index + 1) + "</small><h3>" + escapeHtml(step.t) +
+    "</h3><p>" + escapeHtml(step.d) + '</p><span class="m">' + escapeHtml(step.m) + "</span></div>"
+  ).join("");
+  const body = pageHero("Services", "Three focused engineering services", DATA.services.sub,
+    [["Home", ""], ["Services", "services/"]], "services") +
+    '<section class="sec"><div class="wrap"><div class="sec-h"><span class="kick">Our services</span><h2>Choose the support your product needs.</h2></div>' +
+    '<div class="service-overview-grid">' + cards + "</div></div></section>" +
+    '<section class="sec sec-soft"><div class="wrap"><div class="sec-h"><span class="kick">Our process</span><h2>A clear path from requirements to prototype.</h2></div>' +
+    '<div class="process">' + process + "</div></div></section>" +
+    ctaBand("Have a product to develop?", "Share the idea and the engineering support you need. We will help define the scope.", "../");
+  renderPage("services/", "Our Services | Product Design, Embedded Systems and PCB Design | Linqore",
+    "Three focused engineering services from Linqore: product design, embedded systems solutions and PCB design.",
+    body, [breadcrumbSchema([["Home", ""], ["Services", "services/"]])], "services");
+}
+
+function buildServicePages() {
+  SERVICES.forEach((service) => {
+    const trail = [["Home", ""], ["Services", "services/"], [service.nav, service.slug + "/"]];
+    const details = service.build.map(([heading, text]) =>
+      '<article><span class="check">' + ICON.check + '</span><div><h3>' + escapeHtml(heading) +
+      "</h3><p>" + escapeHtml(text) + "</p></div></article>"
+    ).join("");
+    const body = pageHero(service.nav, service.h1, service.intro, trail, service.slug) +
+      '<section class="sec detail-section"><div class="wrap detail-grid"><div class="detail-main">' +
+      '<span class="kick">What this service includes</span><h2>' + escapeHtml(service.nav) + " for your product.</h2>" +
+      '<div class="detail-list">' + details + "</div></div><aside class=\"detail-aside\">" +
+      '<div class="aside-card"><span class="kick">Tools and technologies</span>' + tags(service.tech) + "</div>" +
+      '<div class="aside-card aside-cta"><span class="kick">Have a requirement?</span><h3>Let\'s discuss the details.</h3>' +
+      '<p>Share your product requirements and we can define a suitable scope.</p>' +
+      '<a class="btn btn-p" href="../contact/?service=' + encodeURIComponent(service.nav) + '">Discuss this service ' + ICON.arr + "</a></div>" +
+      "</aside></div></section>" +
+      '<section class="sec sec-soft"><div class="wrap"><div class="sec-h"><span class="kick">Project questions</span><h2>Before we begin.</h2></div>' +
+      faq(service.faq) + "</div></section>" +
+      ctaBand("Ready to discuss your product?", "Tell us the problem you are solving and the stage you are at.", "../");
+
+    const serviceSchema = {
+      "@context": "https://schema.org", "@type": "Service",
+      "name": service.nav, "serviceType": service.nav, "description": service.desc,
+      "provider": { "@id": BASE + "#org", "@type": "ProfessionalService", "name": "Linqore", "url": BASE },
+      "areaServed": { "@type": "Country", "name": "Pakistan" },
+      "url": BASE + service.slug + "/"
+    };
+    renderPage(service.slug + "/", service.title, service.desc, body,
+      [serviceSchema, faqSchema(service.faq), breadcrumbSchema(trail)], service.slug);
+  });
+}
+
+function buildAbout() {
+  const story = DATA.about.story.split("\n").filter(Boolean).map((line) => "<p>" + escapeHtml(line) + "</p>").join("");
+  const values = DATA.about.values.map((value, index) =>
+    '<article class="value-card"><span>0' + (index + 1) + "</span><h3>" + escapeHtml(value.t) +
+    "</h3><p>" + escapeHtml(value.d) + "</p></article>"
+  ).join("");
+  const body = pageHero("About Linqore", "A practical, product-first engineering focus", DATA.about.intro,
+    [["Home", ""], ["About", "about/"]], "about") +
+    '<section class="sec"><div class="wrap about-intro-grid"><div><span class="kick">Who we are</span><h2>Focused on the engineering behind useful products.</h2></div>' +
+    '<div class="about-copy">' + story + "</div></div></section>" +
+    '<section class="sec sec-soft"><div class="wrap"><div class="sec-h"><span class="kick">How we work</span><h2>Three principles guide each engagement.</h2></div>' +
+    '<div class="values-grid">' + values + "</div></div></section>" +
+    ctaBand("Have an engineering challenge?", "Start with a short description of the product and the result you need.", "../");
+  renderPage("about/", "About Linqore | Product and Electronics Engineering", DATA.about.intro,
+    body, [breadcrumbSchema([["Home", ""], ["About", "about/"]])], "about");
+}
+
+function buildContact() {
+  const serviceOptions = SERVICES.map((service) => '<option>' + escapeHtml(service.nav) + "</option>").join("");
+  const faqItems = DATA.faq.items.map((item) => [item.q, item.a.replace("Send the request form on this page.", "Send the request form above.")]);
+  const body = pageHero("Contact", "Tell us about your product", DATA.request.sub,
+    [["Home", ""], ["Contact", "contact/"]], "contact") +
+    '<section class="sec" aria-label="Project request"><div class="wrap contact-grid">' +
+    '<form class="form" id="quote" data-endpoint="https://formsubmit.co/ajax/' + encodeURIComponent(FORM_TO) + '" novalidate><div class="fgrid">' +
+    '<div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required></div>' +
+    '<div class="f"><label for="f-contact">Phone or email</label><input id="f-contact" name="contact" autocomplete="email" maxlength="120" required></div>' +
+    '<div class="f"><label for="f-city">City <small>(optional)</small></label><input id="f-city" name="city" autocomplete="address-level2" maxlength="80"></div>' +
+    '<div class="f"><label for="f-service">Service</label><select id="f-service" name="service"><option value="">Choose a service</option>' + serviceOptions + "</select></div>" +
+    '<div class="f full"><label for="f-budget">Budget <small>(optional)</small></label><input id="f-budget" name="budget" maxlength="80" placeholder="' + escapeHtml(DATA.request.budgetHint) + '"></div>' +
+    '<div class="f full"><label for="f-details">Product requirements</label><textarea id="f-details" name="details" maxlength="2000" required placeholder="What should the product do? What stage is the design at? Any important requirements?"></textarea></div>' +
+    '<div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>' +
+    '</div><div class="row"><button class="btn btn-p" type="submit">Send request</button><span class="note">No obligation. Your details are used only to reply to you.</span></div>' +
+    '<div class="msg" id="form-msg" role="status" aria-live="polite" hidden></div></form>' +
+    '<aside class="side"><div class="card"><a class="line" href="' + WA + '" target="_blank" rel="noopener noreferrer"><span class="ico-b">' + WAICON +
+    '</span><span><small>WhatsApp</small><b>Chat with us</b></span></a></div>' +
+    '<div class="card"><a class="line" href="tel:' + TEL + '"><span class="ico-b">' + ICON.call +
+    '</span><span><small>Phone</small><b>' + escapeHtml(PHONE) + "</b></span></a></div>" +
+    '<div class="card"><div class="line"><span class="ico-b">' + ICON.pin + '</span><span><small>Office</small><b>' +
+    escapeHtml(CONTACT.city) + '</b><small>Call or message first so we can set a time.</small></span></div></div></aside>' +
+    "</div></section>" +
+    '<section class="sec alt"><div class="wrap"><div class="sec-h c" data-rv><span class="kick">FAQ</span><h2>' +
+    escapeHtml(DATA.faq.title) + "</h2></div>" + faq(faqItems) + "</div></section>";
+  renderPage("contact/", "Contact Linqore: Request a Quotation",
+    "Contact Linqore about product design, embedded systems solutions or PCB design.",
+    body, [breadcrumbSchema([["Home", ""], ["Contact", "contact/"]]), faqSchema(faqItems)], "contact");
+}
+
+function buildLegal() {
+  DATA.legal.docs.forEach((document) => {
+    const slug = document.id + "/";
+    const sections = document.sections.map((section) =>
+      "<h2>" + escapeHtml(section.t) + "</h2><p>" +
+      escapeHtml(section.b.replace("in the Contact section", "on our Contact page")) + "</p>"
+    ).join("");
+    const body = pageHero("Legal", document.title, "How this website works and how we handle your information.",
+      [["Home", ""], [document.title, slug]], "legal") +
+      '<section class="sec"><div class="wrap legal"><p class="upd">Last updated ' +
+      escapeHtml(DATA.legal.updated) + "</p>" + sections + "</div></section>";
+    renderPage(slug, document.title + " | Linqore", document.title + " for the Linqore website.",
+      body, [breadcrumbSchema([["Home", ""], [document.title, slug]])], document.id);
+  });
+}
+
+function build404() {
+  renderPage("404-tmp/", "Page not found | Linqore", "This page does not exist.",
+    '<section class="phero"><div class="grid-bg"></div><div class="wrap"><div><h1>Page not found</h1><p class="lead">The page you are looking for does not exist or has moved.</p><p class="sec-more"><a class="btn btn-p" href="' +
+    BASE + '">Back to home ' + ICON.arr + "</a></p></div></div></section>");
+  const temporary = path.join(OUT, "404-tmp", "index.html");
+  let html = fs.readFileSync(temporary, "utf8");
+  html = html.replace(/href="\.\.\//g, 'href="' + BASE).replace(/src="\.\.\//g, 'src="' + BASE);
+  html = html.replace('<link rel="canonical" href="' + BASE + '404-tmp/">', '<meta name="robots" content="noindex">');
+  const origin = new URL(BASE).origin;
+  html = html.replaceAll("script-src 'self'", "script-src 'self' " + origin)
+    .replaceAll("style-src 'self'", "style-src 'self' " + origin)
+    .replaceAll("font-src 'self'", "font-src 'self' " + origin)
+    .replaceAll("img-src 'self' data:", "img-src 'self' " + origin + " data:");
+  fs.writeFileSync(path.join(OUT, "404.html"), html, "utf8");
+  fs.rmSync(path.join(OUT, "404-tmp"), { recursive: true, force: true });
+}
+
+function buildMetadata() {
+  const manifest = {
+    name: "Linqore", short_name: "Linqore",
+    description: "Product design, embedded systems solutions and PCB design.",
+    start_url: "./", scope: "./", display: "standalone",
+    background_color: "#F5F7FA", theme_color: "#10243e",
+    icons: [
+      { src: "assets/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }
+    ]
+  };
+  fs.writeFileSync(path.join(OUT, "site.webmanifest"), JSON.stringify(manifest, null, 2) + "\n", "utf8");
+  const pages = [
+    "", "services/", "product-design/", "embedded-systems/", "pcb-design/",
+    "about/", "contact/", "privacy/", "terms/"
+  ];
+  const priority = { "": "1.0", "services/": "0.9", "contact/": "0.9", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2" };
+  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    pages.map((url) => '  <url><loc>' + BASE + url + '</loc><priority>' + (priority[url] || "0.8") + "</priority></url>").join("\n") +
+    "\n</urlset>\n";
+  fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap, "utf8");
+  fs.writeFileSync(path.join(OUT, "robots.txt"),
+    "User-agent: *\nAllow: /\nDisallow: /scripts/\nSitemap: " + BASE + "sitemap.xml\n", "utf8");
+}
+
+function copyStaticAssets() {
+  fs.cpSync(path.join(ROOT, "assets"), path.join(OUT, "assets"), { recursive: true });
+  fs.cpSync(path.join(ROOT, "fonts"), path.join(OUT, "fonts"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "_headers"), path.join(OUT, "_headers"));
+  fs.copyFileSync(path.join(ROOT, "og-image.png"), path.join(OUT, "og-image.png"));
+}
+
+function build() {
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  buildHome();
+  buildServicesOverview();
+  buildServicePages();
+  buildAbout();
+  buildContact();
+  buildLegal();
+  build404();
+  buildMetadata();
+  copyStaticAssets();
+
+  const htmlFiles = [];
+  function walk(folder) {
+    for (const item of fs.readdirSync(folder, { withFileTypes: true })) {
+      const target = path.join(folder, item.name);
+      if (item.isDirectory()) walk(target);
+      else if (item.name.endsWith(".html")) htmlFiles.push(target);
+    }
+  }
+  walk(OUT);
+  if (htmlFiles.length !== 10) throw new Error("Expected 9 site pages plus 404; built " + htmlFiles.length + " HTML files.");
+  for (const file of htmlFiles) {
+    const document = fs.readFileSync(file, "utf8");
+    if (!document.includes('http-equiv="Content-Security-Policy"')) throw new Error("Missing CSP: " + file);
+    if (document.includes("web-development") || document.includes("iot-solutions") || document.includes("mobile-apps") || document.includes("/projects/")) {
+      throw new Error("Legacy service or portfolio reference in generated page: " + file);
+    }
+  }
+  console.log("Built " + htmlFiles.length + " HTML documents into public/.");
+}
+build();
