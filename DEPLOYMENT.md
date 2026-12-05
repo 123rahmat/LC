@@ -2,14 +2,14 @@
 
 The website is generated from one shared source set. These are the remaining hosting and account settings the account owner controls.
 
-## 1. GitHub Pages (free URL: https://123rahmat.github.io/NX/)
+## 1. GitHub Pages (free URL: https://123rahmat.github.io/LC/)
 1. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. **Settings → Environments → github-pages → Deployment branches**: allow `claude/sweet-wozniak-xg1vgp`. It is the only branch and the default.
 3. **Actions** tab → "Deploy to GitHub Pages" → the latest run must be green. Re-run it with **Run workflow** if needed.
 4. Account security: **Settings (profile) → Password and authentication → enable 2FA**.
 
 ## 2. Cloudflare (Worker `nx`)
-1. dash.cloudflare.com → **Workers & Pages → nx → Settings → Build**: repo `123rahmat/NX`, branch `claude/sweet-wozniak-xg1vgp`. Build command can stay empty; `wrangler.jsonc` runs `node scripts/build-site.js`, which generates and validates the complete `public/` directory.
+1. dash.cloudflare.com → **Workers & Pages → nx → Settings → Build**: repo `123rahmat/LC`, branch `claude/sweet-wozniak-xg1vgp`. Build command can stay empty; `wrangler.jsonc` runs `node scripts/build-site.js`, which generates and validates the complete `public/` directory.
 2. **Deployments** → the latest build must say *Success*. Site: `https://nx.<your-subdomain>.workers.dev`.
 3. When you own a domain: **nx → Settings → Domains & Routes → Add → Custom domain**, then run `node scripts/set-domain.js yourdomain.com`, rebuild, commit, push.
 4. Free email on that domain: **Domain → Email → Email Routing** → forward `hello@yourdomain.com` to your Gmail.
@@ -32,7 +32,7 @@ Backup: if the Worker can't send (secrets missing, Gmail down), and on the githu
 3. business.google.com → create a **Business Profile** with the same name, phone and city as the site.
 
 ## 5. After every change
-The deployment build runs `node scripts/build-site.js`, which runs `node scripts/build-site.js` and validates the single `public/` output directory. Commit and push your source changes:
+The deployment build runs `node scripts/build-site.js`, and validates the single `public/` output directory. Commit and push your source changes:
 
 ```bash
 git add -A && git commit -m "Update site" && git push
