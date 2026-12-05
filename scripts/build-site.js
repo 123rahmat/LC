@@ -513,24 +513,37 @@ function homeProductsSection() {
 function buildHome() {
   const steps =
     '<div class="studio-phase-grid">' +
-      '<article class="studio-phase"><small>PHASE 01</small><h3>Idea, research & feasibility</h3>' +
-      '<p>We start by understanding the problem, exploring suitable directions and checking the technical and practical constraints before design begins.</p>' +
-      '<ul><li>Idea development and brainstorming</li><li>Product and market research</li><li>Technical feasibility and risk assessment</li><li>Component, material and solution research</li><li>Recommendations and a practical development brief</li></ul>' +
+      '<article class="studio-phase studio-phase-discovery">' +
+        '<div class="studio-phase-top"><span class="studio-phase-number">01</span><span class="studio-phase-label">DISCOVERY</span></div>' +
+        '<h3>Understand the idea</h3>' +
+        '<p>We begin with your goals, the problem to solve and the conditions the product must work in. Together, we examine what is practical before committing to a design direction.</p>' +
+        '<ul><li>Idea development and brainstorming</li><li>Product and market research</li><li>Technical feasibility and risk assessment</li><li>Component, material and solution research</li><li>Recommendations and a development brief</li></ul>' +
+        '<div class="studio-phase-outcome"><small>Typical outcome</small><b>Feasibility findings and a recommended direction</b></div>' +
       '</article>' +
-      '<article class="studio-phase studio-phase-engineering"><small>PHASE 02</small><h3>Engineering design & development</h3>' +
-      '<p>Choose the discipline your project needs. Each service can be commissioned on its own or coordinated with the others for an integrated product.</p>' +
-      '<div class="studio-discipline-grid">' +
-        '<section><b>01 / Mechanical design</b><h4>Mechanical CAD & SOLIDWORKS</h4><p>3D parts and assemblies, product structure, enclosures, dimensions and mechanical fit.</p></section>' +
-        '<section><b>02 / Embedded systems</b><h4>Firmware & control</h4><p>Microcontrollers, firmware, sensor and actuator integration, control logic and communication.</p></section>' +
-        '<section><b>03 / PCB & electronics</b><h4>Circuit & board design</h4><p>Circuit architecture, schematics, component selection, PCB layout, routing and fabrication files.</p></section>' +
-      '</div></article>' +
-      '<article class="studio-phase"><small>PHASE 03</small><h3>Review & handover</h3>' +
-      '<p>We review the completed work against the agreed requirements, resolve agreed feedback and organise the files and information for handover.</p>' +
-      '<ul><li>Design and functional review</li><li>Agreed feedback and revisions</li><li>Final design files and project outputs</li><li>Relevant firmware and documentation</li><li>Guidance for the next prototype or production step</li></ul>' +
+      '<article class="studio-phase studio-phase-engineering">' +
+        '<div class="studio-phase-top"><span class="studio-phase-number">02</span><span class="studio-phase-label">ENGINEERING</span></div>' +
+        '<h3>Develop the right solution</h3>' +
+        '<p>Choose the engineering service that fits your requirement. Each discipline is available independently, or the work can be coordinated when your product needs an integrated design.</p>' +
+        '<div class="studio-discipline-grid">' +
+          '<a href="product-design/"><span>01</span><span><b>Mechanical design</b><small>CAD, SOLIDWORKS, parts, assemblies and enclosures</small></span>' + ICON.arr + '</a>' +
+          '<a href="embedded-systems/"><span>02</span><span><b>Embedded systems</b><small>Microcontrollers, firmware, sensors and control</small></span>' + ICON.arr + '</a>' +
+          '<a href="pcb-design/"><span>03</span><span><b>PCB &amp; electronics</b><small>Circuit design, components, board layout and routing</small></span>' + ICON.arr + '</a>' +
+        '</div>' +
+        '<div class="studio-phase-outcome"><small>Choose your scope</small><b>One discipline or a coordinated engineering project</b></div>' +
       '</article>' +
-      '<article class="studio-phase studio-phase-support"><small>PHASE 04</small><h3>Ongoing product support</h3>' +
-      '<p>After handover, we can continue helping your team understand and operate the product, and investigate problems that appear during use.</p>' +
-      '<ul><li>Product setup and operation guidance</li><li>Help understanding features, settings and workflows</li><li>Troubleshooting and fault investigation</li><li>Advice on corrective changes and improvements</li><li>Follow-up assistance under an agreed support scope</li></ul>' +
+      '<article class="studio-phase studio-phase-handover">' +
+        '<div class="studio-phase-top"><span class="studio-phase-number">03</span><span class="studio-phase-label">DELIVERY</span></div>' +
+        '<h3>Review and handover</h3>' +
+        '<p>We check the agreed work against the requirements, discuss findings and prepare the specified files and information for a clear handover.</p>' +
+        '<ul><li>Design and functional review</li><li>Feedback and revisions within the agreed scope</li><li>Final design files and project outputs</li><li>Relevant firmware and documentation</li><li>Guidance for the next prototype or production step</li></ul>' +
+        '<div class="studio-phase-outcome"><small>Handover</small><b>Agreed files, documentation and next steps</b></div>' +
+      '</article>' +
+      '<article class="studio-phase studio-phase-support">' +
+        '<div class="studio-phase-top"><span class="studio-phase-number">04</span><span class="studio-phase-label">AFTER DELIVERY</span></div>' +
+        '<h3>Support in real use</h3>' +
+        '<p>Once the product is in use, we can arrange further help so your team has a point of contact for practical questions and technical issues.</p>' +
+        '<ul><li>Setup and operation guidance</li><li>Help with features, settings and workflows</li><li>Troubleshooting and fault investigation</li><li>Advice on corrective changes and improvements</li><li>Follow-up assistance under an agreed support scope</li></ul>' +
+        '<div class="studio-phase-outcome"><small>Follow-up</small><b>Optional support arranged to suit the project</b></div>' +
       '</article>' +
     '</div>';
   const services = contentServices.map((service,index) => {
@@ -545,7 +558,7 @@ function buildHome() {
     '</div>' + homeDisciplineMap() + '</div></section>',
     '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>ENGINEERING CAPABILITIES</span><b>Product development</b><i></i><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>PCB design</b></div></section>',
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One connected product.</h2><p>Bring together the design, electronics and embedded work that your product actually needs.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
-    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">PRODUCT DEVELOPMENT &amp; SUPPORT</span><h2>From the first idea to handover and ongoing support.</h2><p>We begin with research and feasibility, then move into three separate engineering disciplines: mechanical CAD, embedded systems, and PCB/electronics design. Each can be delivered independently or coordinated for an integrated product. Review and handover follow, with optional support available as the product is used.</p></div>'+steps+'<p class="studio-cycle-note">You can engage us for an initial feasibility review, one engineering discipline, or a coordinated development project. Post-handover operation guidance and troubleshooting can also be arranged under a separate, agreed support scope.</p></div></section>',
+    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head studio-process-head"><div class="studio-process-heading"><span class="studio-kicker">HOW WE WORK</span><h2>A clear process, shaped around your product.</h2></div><div class="studio-process-intro"><p>We help you assess the idea, choose the right engineering services, and take the agreed work through review and handover.</p><p>Mechanical CAD, embedded systems and PCB design are distinct services. Commission one on its own or bring them together when your product needs an integrated solution. Follow-up support can be arranged after delivery.</p></div></div>'+steps+'<div class="studio-cycle-note"><b>Start where you are.</b><span>Bring us an early idea, a specific engineering task or an existing product that needs technical support. We will discuss the requirement and agree a suitable scope before work begins.</span></div></div></section>',
     homeProductsSection(),
     '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product idea or an engineering requirement?</h2><p>Share what you are developing, what already exists and what you need to achieve. We will help define a practical next step.</p><div class="cta-details"><span>Islamabad, Pakistan</span><a href="tel:'+TEL+'">'+escapeHtml(PHONE)+'</a><a href="'+WA+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
   ].join("\n");
