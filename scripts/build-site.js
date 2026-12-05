@@ -323,10 +323,19 @@ function pageHero(kicker, heading, lead, trail, artKind, depth = 1) {
       ? '<li><a href="' + prefix + href + '">' + escapeHtml(label) + "</a></li>"
       : '<li aria-current="page">' + escapeHtml(label) + "</li>"
   ).join("");
-  return '<section class="phero"><div class="grid-bg"></div><div class="wrap"><div>' +
+  const disciplines = [
+    ["01", "Mechanical CAD", "Product form, assemblies and fit"],
+    ["02", "Embedded systems", "Firmware, sensing and control"],
+    ["03", "PCB engineering", "Circuits, layout and electronics"]
+  ].map(([number, title, detail]) =>
+    '<li><span>' + number + '</span><div><b>' + title + '</b><small>' + detail + '</small></div></li>'
+  ).join("");
+  return '<section class="phero"><div class="grid-bg"></div><div class="wrap"><div class="phero-copy">' +
     '<ol class="crumbs">' + crumbs + "</ol><span class=\"kick\">" + escapeHtml(kicker) + "</span>" +
-    "<h1>" + escapeHtml(heading) + '</h1><p class="lead">' + escapeHtml(lead) + '</p></div><div class="art">' +
-    svgArt(artKind) + "</div></div></section>";
+    "<h1>" + escapeHtml(heading) + '</h1><p class="lead">' + escapeHtml(lead) + '</p></div>' +
+    '<aside class="phero-panel" aria-label="Linqore engineering disciplines"><div class="phero-panel-head"><span>ENGINEERING SCOPE</span><b>Three connected disciplines</b></div>' +
+    '<ol>' + disciplines + '</ol><p>Commission one service independently or coordinate the disciplines around a complete product.</p></aside>' +
+    '</div></section>';
 }
 function tags(items) {
   return '<ul class="tags">' + items.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul>";
@@ -376,19 +385,23 @@ function buildServicesOverview() {
       escapeHtml(service.nav) + '</h3><p>' + escapeHtml(item.d) + '</p><a class="text-link" href="../' +
       service.slug + '/">View service details ' + ICON.arr + '</a></div></article>';
   }).join("");
-  const processIcons = [ICON.math,ICON.layers,ICON.chip,ICON.board,ICON["clipboard-check"],ICON["heart-pulse"]];
-  const process = DATA.pipeline.map((step,index) =>
-    '<div class="step"><div class="n">' + processIcons[index] + '</div><small>PHASE 0' +
-    (index+1) + '</small><h3>' + escapeHtml(step.t) + '</h3><p>' + escapeHtml(step.d) +
-    '</p><span class="m">' + escapeHtml(step.m) + '</span></div>'
+  const process = [
+    ["01", "DISCOVERY", "Understand the idea", "Assess the problem, operating conditions and practical direction before committing to a design.", ["Idea and product research", "Technical feasibility and risks", "Component and material research"], "Feasibility findings and a recommended direction", "studio-phase-discovery"],
+    ["02", "ENGINEERING", "Develop the right solution", "Choose the discipline that fits the requirement, independently or as a coordinated product scope.", ["Mechanical CAD and product design", "Embedded firmware and control", "PCB and electronics design"], "One service or an integrated engineering scope", "studio-phase-engineering"],
+    ["03", "DELIVERY", "Review and handover", "Review the agreed work, address feedback within scope and prepare the specified project outputs.", ["Design and functional review", "Agreed revisions and final files", "Documentation and next-step guidance"], "Agreed files, documentation and next steps", "studio-phase-handover"],
+    ["04", "AFTER DELIVERY", "Support in real use", "Arrange further assistance when the product is being set up, operated or improved.", ["Setup and operation guidance", "Troubleshooting and fault investigation", "Follow-up changes by agreement"], "Optional support under a separate agreed scope", "studio-phase-support"]
+  ].map(([number, label, title, description, items, outcome, style]) =>
+    '<article class="studio-phase ' + style + '"><div class="studio-phase-top"><span class="studio-phase-number">' + number +
+    '</span><span class="studio-phase-label">' + label + '</span></div><h3>' + title + '</h3><p>' + description +
+    '</p><ul>' + items.map(item => '<li>' + item + '</li>').join("") + '</ul><div class="studio-phase-outcome"><small>Typical outcome</small><b>' +
+    outcome + '</b></div></article>'
   ).join("");
   const body = pageHero("Services","Engineering support for physical products",DATA.services.sub,
     [["Home",""],["Services","services/"]],"services") +
     '<section class="sec"><div class="wrap"><div class="sec-h"><span class="kick">Our services</span><h2>Choose the support your product needs.</h2>' +
     '<p>Start with research and feasibility, select the engineering discipline or combination your product needs, then agree the review, handover and any follow-up support separately.</p></div>' +
     '<div class="service-overview-grid">' + cards + '</div></div></section>' +
-    '<section class="sec sec-soft" id="process"><div class="wrap"><div class="sec-h"><span class="kick">Our process</span><h2>From feasibility to handover and ongoing support.</h2></div>' +
-    '<div class="process">' + process + '</div></div></section>' +
+    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head studio-process-head"><div class="studio-process-heading"><span class="studio-kicker">HOW WE WORK</span><h2>A clear process, shaped around your product.</h2></div><div class="studio-process-intro"><p>Start with the idea or task you have today. We will agree the engineering scope, review expectations and handover before work begins.</p><p>Each service can be commissioned on its own. Coordinated work and optional post-delivery support are arranged only where they are needed.</p></div></div><div class="studio-phase-grid">' + process + '</div></div></section>' +
     ctaBand("Ready to scope your project?","Tell us what you are building and the engineering support you need. We will propose a clear path forward.","../");
   renderPage("services/","Engineering Services | Product Design, Embedded Systems and PCB Design | Linqore",
     "Product design, embedded systems and PCB design services from Linqore.",body,
@@ -404,7 +417,7 @@ function buildServicePages() {
       '</h3><p>' + escapeHtml(text) + '</p></div></article>'
     ).join("");
     const serviceImage = '<figure class="service-feature-image"><img src="' + escapeHtml(photo.src) + '" alt="' +
-      escapeHtml(photo.alt) + '" loading="lazy" decoding="async"></figure>';
+      escapeHtml(photo.alt) + '" loading="lazy" decoding="async"><figcaption>ILLUSTRATIVE REFERENCE</figcaption></figure>';
     const body = pageHero(service.nav,service.h1,service.intro,trail,service.slug) +
       '<section class="sec detail-section"><div class="wrap detail-grid"><div class="detail-main"><span class="kick">What this service includes</span>' +
       '<h2>' + escapeHtml(service.nav) + ' for your product.</h2><div class="detail-list">' + details + '</div></div>' +
