@@ -345,3 +345,20 @@ p{color:var(--muted);text-wrap:pretty}
   body{background:#fff;color:#000}
   .sec,.phero,.hero{break-inside:avoid}
 }
+/* Final polish for shared interactions and homepage rhythm */
+.hero .checks{max-width:660px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.hero .checks li{font-size:13px}
+.intro-grid>div{min-height:64px}
+.services-section .sec-h{max-width:760px}
+.services-section .tile{min-height:100%}
+.workflow-section .workflow-panel{border-radius:18px}
+.company-section .company-panel{padding-top:0;padding-bottom:0}
+.faq-section .sec-h{margin-bottom:27px}
+.done{display:grid;justify-items:start;gap:12px;padding:18px 4px}
+.done svg{width:46px;height:46px;padding:10px;border-radius:50%;background:#eaf4ef;color:var(--green)}
+.done h3{font-size:23px}
+.done p{font-size:14px;line-height:1.7}
+@media(max-width:600px){
+  .hero .checks{grid-template-columns:1fr;gap:8px}
+  .intro-grid>div{min-height:0}
+}
