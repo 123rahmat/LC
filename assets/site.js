@@ -65,7 +65,7 @@
     // Keyboard: close a dropdown once focus leaves it.
     doc.querySelectorAll('.dd').forEach(function (dd) {
       dd.addEventListener('focusout', function (e) {
-        if (!dd.contains(e.relatedTarget) && dd.classList.contains('open') && window.innerWidth > 960) {
+        if (!dd.contains(e.relatedTarget) && dd.classList.contains('open') && window.innerWidth > 860) {
           dd.classList.remove('open');
           dd.querySelector('button').setAttribute('aria-expanded', 'false');
         }
@@ -78,7 +78,7 @@
       });
     });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 960) close(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 860) close(); });
   }
 
   /* ---------- Reveal on scroll (only for elements that start off-screen) ---------- */
