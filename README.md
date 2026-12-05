@@ -35,8 +35,8 @@ node scripts/build-site.js
 
 The output is written to `public/`. The same Node.js build is used for both hosts:
 
-- **GitHub Pages:** `.github/workflows/pages.yml` runs `scripts/cf-build.sh`, checks the generated pages and security policy, then publishes `public/`.
-- **Cloudflare:** `wrangler.jsonc` runs `scripts/cf-build.sh`; the Worker serves the generated `public/` assets.
+- **GitHub Pages:** `.github/workflows/pages.yml` runs `node scripts/build-site.js`, checks the generated pages and security policy, then publishes `public/`.
+- **Cloudflare:** `wrangler.jsonc` runs the same JavaScript builder; the Worker serves the generated `public/` assets.
 
 The website uses semantic HTML, one shared responsive CSS file, one shared JavaScript file and consistent deep-navy branding. No framework or front-end dependency installation is required.
 

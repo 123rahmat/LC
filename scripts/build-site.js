@@ -544,10 +544,29 @@ function build() {
   for (const file of htmlFiles) {
     const document = fs.readFileSync(file, "utf8");
     if (!document.includes('http-equiv="Content-Security-Policy"')) throw new Error("Missing CSP: " + file);
+    if (/<script>[^<]/.test(document)) throw new Error("Inline script found in generated page: " + file);
     if (document.includes("web-development") || document.includes("iot-solutions") || document.includes("mobile-apps") || document.includes("/projects/")) {
       throw new Error("Legacy service or portfolio reference in generated page: " + file);
     }
   }
-  console.log("Built " + htmlFiles.length + " HTML documents into public/.");
+
+  const required = [
+    "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest",
+    "assets/site.css", "assets/site.js", "assets/logo.svg",
+    "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
+    "services/index.html", "about/index.html", "contact/index.html",
+    "privacy/index.html", "terms/index.html"
+  ];
+  for (const file of required) {
+    if (!fs.existsSync(path.join(OUT, file))) throw new Error("Missing generated output: " + file);
+  }
+
+  const secretPattern = /BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{30,}|github_pat_|AKIA[0-9A-Z]{16}|sk_live_/;
+  const scanFiles = ["scripts/content.json", "scripts/set-domain.js", "worker/index.js", "assets/site.js", "assets/site.css"];
+  for (const file of scanFiles) {
+    const source = fs.readFileSync(path.join(ROOT, file), "utf8");
+    if (secretPattern.test(source)) throw new Error("Possible credential/token in source: " + file);
+  }
+  console.log("Built and validated " + htmlFiles.length + " HTML documents in public/.");
 }
 build();

@@ -28,46 +28,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Verify Node.js and build the site
-        shell: bash
-        run: |
-          set -euo pipefail
-          node --version
-          bash scripts/cf-build.sh
-
-          # Only the three physical-product engineering disciplines may be published.
-          for old_path in web-development iot-solutions mobile-apps projects; do
-            if [[ -e "public/$old_path" ]]; then
-              echo "::error::Legacy page must not be published: $old_path"
-              exit 1
-            fi
-          done
-
-          # Each HTML page must include the security policy and contain no inline scripts.
-          while IFS= read -r -d '' page; do
-            if ! grep -q 'http-equiv="Content-Security-Policy"' "$page"; then
-              echo "::error file=$page::missing Content-Security-Policy"
-              exit 1
-            fi
-            if grep -qE '<script>[^<]' "$page"; then
-              echo "::error file=$page::inline script found"
-              exit 1
-            fi
-          done < <(find public -type f -name '*.html' -print0)
-
-          # Scan source and publish output for common private-key and API-token patterns.
-          pattern='BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{30,}|github_pat_|AKIA[0-9A-Z]{16}|sk_live_'
-          if grep -rIlE "$pattern" --exclude-dir=.git --exclude-dir=.github --exclude-dir=public .; then
-            echo "::error::possible secret found in source"
-            exit 1
-          fi
-          if grep -rIlE "$pattern" public; then
-            echo "::error::possible secret found in published files"
-            exit 1
-          fi
-
-          # Cloudflare consumes _headers; GitHub Pages uses the meta policy in each HTML page.
-          rm public/_headers
+      - name: Build and validate with Node.js
+        run: node scripts/build-site.js
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 

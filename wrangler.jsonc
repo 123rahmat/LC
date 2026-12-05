@@ -6,7 +6,7 @@
   "compatibility_date": "2026-11-01",
   // Wrangler runs this before every deploy, so no dashboard build command is needed.
   "build": {
-    "command": "bash scripts/cf-build.sh"
+    "command": "node scripts/build-site.js"
   },
   "assets": {
     "directory": "./public",
