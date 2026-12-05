@@ -146,7 +146,16 @@ const SERVICES = [
 
 const contentServices = DATA.services.items;
 if (contentServices.length !== 3) throw new Error("Exactly three core service definitions are required.");
-const serviceLinks = new Map(contentServices.map((service, index) => [service.t, SERVICES[index].slug]));
+const serviceSlugByTitle = new Map([
+  ["Product design and development", "product-design"],
+  ["Embedded systems solutions", "embedded-systems"],
+  ["PCB design and electronics", "pcb-design"]
+]);
+const serviceLinks = new Map(contentServices.map((service) => [service.t, serviceSlugByTitle.get(service.t)]));
+if (contentServices.some((service) => !serviceLinks.get(service.t)) ||
+    new Set(serviceLinks.values()).size !== SERVICES.length) {
+  throw new Error("Service content titles must map one-to-one to the three engineering service pages.");
+}
 
 const SERVICE_IMAGES = {
   "product-design": {
@@ -285,11 +294,15 @@ function homeDisciplineMap() {
 function renderPage(pagePath, title, description, body, schemas = [], current = "") {
   const depth = pagePath.split("/").filter(Boolean).length;
   const rel = "../".repeat(depth);
-  const serviceMenu = SERVICES.map((service) =>
-    '<a href="' + rel + service.slug + '/"' + (current === service.slug ? ' aria-current="page"' : "") +
-    '><span class="ico">' + ICON[service.icon] + '</span><span><b>' + escapeHtml(service.nav) +
-    '</b><small>' + escapeHtml(service.short) + "</small></span></a>"
-  ).join("");
+  const serviceMenu = [
+    '<a href="' + rel + 'services/"' + (current === "services" ? ' aria-current="page"' : "") +
+    '><span class="ico">' + ICON.layers + '</span><span><b>All services</b><small>Overview and project process</small></span></a>',
+    ...SERVICES.map((service) =>
+      '<a href="' + rel + service.slug + '/"' + (current === service.slug ? ' aria-current="page"' : "") +
+      '><span class="ico">' + ICON[service.icon] + '</span><span><b>' + escapeHtml(service.nav) +
+      '</b><small>' + escapeHtml(service.short) + "</small></span></a>"
+    )
+  ].join("");
   const serviceCurrent = current === "services" || SERVICES.some((service) => service.slug === current);
 
   const header = [
@@ -354,15 +367,15 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
 
 const HERO_PANELS = {
   services: { ariaLabel: "Linqore core engineering services", eyebrow: "CORE SERVICES", title: "Three distinct disciplines",
-    items: [["01","Mechanical CAD","Product form, parts, assemblies and fit"],["02","Embedded systems","Firmware, sensors, communication and control"],["03","PCB engineering","Circuit design, board layout and electronics"]],
+    items: [["01","Product design","Mechanical CAD, parts, assemblies and fit"],["02","Embedded systems solutions","Firmware, sensors, communication and control"],["03","PCB design","Circuit design, board layout and electronics"]],
     note: "Commission one service independently or coordinate the disciplines when a product needs an integrated solution." },
-  "product-design": { ariaLabel: "Product design workflow overview", eyebrow: "MECHANICAL DESIGN", title: "From concept to CAD",
-    items: [["01","Requirements","Function, users, dimensions and constraints"],["02","Product architecture","Parts, interfaces and enclosure planning"],["03","CAD and review","Models, assemblies, fit and clearances"]],
+  "product-design": { ariaLabel: "Product design workflow overview", eyebrow: "PRODUCT DESIGN", title: "From concept to CAD",
+    items: [["01","Requirements","Function, users, dimensions and constraints"],["02","Product architecture","Parts, interfaces and enclosure planning"],["03","Mechanical CAD","Models, assemblies, fit and clearances"]],
     note: "The scope can stay focused on mechanical design or be coordinated with electronics and firmware." },
-  "embedded-systems": { ariaLabel: "Embedded systems workflow overview", eyebrow: "EMBEDDED DEVELOPMENT", title: "From signal to response",
+  "embedded-systems": { ariaLabel: "Embedded systems workflow overview", eyebrow: "EMBEDDED SYSTEMS", title: "From signal to response",
     items: [["01","Inputs","Sensors, switches and communication data"],["02","Firmware","State, timing, processing and decisions"],["03","Outputs","Motors, relays, indicators and messages"]],
     note: "The microcontroller platform and interfaces are selected against the device requirements." },
-  "pcb-design": { ariaLabel: "PCB design workflow overview", eyebrow: "PCB DEVELOPMENT", title: "From circuit to board",
+  "pcb-design": { ariaLabel: "PCB design workflow overview", eyebrow: "PCB DESIGN", title: "From circuit to board",
     items: [["01","Circuit","Requirements, schematic and components"],["02","Layout","Placement, routing and mechanical fit"],["03","Release","Design checks and fabrication data"]],
     note: "ERC and DRC checks support engineering review; they do not replace it or guarantee product performance." },
   products: { ariaLabel: "Featured engineering system areas", eyebrow: "FEATURED SYSTEMS", title: "Three practical system areas",
@@ -630,9 +643,9 @@ function buildHome() {
         '<h3>Develop the right solution</h3>' +
         '<p>Choose the engineering service that fits your requirement. Each discipline is available independently, or the work can be coordinated when your product needs an integrated design.</p>' +
         '<div class="studio-discipline-grid">' +
-          '<a href="product-design/"><span>01</span><span><b>Mechanical design</b><small>CAD, SOLIDWORKS, parts, assemblies and enclosures</small></span>' + ICON.arr + '</a>' +
-          '<a href="embedded-systems/"><span>02</span><span><b>Embedded systems</b><small>Microcontrollers, firmware, sensors and control</small></span>' + ICON.arr + '</a>' +
-          '<a href="pcb-design/"><span>03</span><span><b>PCB &amp; electronics</b><small>Circuit design, components, board layout and routing</small></span>' + ICON.arr + '</a>' +
+          '<a href="product-design/"><span>01</span><span><b>Product design</b><small>CAD, SOLIDWORKS, parts, assemblies and enclosures</small></span>' + ICON.arr + '</a>' +
+          '<a href="embedded-systems/"><span>02</span><span><b>Embedded systems solutions</b><small>Microcontrollers, firmware, sensors and control</small></span>' + ICON.arr + '</a>' +
+          '<a href="pcb-design/"><span>03</span><span><b>PCB design</b><small>Circuit design, components, board layout and routing</small></span>' + ICON.arr + '</a>' +
         '</div>' +
         '<div class="studio-phase-outcome"><small>Choose your scope</small><b>One discipline or a coordinated engineering project</b></div>' +
       '</article>' +
@@ -652,8 +665,10 @@ function buildHome() {
       '</article>' +
     '</div>';
   const services = contentServices.map((service,index) => {
-    const slug = ["product-design","embedded-systems","pcb-design"][index];
-    return '<a class="studio-service-card" href="' + slug + '/"><span class="studio-card-index">0' + (index + 1) + ' / ENGINEERING</span><h3>' + escapeHtml(service.t) +
+    const slug = serviceLinks.get(service.t);
+    const definition = SERVICES.find((item) => item.slug === slug);
+    if (!definition) throw new Error("Homepage service is not mapped to a service page: " + service.t);
+    return '<a class="studio-service-card" href="' + slug + '/"><span class="studio-card-index">0' + (index + 1) + ' / ENGINEERING</span><h3>' + escapeHtml(definition.nav) +
       '</h3><p>' + escapeHtml(service.d) + '</p><span class="studio-card-link">Explore capability ' + ICON.arr + '</span></a>';
   }).join("");
   const body = [
