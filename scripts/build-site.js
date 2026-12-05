@@ -386,7 +386,7 @@ function buildServicesOverview() {
     '<section class="sec"><div class="wrap"><div class="sec-h"><span class="kick">Our services</span><h2>Choose the support your product needs.</h2>' +
     '<p>Start with research and feasibility, select the engineering discipline or combination your product needs, then agree the review, handover and any follow-up support separately.</p></div>' +
     '<div class="service-overview-grid">' + cards + '</div></div></section>' +
-    '<section class="sec sec-soft" id="process"><div class="wrap"><div class="sec-h"><span class="kick">Our process</span><h2>A clear path from requirements to agreed handover.</h2></div>' +
+    '<section class="sec sec-soft" id="process"><div class="wrap"><div class="sec-h"><span class="kick">Our process</span><h2>From feasibility to handover and ongoing support.</h2></div>' +
     '<div class="process">' + process + '</div></div></section>' +
     ctaBand("Ready to scope your project?","Tell us what you are building and the engineering support you need. We will propose a clear path forward.","../");
   renderPage("services/","Engineering Services | Product Design, Embedded Systems and PCB Design | Linqore",
