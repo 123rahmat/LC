@@ -6,44 +6,44 @@
     "city": "Islamabad"
   },
   "hero": {
-    "eyebrow": "Product design · Embedded systems solutions · PCB design · Pakistan",
-    "title": "Engineering ideas into practical products.",
-    "lead": "Linqore focuses on three connected engineering disciplines: product design, embedded systems solutions, and PCB design. From the first product concept to tested electronics and firmware, we help shape a clear path from idea to prototype.",
-    "cta1": "Discuss your project",
-    "cta2": "Explore our solutions",
+    "eyebrow": "Product design · Embedded systems · PCB design",
+    "title": "From product idea to a working product.",
+    "lead": "Linqore brings product design, embedded systems solutions and PCB engineering into one focused process. We help shape the concept, plan the electronics and develop the firmware and circuit boards needed to move a product toward a working prototype.",
+    "cta1": "Discuss your product",
+    "cta2": "Explore our services",
     "points": [
-      "Product concepts and practical design",
-      "Embedded firmware and control systems",
-      "Schematics, PCB layout and design files"
+      "Thoughtful product concepts",
+      "Microcontroller firmware and control",
+      "Schematics and production-ready PCB files"
     ]
   },
   "quote": {
-    "text": "Clear scope, careful engineering and honest communication, from the first conversation to long after launch.",
-    "by": "Our commitment on every project"
+    "text": "Good engineering starts with understanding the product, making practical design decisions and delivering clear work.",
+    "by": "The Linqore approach"
   },
   "pipeline": [
     {
-      "t": "Product design",
-      "d": "Define the requirements, explore concepts and plan the product architecture and prototype.",
-      "m": "Requirements · Concepts · CAD",
+      "t": "Understand and design",
+      "d": "Clarify requirements, define the product concept and plan how its mechanical and electronic parts fit together.",
+      "m": "Requirements · Product concept · CAD",
       "wave": true
     },
     {
-      "t": "Embedded systems",
-      "d": "Plan device behaviour and develop firmware for microcontrollers, sensors and control.",
+      "t": "Develop the electronics",
+      "d": "Define the embedded behaviour, select suitable components and develop the microcontroller firmware.",
       "m": "ESP32 · STM32 · C / C++",
       "wave": false
     },
     {
-      "t": "PCB design",
-      "d": "Develop schematics, select components, lay out the board and prepare fabrication files.",
+      "t": "Design and validate the PCB",
+      "d": "Create the schematic and board layout, check the design and prepare the agreed files for prototyping.",
       "m": "Schematics · KiCad · PCB layout",
       "wave": false
     }
   ],
   "services": {
-    "title": "Three focused engineering solutions",
-    "sub": "Choose the engineering support your product needs. Each service has a clear scope and practical deliverables.",
+    "title": "Three engineering disciplines. One clear direction.",
+    "sub": "Focused services for teams and individuals developing electronic products, devices and equipment.",
     "items": [
       {
         "t": "Product design and development",
@@ -53,191 +53,90 @@
           "Requirements",
           "3D CAD",
           "Enclosure design",
-          "Prototyping"
+          "Prototype planning"
         ]
       },
       {
         "t": "Embedded systems solutions",
-        "d": "Develop firmware and control systems for microcontrollers, sensors, actuators and connected electronic devices.",
+        "d": "Develop the firmware and device logic that connect microcontrollers, sensors, actuators and electronic systems.",
         "tags": [
           "ESP32",
           "STM32",
           "C / C++",
           "Sensors and actuators",
-          "UART · SPI · I2C"
+          "Device control"
         ]
       },
       {
         "t": "PCB design and electronics",
-        "d": "Design electronic circuits and printed circuit boards, from schematics and component selection to layout and fabrication-ready files.",
+        "d": "Create circuit schematics and board layouts, with component selection, design checks and fabrication-ready documentation.",
         "tags": [
           "Schematic design",
           "KiCad",
           "PCB layout",
-          "BOM and Gerber",
+          "Gerber and BOM",
           "ERC / DRC"
         ]
       }
     ]
   },
   "request": {
-    "title": "Request a project",
-    "sub": "Share your requirements and we will come back with a written scope, a realistic timeline and an itemised quotation. No obligation.",
-    "budgetHint": "e.g. a rough range"
+    "title": "Start a project conversation",
+    "sub": "Tell us what you are trying to design. We will review your requirements and respond with a practical next step, proposed deliverables and a quotation.",
+    "budgetHint": "e.g. estimated project budget"
   },
   "about": {
     "title": "About Linqore",
-    "intro": "Linqore is an engineering company based in Islamabad, Pakistan, focused on product design, embedded systems solutions and PCB design.",
-    "story": "Linqore focuses on the practical engineering work needed to move an idea toward a working product.\\nWe help clarify requirements, shape product concepts, plan embedded control systems and develop electronic circuit boards.\\nEach project begins with a discussion about its purpose, constraints and expected deliverables. The scope, timeline and quotation are agreed before work begins.",
+    "intro": "Linqore is an engineering company focused on product design, embedded systems solutions and PCB design. We bring these disciplines together to help turn product requirements into practical engineering work.",
+    "story": "Linqore focuses on the design work behind useful electronic products.\nWe begin by understanding what a product needs to do, the environment in which it will operate and the constraints that shape its design.\nFrom there, product structure, embedded control and PCB development can be planned as connected parts of one system. Each engagement is shaped around clear requirements, agreed deliverables and a practical handover.",
     "values": [
       {
-        "t": "Understand the product first",
-        "d": "We start by clarifying the purpose, operating conditions and requirements before choosing a design direction."
+        "t": "Understand before designing",
+        "d": "We clarify the purpose, users and operating conditions before choosing a design direction."
       },
       {
-        "t": "Design for real-world use",
-        "d": "Product structure, electronics, firmware and PCB decisions are considered together so the result can work as a complete system."
+        "t": "Think about the complete product",
+        "d": "Mechanical design, electronics, firmware and PCB decisions are considered together rather than in isolation."
       },
       {
-        "t": "Clear deliverables",
-        "d": "Project scope, expected files, review points and handover requirements are discussed before work begins."
+        "t": "Keep the work clear",
+        "d": "Requirements, deliverables, review points and handover files are agreed as part of the project scope."
       }
     ]
   },
   "projects": {
-    "title": "Projects",
-    "sub": "Selected completed projects and prototypes that demonstrate our work across embedded electronics, connected devices, applications and engineering software.",
-    "items": [
-      {
-        "t": "Smart attendance system",
-        "cat": "Embedded and IoT",
-        "v": "fingerprint",
-        "status": "Completed",
-        "year": "2025",
-        "d": "Fingerprint attendance on ESP32. Admins enrol and remove people from a mobile app, each scan is time-stamped and sent to the server over HTTP, and removing a company revokes access for all of its users.",
-        "tags": [
-          "ESP32",
-          "Fingerprint sensor",
-          "HTTP",
-          "Mobile app"
-        ]
-      },
-      {
-        "t": "RFID and NFC read-write system",
-        "cat": "Embedded and IoT",
-        "v": "rfid",
-        "status": "Completed",
-        "year": "2025",
-        "d": "Reads and writes NFC card data from a mobile app in text and hex form, and copies the contents of one card onto another.",
-        "tags": [
-          "RFID",
-          "NFC",
-          "Hex",
-          "Mobile app"
-        ]
-      },
-      {
-        "t": "Smart plug with scheduling",
-        "cat": "Embedded and IoT",
-        "v": "plug",
-        "status": "Completed",
-        "year": "2025",
-        "d": "Switches a relay on a schedule taken from an RTC or from the network, with timer mode in minutes and direct control from a mobile app.",
-        "tags": [
-          "ESP32",
-          "Relay",
-          "RTC",
-          "Wi-Fi"
-        ]
-      },
-      {
-        "t": "Real-time remote power monitoring",
-        "cat": "Power and energy",
-        "v": "power",
-        "status": "Completed",
-        "year": "2025",
-        "d": "Measures voltage and current with sensors on an ESP32 and publishes the readings over MQTT, so power use can be monitored remotely on a mobile screen.",
-        "tags": [
-          "ESP32",
-          "MQTT",
-          "Voltage and current sensors"
-        ]
-      },
-      {
-        "t": "Solar fault and damage detection",
-        "cat": "Power and energy",
-        "v": "solar",
-        "status": "Completed",
-        "year": "2023",
-        "d": "Measures irradiance, temperature and operating voltage and current, plots the I-V curve and operating point in Python, locates a fault on screen and disconnects the faulty panel through a relay.",
-        "tags": [
-          "Arduino",
-          "ESP32",
-          "TCP",
-          "Python",
-          "I-V curve"
-        ]
-      },
-      {
-        "t": "Human detection with computer vision",
-        "cat": "AI and vision",
-        "v": "vision",
-        "status": "Completed",
-        "year": "2024",
-        "d": "A YOLOv5 model trained on a labelled human dataset in PyTorch, with tuned hyperparameters and epochs, for real-time person detection.",
-        "tags": [
-          "YOLOv5",
-          "PyTorch",
-          "Google Colab",
-          "Python"
-        ]
-      },
-      {
-        "t": "Smart health monitoring system",
-        "cat": "Health and wellness",
-        "v": "health",
-        "status": "Completed",
-        "year": "",
-        "d": "Reads heart rate, blood oxygen, body temperature and GPS location with an ESP32 and sends them over GSM to the Blynk IoT app for remote viewing.",
-        "tags": [
-          "ESP32",
-          "MAX30102",
-          "MLX90614",
-          "GPS",
-          "SIM800L",
-          "Blynk"
-        ]
-      }
-    ]
+    "title": "",
+    "sub": "",
+    "items": []
   },
   "faq": {
-    "title": "Common questions",
+    "title": "Questions before you start",
     "items": [
       {
-        "q": "What services does Linqore provide?",
+        "q": "What does Linqore focus on?",
         "a": "Linqore focuses on product design and development, embedded systems solutions, and PCB design and electronics."
       },
       {
-        "q": "Can I start with only a product idea?",
-        "a": "Yes. We can begin by discussing the requirements, feasibility and a practical first design step."
+        "q": "Can I start with only an idea?",
+        "a": "Yes. A project can begin with a discussion about the idea, its requirements and the most practical next step."
       },
       {
-        "q": "Which microcontrollers do you work with?",
-        "a": "Project requirements determine the platform. Embedded work may involve ESP32, STM32 and other suitable microcontrollers."
+        "q": "Which microcontrollers are suitable for your embedded work?",
+        "a": "The platform depends on the product requirements. Common options include ESP32 and STM32, with firmware developed in C or C++ where appropriate."
       },
       {
-        "q": "What files can I receive for a PCB project?",
-        "a": "Depending on the agreed scope, deliverables can include schematics, PCB design files, Gerbers, drill files and a bill of materials."
+        "q": "What files can be included in a PCB handover?",
+        "a": "Depending on the agreed scope, a handover can include schematics, native PCB files, Gerbers, drill files, a bill of materials and design-check notes."
       },
       {
         "q": "How do I request a quotation?",
-        "a": "Send the project request form with a description of the product and the engineering support you need. We will review it and reply with a proposed scope and quotation."
+        "a": "Use the contact form to describe your product and select the service you need. Linqore will review the details and reply with a proposed scope and quotation."
       }
     ]
   },
   "comms": {
-    "title": "Engineering technologies",
-    "sub": "Tools and platforms are selected according to the product requirements and project scope.",
+    "title": "",
+    "sub": "",
     "links": [],
     "protocols": []
   },
