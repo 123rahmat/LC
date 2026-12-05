@@ -521,7 +521,8 @@ function buildHome() {
     ["04", "Verify & hand over", "Review the agreed functions, check the design and prepare the engineering outputs.", "check"]
   ].map(([number, title, description, iconName]) =>
     '<article class="studio-step"><span class="studio-step-icon">' + ICON[iconName] + '</span>' +
-    '<small>STAGE ' + number + '</small><h3>' + title + '</h3><p>' + description + '</p></article>'
+    '<small>STAGE ' + number + '</small><h3>' + title + '</h3><p>' + description + '</p></article>' +
+    (number !== "04" ? '<span class="studio-step-connector" aria-hidden="true">' + ICON.arr + '</span>' : '')
   ).join("");
   const services = contentServices.map((service,index) => {
     const slug = ["product-design","embedded-systems","pcb-design"][index];
@@ -535,7 +536,7 @@ function buildHome() {
     '<div class="studio-actions"><a class="btn btn-p" href="contact/">Discuss a project '+ICON.arr+'</a><a class="studio-text-link" href="services/">Explore our capabilities</a></div><div class="studio-hero-tags"><span>Mechanical & CAD</span><span>Embedded systems</span><span>PCB engineering</span></div>',
     '</div>' + homeDisciplineMap() + '</div></section>',
     '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>ENGINEERING CAPABILITIES</span><b>Product development</b><i></i><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>PCB design</b></div></section>',
-    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">HOW WE WORK</span><h2>A considered process, from first brief to handover.</h2><p>Every engagement is scoped around the product requirements. The relevant disciplines, review points and final outputs are agreed before development moves ahead.</p></div><div class="studio-process-grid">'+steps+'</div></div></section>',
+    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">HOW WE WORK</span><h2>A clear engineering cycle, from first brief to handover.</h2><p>Each stage has a defined purpose. The level of design, testing and documentation is agreed around the product requirements.</p></div><div class="studio-process-grid">'+steps+'</div></div></section>',
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One connected product.</h2><p>Bring together the design, electronics and embedded work that your product actually needs.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
     homeProductsSection(),
     '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product idea or an engineering requirement?</h2><p>Share what you are developing, what already exists and what you need to achieve. We will help define a practical next step.</p></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
@@ -703,6 +704,8 @@ function build() {
     const document = fs.readFileSync(file, "utf8");
     if (!document.includes('http-equiv="Content-Security-Policy"')) throw new Error("Missing CSP: " + file);
     if (/<script>[^<]/.test(document)) throw new Error("Inline script found in generated page: " + file);
+    if (!document.includes("<title>Linqore</title>")) throw new Error("Browser tab title is not Linqore: " + file);
+    if (/Illustrative reference|Image source:|Pexels/.test(document)) throw new Error("Unwanted image-source label in generated page: " + file);
     if (document.includes("web-development") || document.includes("iot-solutions") || document.includes("mobile-apps") || document.includes("/projects/")) {
       throw new Error("Legacy service or portfolio reference in generated page: " + file);
     }
@@ -710,7 +713,7 @@ function build() {
 
   const required = [
     "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest",
-    "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
+    "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/logo-dark.svg", "assets/brand-mark.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
     "services/index.html", "products/index.html", "products/solar-fault-detection/index.html", "products/attendance-management/index.html", "products/health-monitoring/index.html", "work/index.html", "research/index.html", "about/index.html", "contact/index.html",
     "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
@@ -726,6 +729,11 @@ function build() {
   if (JSON.stringify(actualProjectIds) !== JSON.stringify(expectedProjectIds)) throw new Error("Portfolio project order or IDs are incorrect.");
   const homeHtml = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
   const workHtml = fs.readFileSync(path.join(OUT, "work", "index.html"), "utf8");
+  if (homeHtml.includes('assets/portfolio/')) throw new Error("The homepage must not contain PCB portfolio images.");
+  for (const product of DATA.products.items) {
+    if (!Array.isArray(product.architecture) || product.architecture.length < 3) throw new Error("System architecture diagram is missing or incomplete: " + product.id);
+    if (!Array.isArray(product.workflow) || product.workflow.length !== 4) throw new Error("Operating sequence is incomplete: " + product.id);
+  }
   for (const project of DATA.portfolio.projects) {
     for (const view of ["layout", "render"]) {
       const asset = project[view];
