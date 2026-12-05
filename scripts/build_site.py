@@ -111,6 +111,25 @@ SERVICES = [
   "faq": [("What if the site has no Wi-Fi?", "We use GSM or LTE mobile data, or SMS alerts, for remote sites without Wi-Fi."),
           ("Is the data secure?", "Data in transit is encrypted with TLS, and devices authenticate to the server."),
           ("Can you connect to systems we already use?", "Yes. We integrate with existing servers, industrial equipment over Modbus and RS-485, and third-party APIs.")]},
+
+ {"slug":"product-design","icon":"layers","nav":"Product design","short":"Concept, CAD, prototyping and DFM",
+  "title":"Product Design and Development in Pakistan | Linqore",
+  "desc":"Product design support from requirements and feasibility to concept development, CAD, prototyping and design-for-manufacture planning.",
+  "h1":"Product design that connects the idea to the engineering",
+  "intro":"We help shape an early idea into a practical product definition. Work can include requirements, feasibility, system architecture, product concepts, 3D CAD and enclosure coordination, prototype planning and design-for-manufacture reviews.",
+  "build":[("Requirements and feasibility","Clarify what the product must do, who will use it and the constraints that shape a practical solution."),("Concept and system architecture","Compare approaches and define how the mechanical, electronic and software parts fit together."),("CAD and enclosure support","Develop product form and enclosure concepts with attention to board fit, connectors, access and assembly."),("Prototype and DFM planning","Prepare a prototype path and review material, component and manufacturing considerations before production.")],
+  "tech":["Product requirements","System architecture","3D CAD","Enclosure concepts","Prototype planning","Design for manufacture"],
+  "projects":[],
+  "faq":[("Can I approach you with only an idea?","Yes. We can start with a requirements discussion and feasibility review, then define a suitable next step."),("Do you manufacture products in-house?","Manufacturing arrangements depend on the project. We can prepare designs and support prototype or supplier coordination within the agreed scope."),("Can you design the electronics and software too?","Yes. Product design can be combined with PCB design, embedded firmware, applications and IoT connectivity.")]},
+ {"slug":"pcb-design","icon":"chip","nav":"PCB design","short":"Schematics, board layout and fabrication files",
+  "title":"PCB Design and Electronics Engineering | Linqore",
+  "desc":"Electronic hardware and PCB design support, from schematic capture and component selection to board layout, design checks, BOM and Gerber documentation.",
+  "h1":"PCB design built around the complete electronic product",
+  "intro":"We develop electronic hardware with the firmware, enclosure and operating environment in mind. Scope can include circuit architecture, schematic capture, component selection, PCB placement and routing, design-rule checks and manufacturing documentation.",
+  "build":[("Circuit architecture and schematics","Translate functional requirements into a circuit, select suitable components and document the design."),("PCB placement and routing","Lay out the board with attention to power, grounding, signal paths, thermal needs, connectors and mechanical constraints."),("Design checks and review","Run electrical and design-rule checks, review footprints and prepare the design for prototype fabrication."),("Fabrication handoff","Prepare agreed deliverables such as Gerber files, drill files, BOM and pick-and-place data where applicable.")],
+  "tech":["KiCad","Schematic capture","PCB layout","Component selection","ERC / DRC","Gerber","BOM","DFM / DFA"],
+  "projects":[],
+  "faq":[("Can you design a PCB from my existing schematic?","Yes. We can review an existing schematic and develop the board layout and fabrication package within the agreed scope."),("Can you help select components?","Yes. Component selection considers function, availability, cost, electrical ratings and lifecycle considerations."),("Do you provide assembled boards?","Board fabrication and assembly depend on the required quantities and supplier arrangements. We can prepare design files and agree prototype support separately.")]},
  {"slug": "mobile-apps", "icon": "phone", "nav": "Mobile apps and dashboards", "short": "Android, iOS and web dashboards",
   "title": "Mobile App and Dashboard Development | Linqore",
   "desc": "Android and iOS apps and web dashboards that show live data, send commands and raise alerts, built for the people who use them every day.",
@@ -128,7 +147,7 @@ SERVICES = [
 ]
 SVC_LINK = {"Websites and web platforms": "web-development", "Embedded firmware": "embedded-systems",
             "Connectivity and cloud": "iot-solutions", "Dashboards and mobile apps": "mobile-apps",
-            "Simulation and testing": "embedded-systems", "Integration and support": "iot-solutions"}
+            "Simulation and testing": "embedded-systems", "Integration and support": "iot-solutions", "Product design and development": "product-design", "PCB design and electronics": "pcb-design", "IoT and connected systems": "iot-solutions", "Simulation and engineering validation": "embedded-systems", "Mechanical and enclosure design": "product-design", "Integration, prototyping and support": "product-design"}
 PROJ = {p["v"]: p for p in A["projects"]["items"]}
 
 # ---------------------------------------------------------------- project visuals (inline animated SVG)
@@ -334,7 +353,7 @@ BV = {
 }
 BENTO_KEYS = [("Websites and web platforms", "web", "b-web"), ("Embedded firmware", "fw", "b-fw"),
               ("Connectivity and cloud", "con", "b-con"), ("Dashboards and mobile apps", "dash", "b-dash"),
-              ("Simulation and testing", "sim", "b-sim"), ("Integration and support", "int", "b-int")]
+              ("Simulation and testing", "sim", "b-sim"), ("Integration and support", "int", "b-int"), ("Product design and development", "sim", "b-product"), ("PCB design and electronics", "fw", "b-pcb")]
 _SV = {s["t"]: s for s in A["services"]["items"]}
 BENTO = "".join(
     f'<a class="tile spot {cls}" href="{SVC_LINK[t]}/" data-rv><div class="tv">{BV[k].replace(" style-delay=", " data-d=")}</div>'
@@ -344,7 +363,7 @@ BENTO = "".join(
 home = f'''<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap">
 <div>
 <span class="eyebrow">{e(H["eyebrow"].replace(chr(183), "·"))}</span>
-<h1>From device to dashboard, <span class="grad">engineered as one system.</span></h1>
+<h1>From product concept to <span class="grad">a working engineered system.</span></h1>
 <p class="lead">{e(H["lead"])}</p>
 <div class="btns"><a class="btn btn-p" href="contact/">{e(H["cta1"])} {ICON["arr"]}</a><a class="btn btn-g" href="services/">{e(H["cta2"])}</a></div>
 <ul class="checks">{"".join(f"<li>{ICON['check']}{e(x)}</li>" for x in H["points"])}</ul>
