@@ -799,7 +799,7 @@ function buildLegal() {
 
 function build404() {
   renderPage("404-tmp/", "Page not found | Linqore", "This page does not exist.",
-    '<section class="phero"><div class="grid-bg"></div><div class="wrap"><div><h1>Page not found</h1><p class="lead">The page you are looking for does not exist or has moved.</p><p class="sec-more"><a class="btn btn-p" href="' +
+    '<section class="phero phero-single"><div class="grid-bg"></div><div class="wrap"><div class="phero-copy"><span class="kick">ERROR 404</span><h1>Page not found</h1><p class="lead">The page you are looking for does not exist or has moved.</p><p class="sec-more"><a class="btn btn-p" href="' +
     BASE + '">Back to home ' + ICON.arr + "</a></p></div></div></section>");
   const temporary = path.join(OUT, "404-tmp", "index.html");
   let html = fs.readFileSync(temporary, "utf8");
