@@ -129,9 +129,16 @@
     var btn = f.querySelector('button[type=submit]');
     var params = new URLSearchParams(location.search);
     var pre = params.get('service');
+    var productPre = params.get('product');
     if (pre) {
       var sel = f.elements.service;
       for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === pre) sel.selectedIndex = i;
+    }
+    if (productPre) {
+      var productSelect = f.elements.product;
+      for (var p = 0; p < productSelect.options.length; p++) {
+        if (productSelect.options[p].dataset.slug === productPre) productSelect.selectedIndex = p;
+      }
     }
     var started = Date.now();
 
@@ -154,7 +161,7 @@
         _subject: 'New enquiry: ' + el.name.value.trim() + (el.service.value ? ' - ' + el.service.value : ''),
         _template: 'table', _captcha: 'false',
         name: el.name.value.trim(), contact: contact, city: el.city.value.trim(),
-        service: el.service.value, budget: el.budget.value.trim(), message: el.details.value.trim(), _honey: ''
+        service: el.service.value, product: el.product.value, budget: el.budget.value.trim(), message: el.details.value.trim(), _honey: ''
       };
       if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) data._replyto = contact;
       btn.disabled = true; btn.textContent = 'Sending...';
