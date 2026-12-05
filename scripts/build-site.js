@@ -162,23 +162,36 @@ const SERVICE_IMAGES = {
   }
 };
 const HOME_SHOWCASE = [
-  {title:"Mechanical design & SOLIDWORKS",eyebrow:"PRODUCT DESIGN",
-   description:"Product form, enclosure modelling and mechanical fit.",
-   image:SERVICE_IMAGES["product-design"].src,alt:SERVICE_IMAGES["product-design"].alt,
-   credit:SERVICE_IMAGES["product-design"].credit,source:SERVICE_IMAGES["product-design"].page,mode:"photo",link:"product-design/"},
-  {title:"Embedded systems development",eyebrow:"ELECTRONICS & FIRMWARE",
-   description:"Microcontrollers, sensors, firmware and bench-level debugging.",
-   image:SERVICE_IMAGES["embedded-systems"].src,alt:SERVICE_IMAGES["embedded-systems"].alt,
-   credit:SERVICE_IMAGES["embedded-systems"].credit,source:SERVICE_IMAGES["embedded-systems"].page,mode:"photo",link:"embedded-systems/"},
-  {title:"Prototyping & product development",eyebrow:"FROM MODEL TO PHYSICAL FORM",
-   description:"A visual reference for prototype planning, fit and physical iteration.",
-   image:SERVICE_IMAGES.prototype.src,alt:SERVICE_IMAGES.prototype.alt,
-   credit:SERVICE_IMAGES.prototype.credit,source:SERVICE_IMAGES.prototype.page,mode:"photo",link:"product-design/"},
-  {title:"ESP32 development board",eyebrow:"LINQORE PCB WORK",
-   description:"An original PCB design visualisation from the current Linqore portfolio.",
-   image:"assets/portfolio/compact-controller-3d.png",
-   alt:"Original 3D visualisation of the Linqore ESP32-based development board",
-   credit:"Linqore",source:"work/#esp32-development",mode:"board",link:"work/#esp32-development"}
+  {
+    title: "Mechanical design & SOLIDWORKS",
+    eyebrow: "PRODUCT DESIGN",
+    description: "Product form, enclosure modelling and mechanical fit.",
+    image: SERVICE_IMAGES["product-design"].src,
+    alt: SERVICE_IMAGES["product-design"].alt,
+    credit: SERVICE_IMAGES["product-design"].credit,
+    source: SERVICE_IMAGES["product-design"].page,
+    link: "product-design/"
+  },
+  {
+    title: "Embedded systems development",
+    eyebrow: "ELECTRONICS & FIRMWARE",
+    description: "Microcontrollers, sensors, firmware and bench-level debugging.",
+    image: SERVICE_IMAGES["embedded-systems"].src,
+    alt: SERVICE_IMAGES["embedded-systems"].alt,
+    credit: SERVICE_IMAGES["embedded-systems"].credit,
+    source: SERVICE_IMAGES["embedded-systems"].page,
+    link: "embedded-systems/"
+  },
+  {
+    title: "Prototyping & product development",
+    eyebrow: "FROM MODEL TO PHYSICAL FORM",
+    description: "A visual reference for prototype planning, fit and physical iteration.",
+    image: SERVICE_IMAGES.prototype.src,
+    alt: SERVICE_IMAGES.prototype.alt,
+    credit: SERVICE_IMAGES.prototype.credit,
+    source: SERVICE_IMAGES.prototype.page,
+    link: "product-design/"
+  }
 ];
 
 function svgArt(kind) {
@@ -258,8 +271,8 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     navLink(rel, "", "Home", "home", current),
     '<div class="dd' + (serviceCurrent ? " cur" : "") + '"><button type="button" aria-expanded="false" aria-haspopup="true">Services ' + ICON.down + '</button><div class="dd-menu">' + serviceMenu + "</div></div>",
     navLink(rel, "products/", "Products", "products", current),
-    navLink(rel, "services/#process", "Process", "process", current),
-    navLink(rel, "work/", "Work", "work", current),
+    navLink(rel, "#process", "Process", "process", current),
+    navLink(rel, "work/", "Portfolio", "work", current),
     navLink(rel, "research/", "Research", "research", current),
     navLink(rel, "about/", "About", "about", current),
     navLink(rel, "contact/", "Contact", "contact", current),
@@ -271,7 +284,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<footer class="ftr"><div class="wrap"><div class="cols">',
     '<div><a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a><p>Product design, embedded systems solutions and PCB design in Islamabad, Pakistan.</p></div>',
     '<div><h2 class="fh">Services</h2><ul>' + SERVICES.map((s) => '<li><a href="' + rel + s.slug + '/">' + escapeHtml(s.nav) + "</a></li>").join("") + "</ul></div>",
-    '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'products/">Products &amp; systems</a></li><li><a href="' + rel + 'work/">Work / PCB portfolio</a></li><li><a href="' + rel + 'research/">Research &amp; notes</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
+    '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'products/">Products &amp; systems</a></li><li><a href="' + rel + 'work/">PCB portfolio</a></li><li><a href="' + rel + 'research/">Research &amp; notes</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
     '<div><h2 class="fh">Contact</h2><ul><li><a href="tel:' + TEL + '">' + escapeHtml(PHONE) + '</a></li><li><a href="' + WA + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="' + rel + 'contact/">Send a request</a></li><li>' + escapeHtml(CONTACT.city) + "</li></ul></div>",
     '</div><div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span>Physical product engineering &middot; ' + escapeHtml(CONTACT.city) + "</span></div></div></footer>",
     '<a class="wa-fab" href="' + WA + '" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">' + WAICON + "<span>WhatsApp</span></a>"
@@ -340,14 +353,6 @@ function ctaBand(title, description, prefix = "") {
 }
 
 
-function portfolioPreviewCards() {
-  return DATA.portfolio.projects.map((project, index) =>
-    '<a class="portfolio-preview-card" href="work/#' + escapeHtml(project.id) + '">' +
-    '<div class="portfolio-preview-image"><img src="' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + (index === 0 ? "eager" : "lazy") + '" decoding="async"></div>' +
-    '<div class="portfolio-preview-copy"><span>' + escapeHtml(project.category) + '</span><h3>' + escapeHtml(project.title) + '</h3>' +
-    '<p>' + escapeHtml(project.summary) + '</p><b>View project <span aria-hidden="true">→</span></b></div></a>'
-  ).join("");
-}
 function portfolioProjectCards() {
   return DATA.portfolio.projects.map((project, index) => {
     const loading = index < 2 ? "eager" : "lazy";
@@ -497,7 +502,7 @@ function buildPortfolio() {
     '<h2>Tools for electronics and product design.</h2><p>EDA and mechanical CAD tools are selected according to the project, design constraints and required handover.</p></div>' +
     '<div class="portfolio-tool-grid">' + tools + '</div></div></section>' +
     ctaBand("Have a board or product in mind?", "Share your schematic, board layout, product concept or existing prototype, and tell us the outcome you need.", "../");
-  renderPage("work/", "PCB Design Portfolio | IoT Hardware and 3D Board Layouts | Linqore",
+  renderPage("work/", "PCB Portfolio | Original 2D Layouts and 3D Board Views | Linqore",
     "Explore Linqore PCB projects: a battery charging and 12 V / 3 A motor control board, an ESP32-based development board and a PIC18F development board.",
     body, [breadcrumbSchema(trail)], "work");
 }
@@ -518,51 +523,47 @@ function homeProductsSection() {
     '<div class="home-products-grid">' + cards + '</div></div></section>';
 }
 function buildHome() {
-  const slides = HOME_SHOWCASE.map((slide,index) =>
-    '<article class="studio-board-slide' + (index===0 ? ' is-active' : '') + '" data-project-slide aria-hidden="' + (index===0 ? 'false' : 'true') + '">' +
-    '<div class="studio-board-image ' + (slide.mode==="board" ? 'is-board-render' : 'is-reference-photo') + '">' +
+  const slides = HOME_SHOWCASE.map((slide, index) =>
+    '<article class="studio-board-slide' + (index === 0 ? ' is-active' : '') + '" data-project-slide aria-hidden="' + (index === 0 ? 'false' : 'true') + '">' +
+    '<div class="studio-board-image is-reference-photo">' +
     '<img src="' + escapeHtml(slide.image) + '" alt="' + escapeHtml(slide.alt) + '" ' +
-    (index===0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"') + ' decoding="async"></div>' +
+    (index === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"') + ' decoding="async"></div>' +
     '<div class="studio-board-caption"><div><span class="studio-board-eyebrow">' + escapeHtml(slide.eyebrow) + '</span>' +
     '<h3>' + escapeHtml(slide.title) + '</h3><p>' + escapeHtml(slide.description) + '</p></div>' +
-    '<div class="studio-board-links"><a href="' + escapeHtml(slide.link) + '">' +
-    (slide.mode==="board" ? 'View PCB project ' : 'Explore service ') + ICON.arr + '</a>' +
-    (slide.mode==="photo" ? '<small>Illustrative reference · <a href="' + escapeHtml(slide.source) + '" target="_blank" rel="noopener noreferrer">' +
-      escapeHtml(slide.credit) + '</a></small>' : '<small>Original Linqore design</small>') +
-    '</div></div></article>'
+    '<div class="studio-board-links"><a href="' + escapeHtml(slide.link) + '">Explore service ' + ICON.arr + '</a>' +
+    '<small>Illustrative reference · <a href="' + escapeHtml(slide.source) + '" target="_blank" rel="noopener noreferrer">' +
+    escapeHtml(slide.credit) + '</a></small></div></div></article>'
   ).join("");
   const dots = HOME_SHOWCASE.map((slide,index) =>
     '<button class="studio-view-dot" type="button" data-project-go="' + index + '" aria-label="Show showcase item ' +
     (index+1) + ': ' + escapeHtml(slide.title) + '" aria-current="' + (index===0 ? 'true' : 'false') + '"></button>'
   ).join("");
   const steps = [
-    ["01","Discover","Understand the product, its users, operating conditions and design constraints."],
-    ["02","Plan","Define the architecture, components, interfaces, priorities and engineering scope."],
-    ["03","Develop","Coordinate CAD, electronics and firmware work with practical review points."],
-    ["04","Handover","Deliver the agreed source files, design outputs and technical documentation."]
-  ].map(([n,t,d]) => '<article class="studio-step"><span class="studio-step-number">'+n+'</span><h3>'+t+'</h3><p>'+d+'</p></article>').join("");
+    ["01", "Discover", "Understand the product, its users, operating conditions and design constraints.", SERVICE_IMAGES["product-design"]],
+    ["02", "Plan", "Define the architecture, components, interfaces, priorities and engineering scope.", SERVICE_IMAGES["embedded-systems"]],
+    ["03", "Develop", "Coordinate mechanical design, electronics and firmware with practical review points.", SERVICE_IMAGES["pcb-design"]],
+    ["04", "Review & handover", "Check the agreed design outputs and prepare the files and documentation for the next stage.", SERVICE_IMAGES.prototype]
+  ].map(([number, title, description, photo]) =>
+    '<article class="studio-step">' +
+    '<figure class="studio-step-image"><img src="' + escapeHtml(photo.src) + '" alt="' + escapeHtml(photo.alt) + '" loading="lazy" decoding="async">' +
+    '<figcaption>Illustrative reference · <a href="' + escapeHtml(photo.page) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(photo.credit) + '</a></figcaption></figure>' +
+    '<div class="studio-step-copy"><span class="studio-step-number">' + number + '</span><h3>' + title + '</h3><p>' + description + '</p></div></article>'
+  ).join("");
   const services = contentServices.map((service,index) => {
     const slug=["product-design","embedded-systems","pcb-design"][index];
     return '<a class="studio-service-card" href="'+slug+'/"><div class="studio-service-art">'+svgArt(slug)+'</div><span class="studio-card-index">0'+(index+1)+' / ENGINEERING</span><h3>'+escapeHtml(service.t)+'</h3><p>'+escapeHtml(service.d)+'</p><span class="studio-card-link">Explore capability '+ICON.arr+'</span></a>';
   }).join("");
-  const research = DATA.research.notes.slice(0,3).map(note =>
-    '<article class="studio-note-card"><span class="studio-card-index">'+escapeHtml(note.kind)+'</span><h3>'+escapeHtml(note.title)+'</h3><p>'+escapeHtml(note.summary)+'</p><a class="studio-card-link" href="research/#'+escapeHtml(note.id)+'">Read technical note '+ICON.arr+'</a></article>'
-  ).join("");
   const body = [
     '<section class="studio-hero"><div class="wrap studio-hero-grid"><div class="studio-hero-copy"><span class="studio-kicker">LINQORE <i></i> PRODUCT ENGINEERING</span>',
     '<h1>Engineering products with <em>clarity at every stage.</em></h1><p class="studio-hero-lead">From mechanical concepts and embedded electronics to PCB design, we bring the key engineering decisions into one connected development process.</p>',
     '<div class="studio-actions"><a class="btn btn-p" href="contact/">Discuss a project '+ICON.arr+'</a><a class="studio-text-link" href="services/">Explore our capabilities</a></div><div class="studio-hero-tags"><span>Mechanical & CAD</span><span>Embedded systems</span><span>PCB engineering</span></div>',
-    '</div><figure class="studio-hero-board" data-project-carousel role="group" aria-roledescription="carousel" aria-label="Linqore engineering showcase"><div class="studio-board-topline"><span>ENGINEERING SHOWCASE</span><span data-project-count>01 / 0'+HOME_SHOWCASE.length+'</span></div>',
+    '</div><figure class="studio-hero-board" data-project-carousel role="group" aria-roledescription="carousel" aria-label="Linqore engineering showcase"><div class="studio-board-topline"><span>ENGINEERING IN CONTEXT</span><span data-project-count>01 / 0'+HOME_SHOWCASE.length+'</span></div>',
     '<div class="studio-board-stage">'+slides+'</div><div class="studio-view-controls"><div class="studio-view-dots">'+dots+'</div><div class="studio-view-arrows"><button class="studio-view-arrow" type="button" data-project-prev aria-label="Previous showcase image">'+ICON.arr+'</button><button class="studio-view-arrow is-next" type="button" data-project-next aria-label="Next showcase image">'+ICON.arr+'</button></div></div>',
-    '<p class="studio-showcase-note">Third-party photos are illustrative references, not Linqore client projects. Original PCB work is identified separately.</p><span class="sr" data-project-status role="status" aria-live="polite"></span></figure></div></section>',
+    '<p class="studio-showcase-note">All photographs are third-party illustrative references, not Linqore project photography. Original PCB projects appear only in the Portfolio.</p><span class="sr" data-project-status role="status" aria-live="polite"></span></figure></div></section>',
     '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>ENGINEERING CAPABILITIES</span><b>Product development</b><i></i><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>PCB design</b></div></section>',
     '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">HOW WE WORK</span><h2>A considered process, from first brief to handover.</h2><p>Every engagement is scoped around the product requirements. The relevant disciplines, review points and final outputs are agreed before development moves ahead.</p></div><div class="studio-process-grid">'+steps+'</div></div></section>',
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One connected product.</h2><p>Bring together the design, electronics and embedded work that your product actually needs.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
     homeProductsSection(),
-    '<section class="studio-section studio-work-link"><div class="wrap studio-work-link-inner"><div><span class="studio-kicker">CURRENT PROJECT PORTFOLIO</span><h2>See the PCB designs currently in our portfolio.</h2><p>The Work page shows the original 2D layouts and 3D visualisations for the current board projects. More project categories will be added as real work becomes available.</p></div><a class="btn btn-p" href="work/">Explore PCB portfolio '+ICON.arr+'</a></div></section>',
-    '<section class="studio-section studio-research"><div class="wrap"><div class="studio-section-head studio-section-head-row"><div><span class="studio-kicker">RESEARCH & ENGINEERING NOTES</span><h2>Make the engineering decisions understandable.</h2><p>A growing technical library on microcontrollers, firmware architecture, PCB review and product development.</p></div><a class="studio-text-link" href="research/">Explore research and notes '+ICON.arr+'</a></div><div class="studio-note-grid">'+research+'</div><p class="studio-disclaimer">These are technical explanations and design considerations—not claims of completed experiments, certifications or measured product performance.</p></div></section>',
-    '<section class="studio-section studio-about"><div class="wrap studio-about-panel"><div><span class="studio-kicker">ABOUT LINQORE</span><h2>Practical thinking for products that have to work.</h2></div><div><p>'+escapeHtml(DATA.about.intro)+'</p><p>Our approach connects requirements, mechanical fit, electronic architecture, embedded behaviour and clear technical documentation.</p><a class="studio-text-link" href="about/">Learn more about Linqore '+ICON.arr+'</a></div></div></section>',
-    '<section class="studio-section studio-faq"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">PROJECT QUESTIONS</span><h2>Common questions before getting started.</h2></div>'+faq(DATA.faq.items.slice(0,6).map(item=>[item.q,item.a]))+'</div></section>',
     '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product idea or an engineering requirement?</h2><p>Share what you are developing, what already exists and what you need to achieve. We will help define a practical next step.</p></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
   ].join("\n");
   renderPage("", "Linqore | Product Design, Embedded Systems and PCB Engineering",
@@ -761,7 +762,7 @@ function build() {
       if (dimensions.width < 800 || dimensions.height < 800 || dimensions.bytes < 50000) throw new Error("Portfolio image resolution is too small: " + asset);
       if (project[view + "Width"] !== dimensions.width || project[view + "Height"] !== dimensions.height) throw new Error("Incorrect declared image dimensions: " + asset);
       if (!workHtml.includes('src="../' + asset + '"')) throw new Error("Portfolio page does not use source PNG: " + asset);
-      if (view === "render" && project.id === "esp32-development" && !homeHtml.includes('src="' + asset + '"')) throw new Error("Homepage showcase does not use the featured ESP32 3D PNG: " + asset);
+      if (homeHtml.includes('src="' + asset + '"')) throw new Error("A PCB portfolio image must not appear on the homepage: " + asset);
     }
   }
 
