@@ -620,9 +620,9 @@ function build() {
     "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
     "services/index.html", "work/index.html", "about/index.html", "contact/index.html",
-    "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
-    "assets/portfolio/compact-controller-2d.png", "assets/portfolio/compact-controller-3d.png",
-    "assets/portfolio/expansion-board-2d.png", "assets/portfolio/expansion-board-3d.png",
+    "assets/portfolio/battery-board-2d.webp", "assets/portfolio/battery-board-3d.webp",
+    "assets/portfolio/compact-controller-2d.webp", "assets/portfolio/compact-controller-3d.webp",
+    "assets/portfolio/expansion-board-2d.webp", "assets/portfolio/expansion-board-3d.webp",
     "privacy/index.html", "terms/index.html"
   ];
   for (const file of required) {
