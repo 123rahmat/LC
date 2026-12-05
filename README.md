@@ -1,6 +1,6 @@
 # Linqore website
 
-Static multi-page site for Linqore (embedded systems, IoT, web and mobile apps).
+Static multi-page site for Linqore: product design, PCB and electronics engineering, embedded systems, IoT and software.
 Live: https://123rahmat.github.io/NX/ (GitHub Pages) and the Cloudflare Worker `nx`.
 
 ## Structure
@@ -13,7 +13,7 @@ Live: https://123rahmat.github.io/NX/ (GitHub Pages) and the Cloudflare Worker `
 | `fonts/` | Self-hosted IBM Plex (SIL Open Font License) |
 | `brand/` | Logo and brand pack; never published |
 
-Rebuild after any content or design change, then commit:
+The site generator runs automatically during both Cloudflare and GitHub Pages builds. For a local preview, run:
 
     python3 scripts/build_site.py
 
