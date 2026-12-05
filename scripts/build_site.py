@@ -413,6 +413,12 @@ pages.append(page("services/", "Services: Web, Embedded, IoT and Mobile Apps | L
 # ---------------------------------------------------------------- SERVICE detail pages
 for s in SERVICES:
     trail = [("Home", ""), ("Services", "services/"), (s["nav"], s["slug"] + "/")]
+    related = ""
+    if s["projects"]:
+        related = ('<section class="sec alt"><div class="wrap"><div class="sec-h" data-rv><span class="kick">Related work</span><h2>Projects using ' +
+                   e(lc(s["nav"])) + '</h2></div><div class="pgrid">' +
+                   "".join(proj_card(PROJ[k], "../") for k in s["projects"]) +
+                   '</div></div></section>')
     body = phero(s["nav"], s["h1"], s["intro"], trail, s["slug"]) + f'''
 <section class="sec"><div class="wrap split">
 <div data-rv><span class="kick">What we build</span><h2 class="h2">{e(s["nav"])} services</h2>
@@ -420,10 +426,7 @@ for s in SERVICES:
 <div class="card" data-rv><div class="ico-b">{ICON[s["icon"]]}</div><h3>Technologies</h3><p>Tools and platforms we use for {e(lc(s["nav"]))}.</p>{tags(s["tech"])}
 <div class="sp"></div><a class="btn btn-p" href="../contact/?service={quote(s["nav"])}">Discuss your project {ICON["arr"]}</a></div>
 </div></section>
-<section class="sec alt"><div class="wrap">
-<div class="sec-h" data-rv><span class="kick">Related work</span><h2>Projects using {e(lc(s["nav"]))}</h2></div>
-<div class="pgrid">{"".join(proj_card(PROJ[k], "../") for k in s["projects"])}</div>
-</div></section>
+{related}
 <section class="sec"><div class="wrap"><div class="sec-h c" data-rv><span class="kick">Questions</span><h2>Common questions</h2></div>{faq_html(s["faq"])}</div></section>
 {cta_band("../")}'''
     pages.append(page(s["slug"] + "/", s["title"], s["desc"], body, [
