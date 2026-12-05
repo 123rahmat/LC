@@ -30,7 +30,7 @@ function pngDimensions(file) {
 }
 const version = (relativePath) => crypto.createHash("sha256").update(read(relativePath)).digest("hex").slice(0, 10);
 const V = Object.fromEntries([
-  "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/logo-dark.svg", "assets/brand-mark.svg",
+  "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
   "assets/apple-touch-icon.png", "assets/favicon-32.png", "assets/favicon-16.png", "assets/favicon-48.png"
 ].map((file) => [file, version(file)]));
 
@@ -222,31 +222,24 @@ function navLink(rel, href, label, key, current) {
 
 function architectureDiagram(product, compact = false) {
   const nodes = (product.architecture || []).map((node, index) =>
-    '<article class="architecture-node" role="listitem">' +
-    '<span class="architecture-node-icon">' + (ICON[node.icon] || ICON.chip) + '</span>' +
-    '<small>STAGE 0' + (index + 1) + '</small><h3>' + escapeHtml(node.title) + '</h3>' +
-    '<p>' + escapeHtml(node.detail) + '</p></article>' +
-    (index < product.architecture.length - 1 ? '<span class="architecture-link" aria-hidden="true">' + ICON.arr + '</span>' : '')
+    '<li class="architecture-node"><span class="architecture-index">0' + (index + 1) + '</span>' +
+    '<b>' + escapeHtml(node.title) + '</b><p>' + escapeHtml(node.detail) + '</p></li>'
   ).join("");
-  return '<div class="system-architecture' + (compact ? ' is-compact' : '') + '">' +
-    '<div class="architecture-heading"><span class="kick">SYSTEM ARCHITECTURE</span><b>' + escapeHtml(product.title) + '</b></div>' +
-    '<div class="system-architecture-track" role="list" aria-label="' + escapeHtml(product.title) + ' system flow">' + nodes + '</div></div>';
+  return '<figure class="system-architecture' + (compact ? ' is-compact' : '') + '">' +
+    (!compact ? '<figcaption><span class="kick">SYSTEM ARCHITECTURE</span><b>' + escapeHtml(product.title) + '</b></figcaption>' : '') +
+    '<ol class="system-architecture-track" aria-label="' + escapeHtml(product.title) + ' system flow">' + nodes + '</ol></figure>';
 }
 function homeDisciplineMap() {
   const nodes = [
-    ["layers", "Product design", "Form, CAD and mechanical fit", "product-design/"],
-    ["chip", "Embedded systems", "Sensors, control and firmware", "embedded-systems/"],
-    ["board", "PCB engineering", "Circuits, layout and interfaces", "pcb-design/"]
+    ["Product design", "Form, CAD and mechanical fit", "product-design/"],
+    ["Embedded systems", "Sensors, control and firmware", "embedded-systems/"],
+    ["PCB engineering", "Circuits, layout and interfaces", "pcb-design/"]
   ];
   return '<div class="studio-hero-map"><div class="hero-map-heading"><span>CONNECTED ENGINEERING</span><b>Three disciplines, one product</b></div>' +
-    '<div class="hero-map-track">' + nodes.map(([iconName, title, detail, href], index) =>
-      '<a class="hero-map-node" href="' + href + '"><span class="hero-map-icon">' + ICON[iconName] + '</span>' +
-      '<small>0' + (index + 1) + ' / ENGINEERING</small><b>' + title + '</b><span>' + detail + '</span></a>' +
-      (index < nodes.length - 1 ? '<span class="hero-map-connector" aria-hidden="true">' + ICON.arr + '</span>' : '')
-    ).join("") + '</div><div class="hero-map-foot"><span class="hero-map-dot"></span>From initial requirements to a coordinated hardware solution</div></div>';
+    '<ol class="hero-map-track">' + nodes.map(([title, detail, href], index) =>
+      '<li><a class="hero-map-node" href="' + href + '"><small>0' + (index + 1) + '</small><b>' + title + '</b><span>' + detail + '</span></a></li>'
+    ).join("") + '</ol><p class="hero-map-foot">Integrated from initial requirements through engineering and verification</p></div>';
 }
-
-
 function renderPage(pagePath, title, description, body, schemas = [], current = "") {
   const depth = pagePath.split("/").filter(Boolean).length;
   const rel = "../".repeat(depth);
@@ -260,7 +253,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
   const header = [
     '<a class="skip" href="#main">Skip to content</a>',
     '<header class="hdr"><div class="wrap">',
-    '<a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo-dark.svg?v=' + V["assets/logo-dark.svg"] + '" alt="Linqore" width="122" height="32"></a>',
+    '<a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a>',
     '<button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>',
     '<nav class="nav" id="nav" aria-label="Main">',
     navLink(rel, "", "Home", "home", current),
@@ -460,9 +453,9 @@ function buildProducts() {
       '<article><span class="kick">System focus</span><h2>Core areas of the system</h2><ul>' + focus + '</ul></article>' +
       '<article><span class="kick">Engineering considerations</span><h2>What needs to be engineered carefully</h2><ul>' +
       considerations + '</ul></article></div>' +
-      (product.workflow && product.workflow.length ? '<div class="system-flow"><div class="sec-h"><span class="kick">OPERATING SEQUENCE</span><h2>How the system works</h2></div><div class="system-flow-track">' +
-      product.workflow.map((step, index) => '<article class="system-flow-step"><span class="system-flow-icon">' + (ICON[step.icon] || ICON.check) + '</span><small>STEP 0' + (index + 1) + '</small><h3>' + escapeHtml(step.title) + '</h3><p>' + escapeHtml(step.description) + '</p></article>' + (index < product.workflow.length - 1 ? '<span class="system-flow-link" aria-hidden="true">' + ICON.arr + '</span>' : '')).join('') +
-      '</div></div>' : '') + '</div></section>' +
+      (product.workflow && product.workflow.length ? '<div class="system-flow"><div class="sec-h"><span class="kick">OPERATING SEQUENCE</span><h2>How the system works</h2></div><ol class="system-flow-track">' +
+      product.workflow.map((step, index) => '<li class="system-flow-step"><small>STEP 0' + (index + 1) + '</small><h3>' + escapeHtml(step.title) + '</h3><p>' + escapeHtml(step.description) + '</p></li>').join('') +
+      '</ol></div>' : '') + '</div></section>' +
       '<section class="sec system-contact"><div class="wrap"><div class="system-contact-panel"><div><span class="kick">PRODUCT ENQUIRY</span>' +
       '<h2>Discuss this system or a related requirement.</h2><p>Technical scope, integration details and delivery expectations are reviewed against the actual project revision.</p></div>' +
       '<a class="btn btn-p" href="../../contact/?product=' + encodeURIComponent(product.slug) + '">Discuss this system ' + ICON.arr + '</a></div>' +
@@ -512,19 +505,16 @@ function homeProductsSection() {
 }
 function buildHome() {
   const steps = [
-    ["01", "Discover", "Define the product need, users, operating conditions and engineering constraints.", "layers"],
-    ["02", "Architect", "Plan the mechanical structure, electronics, interfaces and embedded behaviour.", "chip"],
-    ["03", "Develop", "Coordinate CAD, circuit design, PCB layout and firmware implementation.", "board"],
-    ["04", "Verify & hand over", "Review the agreed functions, check the design and prepare the engineering outputs.", "check"]
-  ].map(([number, title, description, iconName]) =>
-    '<article class="studio-step"><span class="studio-step-icon">' + ICON[iconName] + '</span>' +
-    '<small>STAGE ' + number + '</small><h3>' + title + '</h3><p>' + description + '</p></article>' +
-    (number !== "04" ? '<span class="studio-step-connector" aria-hidden="true">' + ICON.arr + '</span>' : '')
+    ["01", "Discover", "Define the product need, users, operating conditions and engineering constraints."],
+    ["02", "Architect", "Plan the mechanical structure, electronics, interfaces and embedded behaviour."],
+    ["03", "Develop", "Coordinate CAD, circuit design, PCB layout and firmware implementation."],
+    ["04", "Verify & hand over", "Review the agreed functions, check the design and prepare the engineering outputs."]
+  ].map(([number, title, description]) =>
+    '<article class="studio-step"><small>STAGE ' + number + '</small><h3>' + title + '</h3><p>' + description + '</p></article>'
   ).join("");
   const services = contentServices.map((service,index) => {
     const slug = ["product-design","embedded-systems","pcb-design"][index];
-    return '<a class="studio-service-card" href="' + slug + '/"><span class="studio-service-icon">' + ICON[SERVICES[index].icon] +
-      '</span><span class="studio-card-index">0' + (index + 1) + ' / ENGINEERING</span><h3>' + escapeHtml(service.t) +
+    return '<a class="studio-service-card" href="' + slug + '/"><span class="studio-card-index">0' + (index + 1) + ' / ENGINEERING</span><h3>' + escapeHtml(service.t) +
       '</h3><p>' + escapeHtml(service.d) + '</p><span class="studio-card-link">Explore capability ' + ICON.arr + '</span></a>';
   }).join("");
   const body = [
@@ -710,7 +700,7 @@ function build() {
 
   const required = [
     "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest",
-    "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/logo-dark.svg", "assets/brand-mark.svg",
+    "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
     "services/index.html", "products/index.html", "products/solar-fault-detection/index.html", "products/attendance-management/index.html", "products/health-monitoring/index.html", "work/index.html", "research/index.html", "about/index.html", "contact/index.html",
     "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
