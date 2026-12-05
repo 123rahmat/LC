@@ -373,3 +373,52 @@ p{color:var(--muted);text-wrap:pretty}
 .working-grid p{font-size:13px;line-height:1.7}
 @media(max-width:860px){.working-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.working-grid{grid-template-columns:1fr}.working-grid article{padding:20px}}
+
+
+/* Homepage hero: three connected engineering branches around the Linqore core */
+.cycle{position:relative;isolation:isolate;width:min(100%,490px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.cy-circuit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cy-board-ring{fill:none;stroke:rgba(36,91,145,.24);stroke-width:1.5;stroke-dasharray:3 8}
+.cy-trace{fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cy-trace-inner{stroke:var(--blue);stroke-width:1.2;opacity:.7}
+.cy-pad{fill:#ffffff;stroke:var(--blue);stroke-width:3}
+.cy-via{fill:none;stroke:var(--blue);stroke-width:1.4;opacity:.7}
+.cy-pin{fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;opacity:.55}
+.cy-hub{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:42%;aspect-ratio:1;border:2px solid var(--navy);border-radius:28px;background:#ffffff;box-shadow:0 0 0 9px rgba(36,91,145,.09),0 18px 45px rgba(11,29,51,.14)}
+.cy-logo svg{width:58px;height:58px}
+.cy-hub>b{color:var(--navy);font-size:14px;letter-spacing:.16em}
+.cy-hub>small{color:var(--blue);font:9px var(--mono);letter-spacing:.1em}
+.cy-st{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;width:42%;min-height:78px;padding:10px 11px;border:1.5px solid var(--blue);border-radius:13px;background:#ffffff;box-shadow:0 10px 26px rgba(11,29,51,.12);color:var(--navy);text-decoration:none;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.cy-st:hover{transform:translateY(-3px);border-color:var(--navy);background:var(--navy);box-shadow:0 14px 30px rgba(11,29,51,.2)}
+.cy-st.s1{top:0;left:50%;width:45%;transform:translateX(-50%)}
+.cy-st.s1:hover{transform:translate(-50%,-3px)}
+.cy-st.s2{left:0;bottom:2%}
+.cy-st.s3{right:0;bottom:2%}
+.cy-ic{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:9px;background:var(--navy);color:#ffffff}
+.cy-ic svg{width:19px;height:19px}
+.cy-tx{display:grid;gap:2px;min-width:0}
+.cy-tx small{color:var(--blue);font:10px var(--mono)}
+.cy-tx b{color:var(--navy);font-size:12px;line-height:1.2}
+.cy-tx em{color:var(--navy);font-size:10px;font-style:normal;line-height:1.25;opacity:.78}
+.cy-node-arrow{margin-left:auto;flex:none;color:var(--blue);font-size:16px}
+.cy-st:hover .cy-ic{background:var(--blue);color:#ffffff}
+.cy-st:hover .cy-tx small,.cy-st:hover .cy-node-arrow{color:#ffffff}
+.cy-st:hover .cy-tx b,.cy-st:hover .cy-tx em{color:#ffffff}
+@media(max-width:600px){
+  .cycle{width:min(100%,370px)}
+  .cy-hub{width:40%;border-radius:23px}
+  .cy-logo svg{width:44px;height:44px}
+  .cy-hub>b{font-size:12px}
+  .cy-hub>small{font-size:7px}
+  .cy-st{width:44%;min-height:73px;gap:6px;padding:8px;border-radius:11px}
+  .cy-st.s1{width:47%}
+  .cy-ic{width:29px;height:29px;border-radius:8px}
+  .cy-ic svg{width:16px;height:16px}
+  .cy-tx small{font-size:9px}
+  .cy-tx b{font-size:10px}
+  .cy-tx em{font-size:8px}
+  .cy-node-arrow{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cy-st,.cy-st:hover{transition:none;transform:none}
+}
