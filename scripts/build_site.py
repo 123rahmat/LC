@@ -6,10 +6,13 @@ Reads scripts/content.json and writes every page, sitemap.xml and robots.txt
 into the repository root. Shared look and behaviour live in assets/site.css
 and assets/site.js. Edit content in content.json or in this file, then rerun.
 """
-import hashlib, html, json, pathlib
+import hashlib, html, json, pathlib, shutil
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# Remove generated pages for services no longer offered, so stale URLs cannot remain published.
+for stale in ("web-development", "iot-solutions", "mobile-apps", "projects"):
+    shutil.rmtree(ROOT / stale, ignore_errors=True)
 A = json.loads((ROOT / "scripts" / "content.json").read_text())
 BASE = "https://123rahmat.github.io/NX/"
 C = A["contact"]
@@ -274,7 +277,7 @@ pages = []
 # ---------------------------------------------------------------- HOME
 H = A["hero"]
 pipe_icons = ["layers", "chip", "chip"]
-CYCLE = '''<figure class="cycle" aria-label="Our work cycle: product definition, electronics and PCB, embedded firmware, integration and validation">
+CYCLE = '''<figure class="cycle" aria-label="Product design, embedded systems solutions and PCB design">
 <svg class="cy-ring" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="cyg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><circle class="trk" cx="200" cy="200" r="130"/><circle class="flw" cx="200" cy="200" r="130"/><circle class="in" cx="200" cy="200" r="84"/></svg>
 <div class="cy-orbit" aria-hidden="true"><span></span></div>
 <div class="cy-hub"><span class="cy-logo">{LOGO}</span></div>
@@ -341,12 +344,12 @@ svc = phero("Services", "Product design and engineering services", A["services"]
 <div class="cards two">{"".join(f'<a class="card" href="../{s["slug"]}/" data-rv><div class="ico-b">{ICON[s["icon"]]}</div><h3>{e(s["nav"])}</h3><p>{e(s["intro"])}</p>{tags(s["tech"][:5])}<span class="more">Explore {e(lc(s["nav"]))} {ICON["arr"]}</span></a>' for s in SERVICES)}</div>
 </div></section>
 <section class="sec alt"><div class="wrap">
-<div class="sec-h" data-rv><span class="kick">Our process</span><h2>From model to monitored system</h2></div>
+<div class="sec-h" data-rv><span class="kick">Our process</span><h2>From product definition to working electronics</h2></div>
 <div class="process">{"".join(f'<div class="step" data-rv><div class="n">{ICON[pipe_icons[i]]}</div><h3>{e(p["t"])}</h3><p>{e(p["d"])}</p><span class="m">{e(p["m"].replace(chr(183), "·"))}</span></div>' for i, p in enumerate(A["pipeline"]))}</div>
 </div></section>
 {cta_band("../")}'''
-pages.append(page("services/", "Services: Web, Embedded, IoT and Mobile Apps | Linqore",
-    "Linqore services: web development, embedded firmware, IoT connectivity and cloud, mobile apps and dashboards, simulation, integration and support.",
+pages.append(page("services/", "Product Design, Embedded Systems and PCB Design | Linqore",
+    "Explore Linqore product design, embedded systems solutions and PCB design services.",
     svc, [crumbs_ld([("Home", ""), ("Services", "services/")])], "services"))
 
 # ---------------------------------------------------------------- SERVICE detail pages
