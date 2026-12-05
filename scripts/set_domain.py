@@ -29,7 +29,7 @@ def main():
 
     changed = []
     for f in ROOT.rglob("*"):
-        if f.is_dir() or ".git" in f.parts or f.suffix not in {".html", ".xml", ".txt", ".py", ".md"}:
+        if f.is_dir() or ".git" in f.parts or "public" in f.parts or f.suffix not in {".html", ".xml", ".txt", ".py", ".md"}:
             continue
         text = f.read_text()
         if old in text:
