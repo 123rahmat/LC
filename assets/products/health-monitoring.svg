@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+<title id="title">Health monitoring system visualisation</title><desc id="desc">Portable patient monitoring hub with blood pressure cuff, oxygen sensor clip, vital-sign display and communication antennas.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8fbfd"/><stop offset="1" stop-color="#eaf0f5"/></linearGradient>
+ <linearGradient id="case" x2="1" y2="1"><stop stop-color="#fdfefe"/><stop offset="1" stop-color="#aebdca"/></linearGradient>
+ <linearGradient id="side" x2="0" y2="1"><stop stop-color="#a1b2c1"/><stop offset="1" stop-color="#526a80"/></linearGradient>
+ <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#0f2943"/><stop offset="1" stop-color="#07182a"/></linearGradient>
+ <linearGradient id="cuff" x2="1" y2="1"><stop stop-color="#263b53"/><stop offset="1" stop-color="#0c1b2e"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="15"/></filter>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#14283d" flood-opacity=".18"/></filter>
+</defs>
+<rect width="960" height="640" fill="url(#bg)"/>
+<ellipse cx="500" cy="545" rx="340" ry="39" fill="#73879a" opacity=".17" filter="url(#shadow)"/>
+<g filter="url(#soft)">
+ <!-- portable monitoring hub -->
+ <path d="m335 239 270 48v207l-270-53Z" fill="#778b9e"/>
+ <path d="m335 239 74-43 270 46-74 45Z" fill="#dfe7ed" stroke="#a8b7c4" stroke-width="3"/>
+ <path d="m605 287 74-45v205l-74 47Z" fill="url(#side)"/>
+ <path d="m335 239 270 48v207l-270-53Z" fill="url(#case)" stroke="#9babb9" stroke-width="3"/>
+ <path d="m361 263 224 40v144l-224-44Z" fill="#dfe7ed" stroke="#9babb9" stroke-width="3"/>
+ <path d="m383 281 182 33v111l-182-36Z" fill="url(#screen)" stroke="#647b91" stroke-width="3"/>
+ <!-- vital trace -->
+ <path d="m399 350 26 5 13-19 16 44 18-62 15 44 17-17 16 3 17 22 20 4" fill="none" stroke="#61d2b0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="m401 379 151 28" stroke="#67a9d8" stroke-width="2" opacity=".55"/>
+ <g fill="#dbe9f3"><circle cx="407" cy="323" r="4"/><circle cx="421" cy="326" r="4"/><circle cx="435" cy="329" r="4"/></g>
+ <g fill="#55dca9"><circle cx="540" cy="338" r="5"/><circle cx="556" cy="341" r="5"/></g>
+ <!-- controls -->
+ <path d="m390 440 36 7v18l-36-7Z" fill="#243c54"/>
+ <path d="m439 449 36 7v18l-36-7Z" fill="#243c54"/>
+ <path d="m488 458 36 7v18l-36-7Z" fill="#243c54"/>
+ <circle cx="543" cy="472" r="7" fill="#3e8fbe"/>
+ <!-- GPS / GSM antennas -->
+ <path d="m625 246 0-99" stroke="#435c73" stroke-width="8" stroke-linecap="round"/>
+ <path d="m658 239 0-76" stroke="#435c73" stroke-width="7" stroke-linecap="round"/>
+ <path d="m625 151 0-9M658 166v-8" stroke="#eef5f9" stroke-width="4" stroke-linecap="round"/>
+ <!-- cuff and hose -->
+ <path d="m100 345 170-26 92 44-171 35Z" fill="url(#cuff)"/>
+ <path d="m100 345v78l91 52v-77Z" fill="#172b41"/>
+ <path d="m191 398 171-35v77l-171 35Z" fill="#30465c"/>
+ <path d="m121 366 140-21 42 19-140 25Z" fill="#506b85" opacity=".7"/>
+ <path d="m292 390c40 28 55 43 70 81 13 32 24 48 51 57" stroke="#344c62" stroke-width="9" fill="none" stroke-linecap="round"/>
+ <!-- pulse oximeter clip -->
+ <path d="m720 397 84 16 0 72-84-16Z" fill="#415a72"/>
+ <path d="m720 397 26-19 84 15-26 20Z" fill="#dfe6ec"/>
+ <path d="m746 378 0 76 84 15v-76Z" fill="#23384d"/>
+ <path d="m758 393 57 10v43l-57-10Z" fill="#d5e0e8"/>
+ <path d="m763 410 13 2 5-9 7 18 8-24 7 17 8 2" fill="none" stroke="#3794bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="m803 455 0 20" stroke="#263d53" stroke-width="7" stroke-linecap="round"/>
+ <!-- cable to sensor -->
+ <path d="m650 465c36 30 50 38 86 15" fill="none" stroke="#344a60" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g fill="none" stroke="#6da6cf" stroke-width="3" opacity=".55"><path d="M702 112q30 28 0 56M719 96q45 43 0 86"/></g>
+<circle cx="700" cy="137" r="5" fill="#3e8fc8" opacity=".8"/>
+</svg>
