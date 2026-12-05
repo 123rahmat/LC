@@ -32,9 +32,8 @@ Backup: if the Worker can't send (secrets missing, Gmail down), and on the githu
 3. business.google.com → create a **Business Profile** with the same name, phone and city as the site.
 
 ## 5. After every change
-```bash
-python3 scripts/build_site.py
-```
+The deployment build runs `python3 scripts/build_site.py` automatically before copying the generated pages into the public directory. Commit and push your source changes:
+
 ```bash
 git add -A && git commit -m "Update site" && git push
 ```
