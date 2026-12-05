@@ -146,7 +146,7 @@ SERVICES = [
           ("Can I get a dashboard without a mobile app?", "Yes. A web dashboard works on phones and computers without installing anything.")]},
 ]
 SVC_LINK = {"Websites and web platforms": "web-development", "Embedded firmware": "embedded-systems",
-            "Connectivity and cloud": "iot-solutions", "Dashboards and mobile apps": "mobile-apps",
+            "Connectivity and cloud": "iot-solutions", "Mobile apps and dashboards": "mobile-apps",
             "Simulation and testing": "embedded-systems", "Integration and support": "iot-solutions", "Product design and development": "product-design", "PCB design and electronics": "pcb-design", "IoT and connected systems": "iot-solutions", "Simulation and engineering validation": "embedded-systems", "Mechanical and enclosure design": "product-design", "Integration, prototyping and support": "product-design"}
 PROJ = {p["v"]: p for p in A["projects"]["items"]}
 
