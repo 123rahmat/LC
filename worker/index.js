@@ -5,7 +5,7 @@
 //   GMAIL_APP_PASSWORD  16-character App Password from myaccount.google.com/apppasswords
 import { connect } from 'cloudflare:sockets';
 
-const MAX = { name: 100, contact: 150, city: 80, service: 100, budget: 80, message: 5000 };
+const MAX = { name: 100, contact: 150, city: 80, service: 100, product: 140, budget: 80, message: 5000 };
 const JSON_HDR = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: JSON_HDR });
 
@@ -31,7 +31,7 @@ export default {
     const subject = 'New enquiry: ' + oneLine(f.name) + (f.service ? ' - ' + oneLine(f.service) : '');
     const text = [
       'Name: ' + f.name, 'Phone / email: ' + f.contact, 'City: ' + (f.city || '-'),
-      'Service: ' + (f.service || '-'), 'Budget: ' + (f.budget || '-'), '', 'Message:', f.message, '',
+      'Service: ' + (f.service || '-'), 'Product / system: ' + (f.product || '-'), 'Budget: ' + (f.budget || '-'), '', 'Message:', f.message, '',
       'Sent from the website contact form.'
     ].join('\n');
     const replyTo = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(f.contact) ? f.contact : '';
