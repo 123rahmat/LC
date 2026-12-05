@@ -167,6 +167,7 @@ function svgArt(kind) {
     "pcb-design": '<g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="48" y="28" width="224" height="184" rx="12"/><rect x="127" y="82" width="66" height="66" rx="7" class="a2"/><rect x="143" y="98" width="34" height="34" rx="3"/><path d="M127 94H98L82 78H68M127 112H105L91 126H68M127 136H105L91 150H68M193 94H222L238 78H252M193 112H215L229 126H252M193 136H215L229 150H252M160 82V63L145 48V42M160 148v18l15 15v16M143 82V68h-18M177 148v18h18" class="a2"/><circle cx="68" cy="78" r="5"/><circle cx="68" cy="126" r="5"/><circle cx="68" cy="150" r="5"/><circle cx="252" cy="78" r="5"/><circle cx="252" cy="126" r="5"/><circle cx="252" cy="150" r="5"/><circle cx="70" cy="50" r="4"/><circle cx="250" cy="190" r="4"/><circle cx="70" cy="190" r="4"/><circle cx="250" cy="50" r="4"/></g>',
     "embedded-systems": '<g stroke="currentColor" stroke-width="1.7"><rect x="100" y="55" width="120" height="120" rx="12"/><rect x="132" y="87" width="56" height="56" rx="5" class="a2"/><path d="M120 55V35M140 55V35M160 55V35M180 55V35M200 55V35M120 175v20M140 175v20M160 175v20M180 175v20M200 175v20M100 75H80M100 95H80M100 115H80M100 135H80M220 75h20M220 95h20M220 115h20M220 135h20" class="a2"/><circle cx="160" cy="115" r="7" class="a2f"/></g>',
     services: '<g stroke="currentColor" stroke-width="1.6"><rect x="20" y="30" width="120" height="80" rx="10"/><rect x="180" y="30" width="120" height="80" rx="10"/><rect x="100" y="140" width="120" height="80" rx="10" class="a2"/><path d="M80 110v30h40M240 110v30h-40" class="a2" stroke-dasharray="5 6"/></g>',
+    research: '<g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M82 34h106l42 42v130H82z"/><path d="M188 34v44h42M108 104h96M108 128h96M108 152h65" class="a2"/><circle cx="207" cy="176" r="27" class="a2"/><path d="m226 196 22 22" class="a2"/><path d="M108 79h48"/></g>',
     about: '<g stroke="currentColor" stroke-width="1.6"><circle cx="160" cy="120" r="80"/><circle cx="160" cy="120" r="50" class="a2"/><circle cx="160" cy="120" r="8" class="a2f"/><circle cx="240" cy="120" r="6" fill="currentColor"/><circle cx="104" cy="64" r="6" fill="currentColor"/><circle cx="110" cy="166" r="6" fill="currentColor"/></g>',
     contact: '<g stroke="currentColor" stroke-width="1.6"><rect x="40" y="60" width="240" height="140" rx="14"/><path d="m44 66 116 80 116-80" class="a2"/></g>',
     legal: '<g stroke="currentColor" stroke-width="1.6"><path d="M160 30 90 58v56c0 44 30 76 70 92 40-16 70-48 70-92V58z"/><path d="m130 118 22 22 40-44" class="a2" stroke-width="2.4"/></g>'
@@ -267,13 +268,13 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     navLink(rel, "research/", "Research", "research", current),
     navLink(rel, "about/", "About", "about", current),
     navLink(rel, "contact/", "Contact", "contact", current),
-    '<a class="btn cta" href="' + rel + 'contact/">Get a quote</a>',
+    '<a class="btn cta" href="' + rel + 'contact/">Discuss a project</a>',
     "</nav></div></header>"
   ].join("");
 
   const footer = [
     '<footer class="ftr"><div class="wrap"><div class="cols">',
-    '<div><a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a><p>Product design, embedded systems solutions and PCB design in Islamabad, Pakistan.</p></div>',
+    '<div><a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a><p>Product research, mechanical design, embedded systems, PCB development and post-handover support in Islamabad, Pakistan.</p></div>',
     '<div><h2 class="fh">Services</h2><ul>' + SERVICES.map((s) => '<li><a href="' + rel + s.slug + '/">' + escapeHtml(s.nav) + "</a></li>").join("") + "</ul></div>",
     '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'products/">Products &amp; systems</a></li><li><a href="' + rel + 'work/">PCB portfolio</a></li><li><a href="' + rel + 'research/">Research &amp; notes</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
     '<div><h2 class="fh">Contact</h2><ul><li><a href="tel:' + TEL + '">' + escapeHtml(PHONE) + '</a></li><li><a href="' + WA + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="' + rel + 'contact/">Send a request</a></li><li>' + escapeHtml(CONTACT.city) + "</li></ul></div>",
@@ -374,15 +375,16 @@ function buildServicesOverview() {
       escapeHtml(service.nav) + '</h3><p>' + escapeHtml(item.d) + '</p><a class="text-link" href="../' +
       service.slug + '/">View service details ' + ICON.arr + '</a></div></article>';
   }).join("");
+  const processIcons = [ICON.math,ICON.layers,ICON.chip,ICON.board,ICON["clipboard-check"],ICON["heart-pulse"]];
   const process = DATA.pipeline.map((step,index) =>
-    '<div class="step"><div class="n">' + [ICON.layers,ICON.chip,ICON.board][index] + '</div><small>STEP 0' +
+    '<div class="step"><div class="n">' + processIcons[index] + '</div><small>PHASE 0' +
     (index+1) + '</small><h3>' + escapeHtml(step.t) + '</h3><p>' + escapeHtml(step.d) +
     '</p><span class="m">' + escapeHtml(step.m) + '</span></div>'
   ).join("");
   const body = pageHero("Services","Engineering support for physical products",DATA.services.sub,
     [["Home",""],["Services","services/"]],"services") +
     '<section class="sec"><div class="wrap"><div class="sec-h"><span class="kick">Our services</span><h2>Choose the support your product needs.</h2>' +
-    '<p>Product design, embedded systems and PCB engineering work together across the development of practical electronic products.</p></div>' +
+    '<p>Start with research and feasibility, select the engineering discipline or combination your product needs, then agree the review, handover and any follow-up support separately.</p></div>' +
     '<div class="service-overview-grid">' + cards + '</div></div></section>' +
     '<section class="sec sec-soft" id="process"><div class="wrap"><div class="sec-h"><span class="kick">Our process</span><h2>A clear path from requirements to agreed handover.</h2></div>' +
     '<div class="process">' + process + '</div></div></section>' +
@@ -510,19 +512,23 @@ function buildHome() {
   const steps =
     '<div class="studio-phase-grid">' +
       '<article class="studio-phase"><small>PHASE 01</small><h3>Idea, research & feasibility</h3>' +
-      '<p>Start with the idea. We help clarify the problem, explore better product directions and assess whether the concept is practical before engineering begins.</p>' +
+      '<p>We start by understanding the problem, exploring suitable directions and checking the technical and practical constraints before design begins.</p>' +
       '<ul><li>Idea development and brainstorming</li><li>Product and market research</li><li>Technical feasibility and risk assessment</li><li>Component, material and solution research</li><li>Recommendations and a practical development brief</li></ul>' +
       '</article>' +
       '<article class="studio-phase studio-phase-engineering"><small>PHASE 02</small><h3>Engineering design & development</h3>' +
-      '<p>Choose the discipline you need. Each is a separate engineering service and can be commissioned independently or coordinated with the others.</p>' +
+      '<p>Choose the discipline your project needs. Each service can be commissioned on its own or coordinated with the others for an integrated product.</p>' +
       '<div class="studio-discipline-grid">' +
         '<section><b>01 / Mechanical design</b><h4>Mechanical CAD & SOLIDWORKS</h4><p>3D parts and assemblies, product structure, enclosures, dimensions and mechanical fit.</p></section>' +
         '<section><b>02 / Embedded systems</b><h4>Firmware & control</h4><p>Microcontrollers, firmware, sensor and actuator integration, control logic and communication.</p></section>' +
         '<section><b>03 / PCB & electronics</b><h4>Circuit & board design</h4><p>Circuit architecture, schematics, component selection, PCB layout, routing and fabrication files.</p></section>' +
       '</div></article>' +
       '<article class="studio-phase"><small>PHASE 03</small><h3>Review & handover</h3>' +
-      '<p>Check the completed scope against the agreed requirements, refine the work through feedback and provide a clear handover.</p>' +
-      '<ul><li>Design and functional review</li><li>Feedback and agreed revisions</li><li>Final design files and project outputs</li><li>Relevant firmware and documentation</li><li>Next-step guidance for prototyping or production</li></ul>' +
+      '<p>We review the completed work against the agreed requirements, resolve agreed feedback and organise the files and information for handover.</p>' +
+      '<ul><li>Design and functional review</li><li>Agreed feedback and revisions</li><li>Final design files and project outputs</li><li>Relevant firmware and documentation</li><li>Guidance for the next prototype or production step</li></ul>' +
+      '</article>' +
+      '<article class="studio-phase studio-phase-support"><small>PHASE 04</small><h3>Ongoing product support</h3>' +
+      '<p>After handover, we can continue helping your team understand and operate the product, and investigate problems that appear during use.</p>' +
+      '<ul><li>Product setup and operation guidance</li><li>Help understanding features, settings and workflows</li><li>Troubleshooting and fault investigation</li><li>Advice on corrective changes and improvements</li><li>Follow-up assistance under an agreed support scope</li></ul>' +
       '</article>' +
     '</div>';
   const services = contentServices.map((service,index) => {
@@ -537,7 +543,7 @@ function buildHome() {
     '</div>' + homeDisciplineMap() + '</div></section>',
     '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>ENGINEERING CAPABILITIES</span><b>Product development</b><i></i><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>PCB design</b></div></section>',
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One connected product.</h2><p>Bring together the design, electronics and embedded work that your product actually needs.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
-    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">IDEA TO PRODUCT DEVELOPMENT</span><h2>One connected process. From the first idea to a reviewed handover.</h2><p>We first help develop and evaluate the idea through research and feasibility work. Engineering then moves into three distinct disciplines—mechanical CAD, embedded systems, and PCB/electronics design—which can each be delivered separately or coordinated when the project needs an integrated product.</p></div><div class="studio-process-grid">'+steps+'</div><p class="studio-cycle-note">You can engage Linqore for the initial research and feasibility phase, for any one of the three engineering disciplines, or for a coordinated project from idea through to handover.</p></div></section>',
+    '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">PRODUCT DEVELOPMENT &amp; SUPPORT</span><h2>From the first idea to handover and ongoing support.</h2><p>We begin with research and feasibility, then move into three separate engineering disciplines: mechanical CAD, embedded systems, and PCB/electronics design. Each can be delivered independently or coordinated for an integrated product. Review and handover follow, with optional support available as the product is used.</p></div>'+steps+'<p class="studio-cycle-note">You can engage us for an initial feasibility review, one engineering discipline, or a coordinated development project. Post-handover operation guidance and troubleshooting can also be arranged under a separate, agreed support scope.</p></div></section>',
     homeProductsSection(),
     '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product idea or an engineering requirement?</h2><p>Share what you are developing, what already exists and what you need to achieve. We will help define a practical next step.</p><div class="cta-details"><span>Islamabad, Pakistan</span><a href="tel:'+TEL+'">'+escapeHtml(PHONE)+'</a><a href="'+WA+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
   ].join("\n");
@@ -546,29 +552,43 @@ function buildHome() {
     body, [ORG, {"@context":"https://schema.org","@type":"WebSite","name":"Linqore","url":BASE}], "home");
 }
 function buildResearch() {
-  const toc = DATA.research.notes.map((note,index) => '<a href="#'+escapeHtml(note.id)+'"><small>0'+(index+1)+'</small>'+escapeHtml(note.kind.charAt(0)+note.kind.slice(1).toLowerCase())+'</a>').join("");
-  const notes = DATA.research.notes.map((note,index) =>
-    '<article class="research-entry" id="'+escapeHtml(note.id)+'"><div class="research-entry-meta"><span>'+escapeHtml(note.kind)+'</span><span>NOTE 0'+(index+1)+'</span></div><h2>'+escapeHtml(note.title)+'</h2><p class="research-summary">'+escapeHtml(note.summary)+'</p><div class="research-body">'+
-    note.sections.map(section => '<section><h3>'+escapeHtml(section.heading)+'</h3><p>'+escapeHtml(section.copy)+'</p>'+
-      (section.points&&section.points.length?'<ul>'+section.points.map(p=>'<li>'+escapeHtml(p)+'</li>').join("")+'</ul>':'')+'</section>').join("")+
-    '</div></article>'
+  const toc = DATA.research.notes.map((note,index) =>
+    '<a href="#' + escapeHtml(note.id) + '"><small>0' + (index + 1) + '</small><span>' +
+    escapeHtml(note.kind.charAt(0) + note.kind.slice(1).toLowerCase()) + '</span></a>'
   ).join("");
-  const body = pageHero("Research and engineering notes","Technical thinking behind practical hardware.",DATA.research.intro,
-    [["Home",""],["Research","research/"]],"about")+
-    '<section class="sec research-intro"><div class="wrap research-intro-grid"><div><span class="kick">A growing technical library</span><h2>Engineering topics, explained with practical context.</h2></div><p>Practical notes on the decisions behind embedded systems, electronics and product development: what to consider, what to compare and how to review a design before committing to it.</p></div></section>'+
-    '<section class="sec sec-soft research-library"><div class="wrap"><div class="sec-h"><span class="kick">Technical notes</span><h2>Explore the subjects.</h2><p>Use these guides as a starting point for planning, review and further investigation.</p></div><nav class="research-toc" aria-label="Technical notes">'+toc+'</nav><div class="research-entry-list">'+notes+'</div></div></section>'+
-    ctaBand("Have a technical question or project brief?","Share the system you are developing and the engineering decisions you need to work through.","../");
-  renderPage("research/","Research and Technical Notes | Linqore",
-    "Engineering notes on microcontroller architecture, embedded firmware, PCB design and product development from Linqore.",
+  const notes = DATA.research.notes.map((note,index) =>
+    '<article class="research-entry" id="' + escapeHtml(note.id) + '" aria-labelledby="research-title-' + escapeHtml(note.id) + '" data-rv>' +
+      '<header class="research-entry-header">' +
+        '<div class="research-entry-meta"><span class="research-entry-index">TECHNICAL NOTE 0' + (index + 1) + '</span><span class="research-entry-kind">' + escapeHtml(note.kind) + '</span></div>' +
+        '<h2 id="research-title-' + escapeHtml(note.id) + '">' + escapeHtml(note.title) + '</h2>' +
+        '<p class="research-summary">' + escapeHtml(note.summary) + '</p>' +
+      '</header>' +
+      '<div class="research-body">' +
+        note.sections.map((section,sectionIndex) =>
+          '<section class="research-topic"><span class="research-topic-index">SECTION 0' + (sectionIndex + 1) + '</span><h3>' + escapeHtml(section.heading) + '</h3><p>' + escapeHtml(section.copy) + '</p>' +
+          (section.points && section.points.length ? '<ul>' + section.points.map(point => '<li>' + escapeHtml(point) + '</li>').join("") + '</ul>' : '') +
+          '</section>'
+        ).join("") +
+      '</div>' +
+    '</article>'
+  ).join("");
+  const body = pageHero("Research & engineering notes","Engineering decisions, explained in context.",DATA.research.intro,
+    [["Home",""],["Research","research/"]],"research") +
+    '<section class="sec research-intro"><div class="wrap research-intro-grid"><div><span class="kick">Why these notes exist</span><h2>Understand the choices behind a practical design.</h2></div><div class="research-intro-copy"><p>Good engineering depends on the decisions made before and during implementation. These notes explain selected topics across microcontrollers, firmware, electronics, PCB layout and mechanical design.</p><p>Use them as a starting point for discussion and review. A real project still needs checks against its own operating conditions, safety requirements, components and manufacturing constraints.</p></div></div></section>' +
+    '<section class="sec sec-soft research-library"><div class="wrap"><div class="sec-h"><span class="kick">Technical library</span><h2>Browse the engineering notes.</h2><p>Each note focuses on a practical decision, the factors to compare and the checks worth making before moving to the next stage.</p></div><nav class="research-toc" aria-label="Browse technical notes">' + toc + '</nav><div class="research-entry-list">' + notes + '</div></div></section>' +
+    ctaBand("Working through a design decision?","Share your schematic, CAD model, firmware challenge or product requirement. We can discuss the right scope for a review or development task.","../");
+  renderPage("research/","Engineering Research and Technical Notes | Linqore",
+    "Practical engineering notes on microcontrollers, embedded firmware, PCB design and mechanical product development.",
     body,[breadcrumbSchema([["Home",""],["Research","research/"]])],"research");
 }
+
 function buildAbout() {
   const story = DATA.about.story.split("\n").filter(Boolean).map((line) => "<p>" + escapeHtml(line) + "</p>").join("");
   const values = DATA.about.values.map((value, index) =>
     '<article class="value-card"><span>0' + (index + 1) + "</span><h3>" + escapeHtml(value.t) +
     "</h3><p>" + escapeHtml(value.d) + "</p></article>"
   ).join("");
-  const body = pageHero("About Linqore", "A practical, product-first engineering focus", DATA.about.intro,
+  const body = pageHero("About Linqore", "Engineering support shaped around the product", DATA.about.intro,
     [["Home", ""], ["About", "about/"]], "about") +
     '<section class="sec"><div class="wrap about-intro-grid"><div><span class="kick">Who we are</span><h2>Focused on the engineering behind useful products.</h2></div>' +
     '<div class="about-copy">' + story + "</div></div></section>" +
