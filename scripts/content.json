@@ -253,8 +253,8 @@
     "note": "These images show PCB layouts and 3D design visualisations. They do not by themselves represent electrical test results, field performance, fabrication approval or completed manufacturing.",
     "tools": [
       {
-        "title": "PCB layout and electronics",
-        "description": "EDA environments for schematic capture, component placement, routing and board documentation.",
+        "title": "PCB design and electronics",
+        "description": "EDA environments for schematic capture, component placement, routing, board layout and technical documentation.",
         "items": [
           "Altium Designer",
           "EasyEDA",
@@ -263,73 +263,17 @@
       },
       {
         "title": "Mechanical and product CAD",
-        "description": "Mechanical CAD for product form, enclosure concepts, board fit and component packaging.",
+        "description": "Mechanical CAD for product form, part modelling, assemblies, enclosure concepts and board-fit planning.",
         "items": [
-          "SOLIDWORKS",
-          "SOLIDWORKS CAD",
-          "Product design",
-          "Mechanical engineering"
+          "SOLIDWORKS"
         ]
       },
       {
-        "title": "Beginner platforms",
-        "description": "Quick to prototype, with C++ and ready-made libraries.",
+        "title": "Embedded and IoT hardware",
+        "description": "Microcontroller platforms represented by the development-board projects in this portfolio.",
         "items": [
-          "Arduino (AVR)",
-          "Raspberry Pi Pico (RP2040)"
-        ]
-      },
-      {
-        "title": "Intermediate platforms",
-        "description": "C firmware with vendor drivers: timers, ADC, I2C, SPI and USB.",
-        "items": [
-          "STM8",
-          "STM32 with STM32CubeIDE",
-          "ESP32 with ESP-IDF",
+          "ESP32",
           "PIC18F"
-        ]
-      },
-      {
-        "title": "Advanced platforms",
-        "description": "RTOS threads, devicetree configuration and low-power wireless.",
-        "items": [
-          "Nordic nRF52 and nRF53",
-          "nRF Connect SDK",
-          "Zephyr RTOS"
-        ]
-      },
-      {
-        "title": "Expert firmware",
-        "description": "Production-grade firmware and power-stage control.",
-        "items": [
-          "Register-level drivers",
-          "DMA",
-          "Bootloaders and firmware updates",
-          "Motor control",
-          "Power optimisation"
-        ]
-      },
-      {
-        "title": "Other controllers",
-        "description": "Further microcontroller families that suit different product needs.",
-        "items": [
-          "Microchip SAMD",
-          "TI MSP430 and C2000",
-          "NXP LPC and i.MX RT",
-          "Renesas RA",
-          "Silicon Labs EFR32",
-          "Infineon PSoC",
-          "Raspberry Pi RP2350"
-        ]
-      },
-      {
-        "title": "C and C++",
-        "description": "C for drivers, registers and tight timing. C++ for structured, reusable firmware.",
-        "items": [
-          "C",
-          "C++",
-          "MicroPython",
-          "Rust"
         ]
       }
     ],
@@ -339,7 +283,7 @@
         "number": "01",
         "category": "POWER ELECTRONICS · PCB DESIGN",
         "title": "Battery Charging & 12 V / 3 A Motor Control Board",
-        "summary": "A combined battery-charging and motor-control board, with a three-position battery-holder area and a separate electronics section for the power and control circuitry. The paired layout and 3D render show the board partitioning, component placement and physical arrangement.",
+        "summary": "A combined battery-charging and 12 V / 3 A motor-control board. The paired views show the three-position battery-holder area, power components, control section and overall board arrangement.",
         "focus": [
           "Battery-charging circuitry and holder arrangement",
           "12 V / 3 A motor-control section",
@@ -348,30 +292,38 @@
         "layout": "assets/portfolio/battery-board-2d.png",
         "render": "assets/portfolio/battery-board-3d.png",
         "layoutAlt": "2D PCB layout for the battery charging and 12 volt 3 amp motor control board, showing battery-holder outlines and the electronics section.",
-        "renderAlt": "3D visualisation of the battery charging and 12 volt 3 amp motor control PCB, with three battery holders and the control electronics."
+        "renderAlt": "3D visualisation of the battery charging and 12 volt 3 amp motor control PCB, with three battery holders and the control electronics.",
+        "layoutWidth": 3054,
+        "layoutHeight": 1623,
+        "renderWidth": 2114,
+        "renderHeight": 914
       },
       {
         "id": "esp32-development",
         "number": "02",
-        "category": "MICROCONTROLLER · DEVELOPMENT BOARD",
+        "category": "ESP32 · EMBEDDED / IoT HARDWARE",
         "title": "ESP32-Based Development Board",
-        "summary": "An ESP32-based development-board layout with an onboard antenna/module area, USB-C connection, tactile buttons and expansion headers. The 2D and 3D views show the controller placement and the board's user and expansion interfaces.",
+        "summary": "An ESP32-based development board for connected-device and IoT prototyping. The layout and 3D view show the ESP32 module and antenna area, USB-C interface, tactile controls and expansion headers.",
         "focus": [
           "ESP32 module and antenna area",
-          "USB-C connection and tactile controls",
+          "USB-C interface and tactile controls",
           "Expansion headers for external connections"
         ],
         "layout": "assets/portfolio/compact-controller-2d.png",
         "render": "assets/portfolio/compact-controller-3d.png",
         "layoutAlt": "2D PCB layout of an ESP32-based development board with antenna area, USB-C connection, buttons and expansion header.",
-        "renderAlt": "3D visualisation of the ESP32 development board, showing its antenna module, USB-C connector, buttons and header."
+        "renderAlt": "3D visualisation of the ESP32 development board, showing its antenna module, USB-C connector, buttons and header.",
+        "layoutWidth": 1938,
+        "layoutHeight": 1134,
+        "renderWidth": 4048,
+        "renderHeight": 2328
       },
       {
         "id": "pic18f-development",
         "number": "03",
         "category": "MICROCONTROLLER · DEVELOPMENT BOARD",
         "title": "PIC18F Development Board",
-        "summary": "A PIC18F development-board layout built around a central microcontroller with long side headers for I/O access. The board views also show the USB-C area, reset control, supporting components and routed connections.",
+        "summary": "A PIC18F development board arranged around a central microcontroller, with long side headers for I/O access. The 2D and 3D views show the USB-C connection, reset control, supporting components and board layout.",
         "focus": [
           "PIC18F microcontroller layout",
           "Side headers and I/O access",
@@ -380,7 +332,11 @@
         "layout": "assets/portfolio/expansion-board-2d.png",
         "render": "assets/portfolio/expansion-board-3d.png",
         "layoutAlt": "2D PCB layout of a PIC18F development board with central controller, side headers, USB-C and reset circuit.",
-        "renderAlt": "3D visualisation of the PIC18F development board with central controller footprint, long side headers, reset control and USB-C connector."
+        "renderAlt": "3D visualisation of the PIC18F development board with central controller footprint, long side headers, reset control and USB-C connector.",
+        "layoutWidth": 1083,
+        "layoutHeight": 1677,
+        "renderWidth": 2120,
+        "renderHeight": 2241
       }
     ]
   }

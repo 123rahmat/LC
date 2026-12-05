@@ -23,6 +23,11 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
 }[ch]));
 
 const read = (relativePath) => fs.readFileSync(path.join(ROOT, relativePath));
+function pngDimensions(file) {
+  const bytes = fs.readFileSync(file);
+  if (bytes.length < 24 || bytes.toString("ascii", 1, 4) !== "PNG") throw new Error("Portfolio image is not a valid PNG: " + file);
+  return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20), bytes: bytes.length };
+}
 const version = (relativePath) => crypto.createHash("sha256").update(read(relativePath)).digest("hex").slice(0, 10);
 const V = Object.fromEntries([
   "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
@@ -34,7 +39,7 @@ const CSP = [
   "script-src 'self'",
   "style-src 'self'",
   "font-src 'self'",
-  "img-src 'self' data:",
+  "img-src 'self' data: https://images.pexels.com",
   "connect-src 'self' https://formsubmit.co",
   "base-uri 'none'",
   "form-action 'none'",
@@ -286,24 +291,32 @@ function ctaBand(title, description, prefix = "") {
 
 
 function portfolioPreviewCards() {
-  return DATA.portfolio.projects.map((project) =>
+  return DATA.portfolio.projects.map((project, index) =>
     '<a class="portfolio-preview-card" href="work/#' + escapeHtml(project.id) + '">' +
-    '<div class="portfolio-preview-image"><img src="' + escapeHtml(project.render) + '" alt="' + escapeHtml(project.renderAlt) + '" loading="lazy" decoding="async"></div>' +
+    '<div class="portfolio-preview-image"><img src="' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + (index === 0 ? "eager" : "lazy") + '" decoding="async"></div>' +
     '<div class="portfolio-preview-copy"><span>' + escapeHtml(project.category) + '</span><h3>' + escapeHtml(project.title) + '</h3>' +
     '<p>' + escapeHtml(project.summary) + '</p><b>View project <span aria-hidden="true">→</span></b></div></a>'
   ).join("");
 }
 function portfolioProjectCards() {
-  return DATA.portfolio.projects.map((project) =>
-    '<article class="portfolio-project" id="' + escapeHtml(project.id) + '" data-rv>' +
-    '<div class="portfolio-project-copy"><span class="project-kicker">' + escapeHtml(project.number) + ' / ' + escapeHtml(project.category) + '</span>' +
-    '<h2>' + escapeHtml(project.title) + '</h2><p>' + escapeHtml(project.summary) + '</p>' +
-    '<ul class="project-focus">' + project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div>' +
-    '<div class="portfolio-project-media">' +
-    '<figure class="project-image layout-view"><a class="project-image-zoom" href="../' + escapeHtml(project.layout) + '" target="_blank" rel="noopener" aria-label="Open full-size 2D PCB layout for ' + escapeHtml(project.title) + '"><img src="../' + escapeHtml(project.layout) + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="lazy" decoding="async"></a><figcaption>2D PCB layout <span>Open full size ↗</span></figcaption></figure>' +
-    '<figure class="project-image render-view"><a class="project-image-zoom" href="../' + escapeHtml(project.render) + '" target="_blank" rel="noopener" aria-label="Open full-size 3D board visualisation for ' + escapeHtml(project.title) + '"><img src="../' + escapeHtml(project.render) + '" alt="' + escapeHtml(project.renderAlt) + '" loading="lazy" decoding="async"></a><figcaption>3D board visualisation <span>Open full size ↗</span></figcaption></figure>' +
-    '</div></article>'
-  ).join("");
+  return DATA.portfolio.projects.map((project, index) => {
+    const loading = index < 2 ? "eager" : "lazy";
+    const layoutShape = project.layoutHeight / project.layoutWidth > 1.12 ? "is-portrait" : "is-landscape";
+    const renderShape = project.renderHeight / project.renderWidth > 1.12 ? "is-portrait" : "is-landscape";
+    const priority = index === 1 ? ' fetchpriority="high"' : "";
+    return '<article class="portfolio-project" id="' + escapeHtml(project.id) + '" data-rv>' +
+      '<div class="portfolio-project-copy"><span class="project-kicker">' + escapeHtml(project.number) + ' / ' + escapeHtml(project.category) + '</span>' +
+      '<h2>' + escapeHtml(project.title) + '</h2><p>' + escapeHtml(project.summary) + '</p>' +
+      '<ul class="project-focus">' + project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div>' +
+      '<div class="portfolio-project-media">' +
+      '<figure class="project-image layout-view ' + layoutShape + '"><a class="project-image-zoom" href="../' + escapeHtml(project.layout) + '" target="_blank" rel="noopener noreferrer" aria-label="Open original full-resolution 2D PCB layout for ' + escapeHtml(project.title) + '">' +
+      '<img src="../' + escapeHtml(project.layout) + '" width="' + project.layoutWidth + '" height="' + project.layoutHeight + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="' + loading + '" decoding="async"></a>' +
+      '<figcaption><span>2D PCB layout</span><span class="project-image-link-label">Open original ↗</span></figcaption></figure>' +
+      '<figure class="project-image render-view ' + renderShape + '"><a class="project-image-zoom" href="../' + escapeHtml(project.render) + '" target="_blank" rel="noopener noreferrer" aria-label="Open original full-resolution 3D board visualisation for ' + escapeHtml(project.title) + '">' +
+      '<img src="../' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + loading + '" decoding="async"' + priority + '></a>' +
+      '<figcaption><span>3D board visualisation</span><span class="project-image-link-label">Open original ↗</span></figcaption></figure>' +
+      '</div></article>';
+  }).join("");
 }
 function buildPortfolio() {
   const projects = portfolioProjectCards();
@@ -376,7 +389,7 @@ function buildHome() {
     '<div class="btns"><a class="btn btn-p" href="contact/">Discuss your project ' + ICON.arr +
     '</a><a class="btn btn-g" href="#services">Explore our capabilities</a></div>',
     '<ul class="checks"><li>' + ICON.check + 'Product-focused engineering support</li><li>' + ICON.check + 'Hardware and firmware considered together</li><li>' + ICON.check + 'Clear scope and practical deliverables</li><li>' + ICON.check + 'Remote discussions and design reviews</li></ul>',
-    '<ul class="stack" aria-label="Platforms and design tools"><li>ESP32</li><li>STM32</li><li>C / C++</li><li>KiCad</li><li>EasyEDA</li><li>Altium Designer</li><li>SOLIDWORKS</li><li>Gerber · BOM</li></ul>',
+    '<ul class="stack" aria-label="Platforms and design tools"><li>ESP32</li><li>PIC18F</li><li>IoT hardware</li><li>KiCad</li><li>EasyEDA</li><li>Altium Designer</li><li>SOLIDWORKS</li><li>PCB layout</li></ul>',
     '</div><div class="hero-visual">' + cycle + '</div></div></section>',
     '<section class="intro-band"><div class="wrap"><div class="intro-grid">',
     '<div><span class="number">01</span><b>Understand</b><p>Define the product, its purpose and constraints.</p></div>',
@@ -385,6 +398,19 @@ function buildHome() {
     '</div></div></section>',
     '<section class="sec services-section" id="services"><div class="wrap"><div class="sec-h"><span class="kick">Core capabilities</span><h2>Three disciplines. One connected product.</h2><p>Bring the right engineering disciplines together around the needs of your product.</p></div>',
     '<div class="bento">' + cards + '</div></div></section>',
+    '<section class="sec engineering-editorial"><div class="wrap engineering-editorial-grid"><div class="engineering-editorial-copy">' +
+    '<span class="kick">Engineering in context</span><h2>One product. Connected engineering decisions.</h2>' +
+    '<p>Mechanical fit, electronic architecture and embedded behaviour shape the same product. A considered workflow keeps interfaces, clearances, components and board layout aligned from the start.</p>' +
+    '<div class="editorial-points"><div><b>Product form</b><span>CAD, enclosure concepts and component packaging.</span></div>' +
+    '<div><b>Electronics detail</b><span>PCB layout, interfaces and component placement.</span></div>' +
+    '<div><b>Device behaviour</b><span>Microcontroller logic and connected hardware.</span></div></div>' +
+    '<a class="text-link" href="services/">Explore the engineering services →</a></div>' +
+    '<div class="engineering-editorial-visuals"><figure class="editorial-photo editorial-photo-cad">' +
+    '<img src="https://images.pexels.com/photos/19895882/pexels-photo-19895882.jpeg?cs=srgb&amp;dl=pexels-thisisengineering-19895882.jpg&amp;fm=jpg" width="8192" height="5464" alt="Illustrative photograph of an engineer working with CAD software on dual monitors" loading="lazy" decoding="async">' +
+    '<figcaption><span>Product design process</span><a href="https://www.pexels.com/photo/engineer-working-in-office-19895882/" target="_blank" rel="noopener noreferrer">ThisIsEngineering / Pexels</a></figcaption></figure>' +
+    '<figure class="editorial-photo editorial-photo-pcb"><img src="https://images.pexels.com/photos/40342987/pexels-photo-40342987.jpeg?cs=srgb&amp;dl=pexels-iohichu-40342987.jpg&amp;fm=jpg" width="7728" height="4344" alt="Illustrative macro photograph of PCB components and circuit details" loading="lazy" decoding="async">' +
+    '<figcaption><span>Electronics detail</span><a href="https://www.pexels.com/photo/close-up-of-electronics-circuit-board-components-40342987/" target="_blank" rel="noopener noreferrer">Ivan Chumak / Pexels</a></figcaption></figure>' +
+    '<p class="editorial-disclaimer">Editorial reference photography. Linqore project work is shown separately in the portfolio.</p></div></div></section>',
     '<section class="sec portfolio-preview-section"><div class="wrap"><div class="sec-h"><span class="kick">Selected engineering work</span><h2>PCB layouts and board visualisation.</h2><p>Explore battery-oriented hardware, an IoT-focused controller layout and a microcontroller expansion board.</p></div><div class="portfolio-preview-grid">' + portfolioPreviewCards() + '</div><div class="portfolio-preview-link"><a class="text-link" href="work/">View the engineering portfolio ' + ICON.arr + '</a></div></div></section>',
     '<section class="sec sec-soft workflow-section"><div class="wrap workflow-grid"><div class="workflow-copy"><span class="kick">How we approach a project</span>',
     '<h2>Clear engineering, from the first discussion.</h2>',
@@ -620,13 +646,31 @@ function build() {
     "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
     "services/index.html", "work/index.html", "about/index.html", "contact/index.html",
-    "assets/portfolio/battery-board-2d.webp", "assets/portfolio/battery-board-3d.webp",
-    "assets/portfolio/compact-controller-2d.webp", "assets/portfolio/compact-controller-3d.webp",
-    "assets/portfolio/expansion-board-2d.webp", "assets/portfolio/expansion-board-3d.webp",
+    "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
+    "assets/portfolio/compact-controller-2d.png", "assets/portfolio/compact-controller-3d.png",
+    "assets/portfolio/expansion-board-2d.png", "assets/portfolio/expansion-board-3d.png",
     "privacy/index.html", "terms/index.html"
   ];
   for (const file of required) {
     if (!fs.existsSync(path.join(OUT, file))) throw new Error("Missing generated output: " + file);
+  }
+  const expectedProjectIds = ["battery-motor-control", "esp32-development", "pic18f-development"];
+  const actualProjectIds = DATA.portfolio.projects.map((project) => project.id);
+  if (JSON.stringify(actualProjectIds) !== JSON.stringify(expectedProjectIds)) throw new Error("Portfolio project order or IDs are incorrect.");
+  const homeHtml = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
+  const workHtml = fs.readFileSync(path.join(OUT, "work", "index.html"), "utf8");
+  for (const project of DATA.portfolio.projects) {
+    for (const view of ["layout", "render"]) {
+      const asset = project[view];
+      if (!asset || !asset.startsWith("assets/portfolio/") || !asset.endsWith(".png")) throw new Error("Invalid original image path: " + asset);
+      const sourcePath = path.join(ROOT, asset), outputPath = path.join(OUT, asset);
+      if (!fs.existsSync(sourcePath) || !fs.existsSync(outputPath)) throw new Error("Missing portfolio image: " + asset);
+      const dimensions = pngDimensions(sourcePath);
+      if (dimensions.width < 800 || dimensions.height < 800 || dimensions.bytes < 50000) throw new Error("Portfolio image resolution is too small: " + asset);
+      if (project[view + "Width"] !== dimensions.width || project[view + "Height"] !== dimensions.height) throw new Error("Incorrect declared image dimensions: " + asset);
+      if (!workHtml.includes('src="../' + asset + '"')) throw new Error("Portfolio page does not use source PNG: " + asset);
+      if (view === "render" && !homeHtml.includes('src="' + asset + '"')) throw new Error("Homepage preview does not use source 3D PNG: " + asset);
+    }
   }
 
   const secretPattern = /BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{30,}|github_pat_|AKIA[0-9A-Z]{16}|sk_live_/;

@@ -10,7 +10,7 @@ A focused engineering-company website for physical products.
 
 The website is not presented as a general IT or software agency. It does not advertise web development, mobile apps, cloud dashboards or unrelated software services.
 
-Live: https://123rahmat.github.io/LC/ (GitHub Pages). Cloudflare Worker: `nx`.
+Production deployment: Cloudflare Worker `nx` (see [DEPLOYMENT.md](DEPLOYMENT.md)). GitHub Pages is a separate preview deployment.
 
 ## One source of truth
 
@@ -23,7 +23,7 @@ Live: https://123rahmat.github.io/LC/ (GitHub Pages). Cloudflare Worker: `nx`.
 | `worker/index.js` | Cloudflare contact-form endpoint |
 | `wrangler.jsonc` | Cloudflare Worker and static-assets configuration |
 
-The JavaScript builder creates the complete publishable website in the ignored `public/` directory, including shared assets and fonts. Generated HTML is not maintained as a second copy in the repository root.
+The JavaScript builder creates the complete publishable website in the ignored `public/` directory, including shared assets and fonts. Generated HTML is not maintained as a second copy in the repository root. Root-level legacy builders and stylesheets have been removed so there is one active source path.
 
 ## Build with Node.js
 
@@ -38,7 +38,7 @@ The output is written to `public/`. The same Node.js build is used for both host
 - **GitHub Pages:** `.github/workflows/pages.yml` runs `node scripts/build-site.js`, checks the generated pages and security policy, then publishes `public/`.
 - **Cloudflare:** `wrangler.jsonc` runs the same JavaScript builder; the Worker serves the generated `public/` assets.
 
-The website uses semantic HTML, one shared responsive CSS file, one shared JavaScript file and consistent deep-navy branding. No framework or front-end dependency installation is required.
+The website uses semantic HTML, one shared responsive CSS file, one shared JavaScript file and consistent deep-navy branding. The three real PCB projects use original high-resolution PNG exports, with build-time checks for image dimensions and page references. Supporting editorial photographs are clearly labelled and credited to Pexels photographers; they are not presented as Linqore project work. No framework or front-end dependency installation is required.
 
 ## Contact form
 

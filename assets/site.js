@@ -28,6 +28,7 @@
   ready(function () {
     nav();
     reveal();
+    portfolioImages();
     form();
     var y = doc.getElementById('yr');
     if (y) y.textContent = String(new Date().getFullYear());
@@ -96,6 +97,24 @@
       el.classList.add('rv');
       el.style.transitionDelay = (i % 3) * 80 + 'ms';
       io.observe(el);
+    });
+  }
+
+  /* ---------- Portfolio and editorial image fallback ---------- */
+  function portfolioImages() {
+    doc.querySelectorAll('.portfolio-preview-image img, .project-image-zoom img, .editorial-photo img').forEach(function (img) {
+      function showFallback() {
+        var frame = img.closest('.portfolio-preview-image, .project-image-zoom, .editorial-photo');
+        if (!frame || frame.querySelector('.image-fallback')) return;
+        frame.classList.add('image-failed');
+        var fallback = doc.createElement('span');
+        fallback.className = 'image-fallback';
+        fallback.setAttribute('role', 'status');
+        fallback.textContent = 'Image unavailable. Please try again or open the source image.';
+        frame.appendChild(fallback);
+      }
+      img.addEventListener('error', showFallback, { once: true });
+      if (img.complete && img.naturalWidth === 0) showFallback();
     });
   }
 
