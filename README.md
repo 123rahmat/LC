@@ -38,7 +38,7 @@ The output is written to `public/`. The same Node.js build is used for both host
 - **GitHub Pages:** `.github/workflows/pages.yml` runs `node scripts/build-site.js`, checks the generated pages and security policy, then publishes `public/`.
 - **Cloudflare:** `wrangler.jsonc` runs the same JavaScript builder; the Worker serves the generated `public/` assets.
 
-The website uses semantic HTML, one shared responsive CSS file, one shared JavaScript file and consistent deep-navy branding. The three real PCB projects use original high-resolution PNG exports, with build-time checks for image dimensions and page references. Supporting editorial photographs are clearly labelled and credited to Pexels photographers; they are not presented as Linqore project work. No framework or front-end dependency installation is required.
+The website uses semantic HTML, one shared responsive CSS file, one shared JavaScript file and consistent deep-navy branding. The three real PCB projects use original high-resolution PNG exports, with build-time checks for image dimensions and page references. Supporting editorial photographs are used only as contextual service imagery; they are not presented as Linqore project work. The portfolio distinguishes the original board layouts from their 3D visualisations. No framework or front-end dependency installation is required.
 
 ## Contact form
 
