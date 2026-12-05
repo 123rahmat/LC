@@ -186,9 +186,9 @@ const ORG = {
   "name": "Linqore",
   "url": BASE,
   "image": BASE + "og-image.png",
-  "logo": BASE + "og-image.png",
+  "logo": BASE + "assets/logo.svg",
   "telephone": PHONE,
-  "description": "Physical product design, embedded systems solutions and PCB design in Pakistan.",
+  "description": "Product research and feasibility, mechanical product design, embedded systems and PCB engineering in Pakistan.",
   "address": { "@type": "PostalAddress", "addressLocality": CONTACT.city, "addressCountry": "PK" },
   "areaServed": { "@type": "Country", "name": "Pakistan" },
   "currenciesAccepted": "PKR",
@@ -669,7 +669,7 @@ function build404() {
 function buildMetadata() {
   const manifest = {
     name: "Linqore", short_name: "Linqore",
-    description: "Product design, embedded systems solutions and PCB design.",
+    description: "Product research, mechanical design, embedded systems, PCB development and optional post-handover support.",
     start_url: "./", scope: "./", display: "standalone",
     background_color: "#ffffff", theme_color: "#0b1d33",
     icons: [
