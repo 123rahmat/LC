@@ -289,8 +289,7 @@ STAGES = "".join(
     f'<div class="cy-st s{i+1}"><span class="cy-ic">{ICON[pipe_icons[i]]}</span><span class="cy-tx"><small>0{i+1}</small><b>{e(p["t"])}</b><em>{e(p["m"].replace(chr(183), "·").split(" · ")[0])}</em></span></div>'
     for i, p in enumerate(A["pipeline"]))
 CYCLE = CYCLE.replace("{LOGO}", LOGO).replace("{STAGES}", STAGES)
-TECH = ["Product design", "Requirements", "3D CAD", "Enclosure design", "ESP32", "STM32", "C / C++", "KiCad", "Schematic capture", "PCB layout", "Gerber", "BOM", "UART", "SPI", "I2C", "Prototype testing",
-        "RS-485", "CAN", "MATLAB/Simulink", "Proteus", "Python", "PyTorch", "Android", "iOS", "REST APIs", "TLS"]
+TECH = ["Product design", "Requirements", "3D CAD", "Enclosure design", "ESP32", "STM32", "C / C++", "KiCad", "Schematic capture", "PCB layout", "Gerber", "BOM", "UART", "SPI", "I2C", "Prototype testing"]
 MARQ = '<section class="marq" aria-label="Technologies we work with"><div class="marq-wrap"><div class="marq-in">' + \
     "".join(f"<span>{e(t)}</span>" for t in TECH) + "".join(f'<span aria-hidden="true">{e(t)}</span>' for t in TECH) + "</div></div></section>"
 
@@ -303,10 +302,7 @@ BV = {
  "sim": '<svg viewBox="0 0 220 150" aria-hidden="true"><path d="M20 120V24M20 120h184" class="bv-line"/><path d="M24 96c20-50 36-50 56 0s36 50 56 0 36-50 56 0" class="bv-draw"/><circle cx="80" cy="96" r="5" class="bv-acc"/><circle cx="136" cy="96" r="5" class="bv-acc"/></svg>',
  "int": '<svg viewBox="0 0 320 150" aria-hidden="true">' + "".join(f'<path d="M160 75L{x} {y}" class="bv-dash"/><rect x="{x-22}" y="{y-14}" width="44" height="28" rx="8" class="bv-frame"/>' for x, y in [(50, 34), (50, 116), (270, 34), (270, 116)]) + '<circle cx="160" cy="75" r="22" class="bv-acc"/><circle cx="160" cy="75" r="8" class="bv-hole"/></svg>',
 }
-BENTO_KEYS = [("Product design and development", "sim", "b-product"), ("PCB design and electronics", "fw", "b-pcb"),
-              ("Embedded firmware", "fw", "b-fw"), ("IoT and connected systems", "con", "b-con"),
-              ("Simulation and engineering validation", "sim", "b-sim"), ("Mobile apps and dashboards", "dash", "b-dash"),
-              ("Mechanical and enclosure design", "int", "b-mechanical"), ("Integration, prototyping and support", "int", "b-int")]
+BENTO_KEYS = [("Product design and development", "sim", "b-product"), ("Embedded systems solutions", "fw", "b-fw"), ("PCB design and electronics", "fw", "b-pcb")]
 _SV = {s["t"]: s for s in A["services"]["items"]}
 BENTO = "".join(
     f'<a class="tile spot {cls}" href="{SVC_LINK[t]}/" data-rv><div class="tv">{BV[k].replace(" style-delay=", " data-d=")}</div>'
