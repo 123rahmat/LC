@@ -21,19 +21,19 @@
     {
       "t": "Understand and design",
       "d": "Clarify requirements, define the product concept and plan how its mechanical and electronic parts fit together.",
-      "m": "Requirements · Product concept · CAD",
+      "m": "Requirements · Product concept · SOLIDWORKS CAD",
       "wave": true
     },
     {
       "t": "Develop the electronics",
       "d": "Define the embedded behaviour, select suitable components and develop the microcontroller firmware.",
-      "m": "ESP32 · STM32 · C / C++",
+      "m": "ESP32 · STM32 · C / C++ · IoT",
       "wave": false
     },
     {
       "t": "Design and validate the PCB",
       "d": "Create the schematic and board layout, check the design and prepare the agreed files for prototyping.",
-      "m": "Schematics · KiCad · PCB layout",
+      "m": "Schematics · KiCad · Altium · PCB layout",
       "wave": false
     }
   ],
@@ -43,22 +43,28 @@
     "items": [
       {
         "t": "Product design and development",
-        "d": "Shape an idea into a practical product through requirements, feasibility, concept development, CAD and prototype planning.",
+        "d": "Shape an idea into a practical product through requirements, feasibility, concept development, SOLIDWORKS CAD and prototype planning.",
         "tags": [
+          "Product design",
           "Product concept",
           "Requirements",
-          "3D CAD",
+          "SOLIDWORKS CAD",
+          "Mechanical engineering",
           "Enclosure design",
-          "Prototype planning"
+          "Prototype planning",
+          "Design for manufacture (DFM)"
         ]
       },
       {
         "t": "Embedded systems solutions",
         "d": "Develop the firmware and device logic that connect microcontrollers, sensors, actuators and electronic systems.",
         "tags": [
+          "Embedded systems",
+          "Firmware development",
           "ESP32",
           "STM32",
           "C / C++",
+          "IoT devices",
           "Sensors and actuators",
           "Device control"
         ]
@@ -67,8 +73,12 @@
         "t": "PCB design and electronics",
         "d": "Create circuit schematics and board layouts, with component selection, design checks and fabrication-ready documentation.",
         "tags": [
+          "PCB design",
+          "Electronics engineering",
+          "Circuit design",
           "Schematic design",
           "KiCad",
+          "Altium Designer",
           "PCB layout",
           "Gerber and BOM",
           "ERC / DRC"
@@ -255,7 +265,10 @@
         "title": "Mechanical and product CAD",
         "description": "Mechanical CAD for product form, enclosure concepts, board fit and component packaging.",
         "items": [
-          "SOLIDWORKS"
+          "SOLIDWORKS",
+          "SOLIDWORKS CAD",
+          "Product design",
+          "Mechanical engineering"
         ]
       },
       {
