@@ -2,17 +2,17 @@
 
     python3 scripts/build_site.py
 
-Reads scripts/content.json and writes every page, sitemap.xml and robots.txt
-into the repository root. Shared look and behaviour live in assets/site.css
-and assets/site.js. Edit content in content.json or in this file, then rerun.
+Reads scripts/content.json and writes the complete site into public/.
+Shared styling and behaviour live in assets/site.css and assets/site.js.
+Edit content in content.json or this file, then rebuild.
 """
 import hashlib, html, json, pathlib, shutil
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# Remove generated pages for services no longer offered, so stale URLs cannot remain published.
-for stale in ("web-development", "iot-solutions", "mobile-apps", "projects"):
-    shutil.rmtree(ROOT / stale, ignore_errors=True)
+OUT = ROOT / "public"
+shutil.rmtree(OUT, ignore_errors=True)
+OUT.mkdir(parents=True, exist_ok=True)
 A = json.loads((ROOT / "scripts" / "content.json").read_text())
 BASE = "https://123rahmat.github.io/NX/"
 C = A["contact"]
@@ -23,9 +23,6 @@ WA = "https://wa.me/" + C["wa"] + "?text=" + quote("Hi Linqore, I'd like to disc
 e = html.escape
 
 
-def lc(t):
-    """Lower-case a label for use mid-sentence, keeping acronyms such as IoT."""
-    return " ".join(w if any(ch.isupper() for ch in w[1:]) else w.lower() for w in t.split())
 
 # Content hashes for cache-busting: a changed file gets a new URL, so browsers and CDNs never serve a stale copy.
 def _v(path):
@@ -44,28 +41,14 @@ def I(paths, extra=""):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{extra}>{paths}</svg>')
 
 ICON = {
-    "web": I('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 21h10M12 18v3"/>'),
     "board": I('<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><circle cx="12" cy="12" r="1"/>'),
     "chip": I('<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>'),
-    "cloud": I('<path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.5 18z"/><path d="M12 12v6M9.5 14.5 12 12l2.5 2.5"/>'),
-    "phone": I('<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/>'),
-    "sim": I('<path d="M3 17l4-5 4 3 5-7 5 6"/><path d="M3 21h18"/>'),
-    "tool": I('<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 0-5-5z"/><path d="m10 18-4 4-4-4 4-4"/>'),
     "check": I('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
     "arr": I('<path d="M5 12h14M13 6l6 6-6 6"/>', ' class="arr"'),
     "down": I('<path d="m6 9 6 6 6-6"/>'),
-    "mail": I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/>'),
     "call": I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
     "pin": I('<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
-    "shield": I('<path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>'),
     "layers": I('<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>'),
-    "doc": I('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'),
-    "wave": I('<path d="M2 12h3l3-7 4 14 3-9 2 2h5"/>'),
-    "wifi": I('<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>'),
-    "bt": I('<path d="m7 7 10 10-5 4V3l5 4L7 17"/>'),
-    "cable": I('<path d="M5 3v6a3 3 0 0 0 3 3h8a3 3 0 0 1 3 3v6"/><path d="M3 3h4M17 21h4"/>'),
-    "db": I('<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>'),
-    "signal": I('<path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/>'),
 }
 WAICON = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.7 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>')
 LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(0.00 0.00) scale(1.0000)"><rect width="64" height="64" rx="16" fill="#1D5FD6"/><g transform="translate(8 8) scale(.75)"><rect x="20.5" y="20.5" width="23" height="23" rx="6.5" fill="none" stroke="#FFFFFF" stroke-width="5.5" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5" fill="#FFFFFF"/><path d="M32 14V8.6" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" transform="rotate(0 32 32)"/><circle cx="32" cy="6.4" r="4" fill="#22D3EE" transform="rotate(0 32 32)"/><path d="M32 14V8.6" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" transform="rotate(90 32 32)"/><circle cx="32" cy="6.4" r="4" fill="#22D3EE" transform="rotate(90 32 32)"/><path d="M32 14V8.6" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" transform="rotate(180 32 32)"/><circle cx="32" cy="6.4" r="4" fill="#22D3EE" transform="rotate(180 32 32)"/><path d="M32 14V8.6" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" transform="rotate(270 32 32)"/><circle cx="32" cy="6.4" r="4" fill="#22D3EE" transform="rotate(270 32 32)"/></g></g></svg>'
@@ -163,7 +146,7 @@ def page(path, title, desc, body, schemas=(), cur=""):
 <div><h2 class="fh">Company</h2><ul><li><a href="{rel}about/">About us</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}privacy/">Privacy policy</a></li><li><a href="{rel}terms/">Terms of use</a></li></ul></div>
 <div><h2 class="fh">Contact</h2><ul><li><a href="tel:{TEL}">{e(PHONE)}</a></li><li><a href="{WA}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="{rel}contact/">Send a request</a></li><li>{e(C["city"])}</li></ul></div>
 </div>
-<div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span>Engineering &amp; software &middot; {e(C["city"])}</span></div>
+<div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span>Physical product engineering &middot; {e(C["city"])}</span></div>
 </div></footer>
 <a class="wa-fab" href="{WA}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">{WAICON}<span>WhatsApp</span></a>'''
     doc = f'''<!doctype html>
@@ -188,7 +171,7 @@ def page(path, title, desc, body, schemas=(), cur=""):
 <link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png?v={V['assets/apple-touch-icon.png']}">
 <link rel="preload" href="{rel}fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}assets/site.css?v={V['assets/site.css']}">
-<script src="{rel}assets/site.js?v={V['assets/site.js']}"></script>
+<script src="{rel}assets/site.js?v={V['assets/site.js']}" defer></script>
 {"".join(ld(s) for s in schemas)}
 </head>
 <body>
@@ -200,7 +183,7 @@ def page(path, title, desc, body, schemas=(), cur=""):
 </body>
 </html>
 '''
-    out = ROOT / path / "index.html" if path else ROOT / "index.html"
+    out = OUT / path / "index.html" if path else OUT / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
     return path
@@ -244,27 +227,21 @@ STAGES = "".join(
     f'<div class="cy-st s{i+1}"><span class="cy-ic">{ICON[pipe_icons[i]]}</span><span class="cy-tx"><small>0{i+1}</small><b>{e(p["t"])}</b><em>{e(p["m"].replace(chr(183), "·").split(" · ")[0])}</em></span></div>'
     for i, p in enumerate(A["pipeline"]))
 CYCLE = CYCLE.replace("{LOGO}", LOGO).replace("{STAGES}", STAGES)
-TECH = ["Product design", "Requirements", "3D CAD", "Enclosure design", "ESP32", "STM32", "C / C++", "KiCad", "Schematic capture", "PCB layout", "Gerber", "BOM", "UART", "SPI", "I2C", "Prototype testing"]
-MARQ = '<section class="marq" aria-label="Technologies we work with"><div class="marq-wrap"><div class="marq-in">' + \
-    "".join(f"<span>{e(t)}</span>" for t in TECH) + "".join(f'<span aria-hidden="true">{e(t)}</span>' for t in TECH) + "</div></div></section>"
-
-# Services bento: one tile per service, each with its own small animated illustration.
+# Services bento# Services bento: one tile per service, each with its own small animated illustration.
 BV = {
- "web": '<svg viewBox="0 0 320 150" aria-hidden="true"><rect x="10" y="10" width="300" height="130" rx="10" class="bv-frame"/><path d="M10 34h300" class="bv-line"/><circle cx="26" cy="22" r="4" class="bv-dot"/><circle cx="40" cy="22" r="4" class="bv-dot"/><circle cx="54" cy="22" r="4" class="bv-dot"/><rect x="28" y="50" width="120" height="12" rx="4" class="bv-fill"/><rect x="28" y="70" width="90" height="7" rx="3.5" class="bv-soft"/><rect x="28" y="84" width="104" height="7" rx="3.5" class="bv-soft"/><rect x="28" y="104" width="62" height="20" rx="6" class="bv-acc bv-pulse"/><rect x="176" y="48" width="116" height="76" rx="8" class="bv-frame"/><path d="M188 110l22-24 18 12 26-30 26 16" class="bv-draw"/></svg>',
- "fw": '<svg viewBox="0 0 220 300" aria-hidden="true"><rect x="50" y="40" width="120" height="120" rx="18" class="bv-frame"/><rect x="80" y="70" width="60" height="60" rx="10" class="bv-acc"/><circle cx="110" cy="100" r="9" class="bv-hole"/>' + "".join(f'<path d="M{70+i*20} 40V24M{70+i*20} 160v16M50 {60+i*20}H34M170 {60+i*20}h16" class="bv-line"/>' for i in range(5)) + '<g class="bv-code"><text x="24" y="210">while (1) {</text><text x="40" y="232">read_sensors();</text><text x="40" y="254">control();</text><text x="24" y="276">}<tspan class="bv-blink">_</tspan></text></g></svg>',
- "con": '<svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="60" cy="96" r="10" class="bv-acc"/><path d="M60 72a24 24 0 0 1 24 24M60 52a44 44 0 0 1 44 44M60 32a64 64 0 0 1 64 64" class="bv-wave"/><path d="M146 46a18 18 0 0 1 34-6 14 14 0 0 1 8 26h-40a12 12 0 0 1-2-20z" class="bv-frame"/><path d="M128 96h40" class="bv-dash"/></svg>',
- "dash": '<svg viewBox="0 0 220 150" aria-hidden="true"><path d="M20 128h180" class="bv-line"/>' + "".join(f'<rect x="{30+i*34}" y="{128-h}" width="20" height="{h}" rx="5" class="bv-bar" style-delay="{i}"/>' for i, h in enumerate([46, 78, 58, 98, 70])) + '<circle cx="190" cy="26" r="6" class="bv-acc bv-pulse"/></svg>',
- "sim": '<svg viewBox="0 0 220 150" aria-hidden="true"><path d="M20 120V24M20 120h184" class="bv-line"/><path d="M24 96c20-50 36-50 56 0s36 50 56 0 36-50 56 0" class="bv-draw"/><circle cx="80" cy="96" r="5" class="bv-acc"/><circle cx="136" cy="96" r="5" class="bv-acc"/></svg>',
- "int": '<svg viewBox="0 0 320 150" aria-hidden="true">' + "".join(f'<path d="M160 75L{x} {y}" class="bv-dash"/><rect x="{x-22}" y="{y-14}" width="44" height="28" rx="8" class="bv-frame"/>' for x, y in [(50, 34), (50, 116), (270, 34), (270, 116)]) + '<circle cx="160" cy="75" r="22" class="bv-acc"/><circle cx="160" cy="75" r="8" class="bv-hole"/></svg>',
+ "product": '<svg viewBox="0 0 240 160" aria-hidden="true"><path d="M80 28h65l32 19v75l-32 19H80l-22-16V44z" class="bv-frame"/><path d="M145 28v28l32 19M58 44l22 14h65V28M80 58v83M145 58l32-11M80 90h65l32 32" class="bv-line"/><path d="M92 72h42v38H92z" class="bv-chip"/><path d="M100 82h26v18h-26z" class="bv-trace"/><circle cx="71" cy="45" r="4" class="bv-node"/><circle cx="159" cy="125" r="4" class="bv-node"/></svg>',
+ "embedded": '<svg viewBox="0 0 240 160" aria-hidden="true"><rect x="76" y="32" width="88" height="82" rx="10" class="bv-frame"/><rect x="98" y="53" width="44" height="40" rx="5" class="bv-chip"/><path d="M109 63h22v20h-22zM88 32V18M108 32V18M128 32V18M148 32V18M88 114v14M108 114v14M128 114v14M148 114v14M76 50H62M76 70H62M76 90H62M164 50h14M164 70h14M164 90h14" class="bv-line"/><path d="M62 128h116M62 128v-12M178 128v-12" class="bv-trace"/><circle cx="62" cy="128" r="4" class="bv-node"/><circle cx="178" cy="128" r="4" class="bv-node"/></svg>',
+ "pcb": '<svg viewBox="0 0 240 160" aria-hidden="true"><rect x="23" y="15" width="194" height="130" rx="10" class="bv-frame"/><rect x="91" y="52" width="58" height="48" rx="5" class="bv-chip"/><path d="M91 63H63V38H43M149 63h28V38h20M91 88H63v28H43M149 88h28v28h20M120 52V32M120 100v22" class="bv-trace"/><circle cx="43" cy="38" r="4" class="bv-node"/><circle cx="197" cy="38" r="4" class="bv-node"/><circle cx="43" cy="116" r="4" class="bv-node"/><circle cx="197" cy="116" r="4" class="bv-node"/><circle cx="120" cy="32" r="3" class="bv-node"/><circle cx="120" cy="122" r="3" class="bv-node"/></svg>'
 }
-BENTO_KEYS = [("Product design and development", "sim", "b-product"), ("Embedded systems solutions", "fw", "b-fw"), ("PCB design and electronics", "fw", "b-pcb")]
+BENTO_KEYS = [("Product design and development", "product"), ("Embedded systems solutions", "embedded"), ("PCB design and electronics", "pcb")]
 _SV = {s["t"]: s for s in A["services"]["items"]}
 BENTO = "".join(
-    f'<a class="tile spot {cls}" href="{SVC_LINK[t]}/" data-rv><div class="tv">{BV[k]}</div>'
+    f'<a class="tile" href="{SVC_LINK[t]}/" data-rv><div class="tv">{BV[k]}</div>'
     f'<div class="tt"><h3>{e(t)}</h3><p>{e(_SV[t]["d"])}</p><span class="more">Explore service {ICON["arr"]}</span></div></a>'
-    for t, k, cls in BENTO_KEYS)
+    for t, k in BENTO_KEYS)
 
-home = f'''<section class="hero" id="top"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hero-grid">
+
+home = f'''<section class="hero" id="top"><div class="wrap hero-grid">
 <div class="hero-copy">
 <span class="eyebrow">{e(H["eyebrow"])}</span>
 <h1>From product idea to <span class="grad">a working product.</span></h1>
@@ -420,16 +397,16 @@ for d in A["legal"]["docs"]:
 # ---------------------------------------------------------------- 404 (served from any depth, so absolute paths)
 nf = page("404-tmp/", "Page not found | Linqore", "This page does not exist.",
           f'<section class="phero"><div class="grid-bg"></div><div class="wrap"><div><h1>Page not found</h1><p class="lead">The page you are looking for does not exist or has moved.</p><p class="sec-more"><a class="btn btn-p" href="{BASE}">Back to home {ICON["arr"]}</a></p></div></div></section>')
-src = (ROOT / "404-tmp" / "index.html").read_text().replace('href="../', f'href="{BASE}').replace('src="../', f'src="{BASE}')
+src = (OUT / "404-tmp" / "index.html").read_text().replace('href="../', f'href="{BASE}').replace('src="../', f'src="{BASE}')
 src = src.replace(f'<link rel="canonical" href="{BASE}404-tmp/">', '<meta name="robots" content="noindex">')
 # The 404 page is served at any path (and on any host), so it loads assets from the canonical site; allow that origin.
 _origin = "https://" + BASE.split("/")[2]
 src = src.replace("script-src 'self'", f"script-src 'self' {_origin}").replace("style-src 'self'", f"style-src 'self' {_origin}").replace("font-src 'self'", f"font-src 'self' {_origin}").replace("img-src 'self' data:", f"img-src 'self' {_origin} data:")
-(ROOT / "404.html").write_text(src)
-(ROOT / "404-tmp" / "index.html").unlink(); (ROOT / "404-tmp").rmdir()
+(OUT / "404.html").write_text(src)
+(OUT / "404-tmp" / "index.html").unlink(); (OUT / "404-tmp").rmdir()
 
 # ---------------------------------------------------------------- web app manifest (Add to Home Screen)
-(ROOT / "site.webmanifest").write_text(json.dumps({
+(OUT / "site.webmanifest").write_text(json.dumps({
     "name": "Linqore", "short_name": "Linqore",
     "description": "Product design, embedded systems solutions and PCB design.",
     "start_url": "./", "scope": "./", "display": "standalone",
@@ -439,7 +416,11 @@ src = src.replace("script-src 'self'", f"script-src 'self' {_origin}").replace("
 
 # ---------------------------------------------------------------- sitemap + robots
 pri = {"": "1.0", "services/": "0.9", "contact/": "0.9", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2"}
-(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{BASE}{p}</loc><priority>{pri.get(p, '0.8')}</priority></url>\n" for p in pages) + "</urlset>\n")
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /scripts/\nSitemap: {BASE}sitemap.xml\n")
-print("built", len(pages), "pages:", ", ".join(p or "/" for p in pages))
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /scripts/\nSitemap: {BASE}sitemap.xml\n")
+shutil.copytree(ROOT / "assets", OUT / "assets")
+shutil.copytree(ROOT / "fonts", OUT / "fonts")
+shutil.copy2(ROOT / "_headers", OUT / "_headers")
+shutil.copy2(ROOT / "og-image.png", OUT / "og-image.png")
+print("built", len(pages), "pages into public/:", ", ".join(p or "/" for p in pages))
