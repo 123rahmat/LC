@@ -393,26 +393,52 @@ const HERO_PANELS = {
     note: "These documents apply to this website and do not replace a project-specific written agreement." }
 };
 
-function pageHero(kicker, heading, lead, trail, artKind, depth = 1, panelConfig = null) {
-  const prefix = "../".repeat(depth);
-  const crumbs = trail.map(([label, href], index) =>
-    index < trail.length - 1
-      ? '<li><a href="' + prefix + href + '">' + escapeHtml(label) + "</a></li>"
-      : '<li aria-current="page">' + escapeHtml(label) + "</li>"
-  ).join("");
-  const panel = panelConfig || HERO_PANELS[artKind] || null;
-  const aside = panel
-    ? '<aside class="phero-panel" aria-label="' + escapeHtml(panel.ariaLabel || panel.eyebrow) + '">' +
-      '<div class="phero-panel-head"><span>' + escapeHtml(panel.eyebrow) + '</span><b>' + escapeHtml(panel.title) + '</b></div>' +
-      '<ol>' + panel.items.map(([number, title, detail]) =>
-        '<li><span>' + escapeHtml(number) + '</span><div><b>' + escapeHtml(title) + '</b><small>' + escapeHtml(detail) + '</small></div></li>'
-      ).join("") + '</ol><p>' + escapeHtml(panel.note) + '</p></aside>'
-    : "";
-  return '<section class="phero' + (panel ? '' : ' phero-single') + '"><div class="grid-bg"></div><div class="wrap"><div class="phero-copy">' +
-    '<ol class="crumbs">' + crumbs + "</ol><span class=\"kick\">" + escapeHtml(kicker) + "</span>" +
-    "<h1>" + escapeHtml(heading) + '</h1><p class="lead">' + escapeHtml(lead) + '</p></div>' + aside + '</div></section>';
+const HERO_VISUALS = {
+  services:{layout:"trio",label:"PRODUCT ENGINEERING / SELECTED BOARD WORK",images:[
+    {src:"assets/portfolio/compact-controller-3d.png",alt:"ESP32 development board render",width:4048,height:2328},
+    {src:"assets/portfolio/battery-board-3d.png",alt:"Battery and motor control board render",width:2114,height:914},
+    {src:"assets/portfolio/expansion-board-3d.png",alt:"PIC18F development board render",width:2120,height:2241}]},
+  "product-design":{layout:"single",label:"PRODUCT / HARDWARE INTEGRATION",images:[{src:"assets/portfolio/battery-board-3d.png",alt:"Hardware board render showing component arrangement",width:2114,height:914}]},
+  "embedded-systems":{layout:"single",label:"EMBEDDED / ESP32 DEVELOPMENT",images:[{src:"assets/portfolio/compact-controller-3d.png",alt:"Three-dimensional ESP32 development board render",width:4048,height:2328}]},
+  "pcb-design":{layout:"pair",label:"PCB / LAYOUT AND PHYSICAL VIEW",images:[
+    {src:"assets/portfolio/battery-board-2d.png",alt:"Original battery motor control PCB layout",width:3054,height:1623},
+    {src:"assets/portfolio/battery-board-3d.png",alt:"Three-dimensional battery motor control board render",width:2114,height:914}]},
+  products:{layout:"trio",label:"SYSTEMS / EMBEDDED HARDWARE",images:[
+    {src:"assets/portfolio/battery-board-3d.png",alt:"Power electronics board render",width:2114,height:914},
+    {src:"assets/portfolio/compact-controller-3d.png",alt:"ESP32 board render",width:4048,height:2328},
+    {src:"assets/portfolio/expansion-board-3d.png",alt:"PIC18F board render",width:2120,height:2241}]},
+  portfolio:{layout:"trio",label:"SELECTED HARDWARE / THREE PROJECT RECORDS",images:[
+    {src:"assets/portfolio/battery-board-3d.png",alt:"Battery motor control 3D design view",width:2114,height:914},
+    {src:"assets/portfolio/compact-controller-3d.png",alt:"ESP32 3D design view",width:4048,height:2328},
+    {src:"assets/portfolio/expansion-board-3d.png",alt:"PIC18F 3D design view",width:2120,height:2241}]},
+  "project-battery-motor-control":{layout:"pair",label:"BATTERY / MOTOR CONTROL PCB",images:[
+    {src:"assets/portfolio/battery-board-2d.png",alt:"Battery board 2D layout",width:3054,height:1623},{src:"assets/portfolio/battery-board-3d.png",alt:"Battery board 3D render",width:2114,height:914}]},
+  "project-esp32-development":{layout:"pair",label:"ESP32 / DEVELOPMENT HARDWARE",images:[
+    {src:"assets/portfolio/compact-controller-2d.png",alt:"ESP32 2D layout",width:1938,height:1134},{src:"assets/portfolio/compact-controller-3d.png",alt:"ESP32 3D render",width:4048,height:2328}]},
+  "project-pic18f-development":{layout:"pair",label:"PIC18F / DEVELOPMENT HARDWARE",images:[
+    {src:"assets/portfolio/expansion-board-2d.png",alt:"PIC18F 2D layout",width:1083,height:1677},{src:"assets/portfolio/expansion-board-3d.png",alt:"PIC18F 3D render",width:2120,height:2241}]},
+  research:{layout:"pair",label:"R&D / DESIGN REVIEW",images:[
+    {src:"assets/illustrations/research-lab.svg",alt:"Electronics prototyping measurement illustration",width:720,height:460},{src:"assets/portfolio/expansion-board-3d.png",alt:"PIC18F board render",width:2120,height:2241}]},
+  about:{layout:"trio",label:"LINQORE / ENGINEERING DISCIPLINES",images:[
+    {src:"assets/portfolio/battery-board-3d.png",alt:"Power electronics design",width:2114,height:914},{src:"assets/portfolio/compact-controller-3d.png",alt:"Embedded controller design",width:4048,height:2328},{src:"assets/portfolio/expansion-board-3d.png",alt:"Microcontroller board design",width:2120,height:2241}]},
+  contact:{layout:"single",label:"START WITH A PRODUCT REQUIREMENT",images:[{src:"assets/portfolio/compact-controller-3d.png",alt:"ESP32 development board render",width:4048,height:2328}]}
+};
+function heroMediaMarkup(artKind,visualOverride,panel) {
+  const visual=visualOverride || HERO_VISUALS[artKind];
+  if(!visual) return "";
+  const images=visual.images.map((item,index)=>'<figure class="phero-shot phero-shot--'+String(index+1)+'"><img src="'+BASE+escapeHtml(item.src)+'" width="'+item.width+'" height="'+item.height+'" alt="'+escapeHtml(item.alt)+'" loading="eager" decoding="async"'+(index===0?' fetchpriority="high"':'')+'></figure>').join("");
+  const specs=panel&&panel.items?'<div class="phero-specs">'+panel.items.slice(0,3).map(([number,title,detail])=>'<div><span>'+escapeHtml(number)+'</span><b>'+escapeHtml(title)+'</b><small>'+escapeHtml(detail)+'</small></div>').join("")+'</div>':"";
+  return '<div class="phero-stage phero-stage--'+escapeHtml(visual.layout||"single")+'"><div class="phero-media-grid">'+images+'</div><div class="phero-media-caption"><span>'+escapeHtml(visual.label||"PRODUCT ENGINEERING / DESIGN VIEW")+'</span><small>LINQORE · HARDWARE DESIGN</small></div>'+specs+'</div>';
 }
-
+function pageHero(kicker,heading,lead,trail,artKind,depth=1,panelConfig=null,visualOverride=null) {
+  const prefix="../".repeat(depth);
+  const crumbs=trail.map(([label,href],index)=>index<trail.length-1?'<li><a href="'+prefix+href+'">'+escapeHtml(label)+'</a></li>':'<li aria-current="page">'+escapeHtml(label)+'</li>').join("");
+  const panel=panelConfig||HERO_PANELS[artKind]||null;
+  const aside=panel?'<aside class="phero-panel" aria-label="'+escapeHtml(panel.ariaLabel||panel.eyebrow)+'"><div class="phero-panel-head"><span>'+escapeHtml(panel.eyebrow)+'</span><b>'+escapeHtml(panel.title)+'</b></div><ol>'+panel.items.map(([number,title,detail])=>'<li><span>'+escapeHtml(number)+'</span><div><b>'+escapeHtml(title)+'</b><small>'+escapeHtml(detail)+'</small></div></li>').join("")+'</ol><p>'+escapeHtml(panel.note)+'</p></aside>':"";
+  const visual=heroMediaMarkup(artKind,visualOverride,panel),stage=visual||aside;
+  const variant=String(artKind||"standard").replace(/[^a-z0-9-]/g,"");
+  return '<section class="phero phero--'+variant+(stage?'':' phero-single')+'"><div class="grid-bg"></div><div class="wrap"><div class="phero-copy"><ol class="crumbs">'+crumbs+'</ol><span class="kick">'+escapeHtml(kicker)+'</span><h1>'+escapeHtml(heading)+'</h1><p class="lead">'+escapeHtml(lead)+'</p></div>'+stage+'</div></section>';
+}
 function tags(items) {
   return '<ul class="tags">' + items.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul>";
 }
@@ -479,7 +505,7 @@ function portfolioProjectDetailPage(project) {
   const panel = {ariaLabel:"Project record summary",eyebrow:"PROJECT RECORD / "+project.number,title:"Design overview",
     items:[["01","Project area",project.category],["02","Views provided","Original 2D layout and matching 3D visualisation"],["03","Record focus","Visible board features and design considerations"]],
     note:"This project record describes the supplied design views. It does not imply unrecorded testing or production status."};
-  const body = pageHero(project.category,project.title,detail.intro,trail,"portfolio",2,panel) +
+  const body = pageHero(project.category,project.title,detail.intro,trail,"project-"+project.id,2,panel) +
     '<section class="sec case-study-overview"><div class="wrap case-study-overview-grid"><div><span class="kick">PROJECT INTENT</span><h2>What this board is designed to bring together.</h2><p>' + escapeHtml(detail.intent) + '</p><ul class="project-focus case-study-focus">' + focus + '</ul></div>' +
     '<aside class="case-study-facts"><span class="kick">DESIGN RECORD</span><dl><div><dt>Project</dt><dd>' + escapeHtml(project.title) + '</dd></div><div><dt>Engineering area</dt><dd>' + escapeHtml(project.category) + '</dd></div><div><dt>Visual material</dt><dd>2D layout + 3D visualisation</dd></div><div><dt>Review status</dt><dd>Design views presented for discussion</dd></div></dl></aside></div></section>' +
     '<section class="sec sec-soft case-study-visuals"><div class="wrap"><div class="sec-h"><span class="kick">DESIGN VIEWS</span><h2>Read the layout and 3D view together.</h2><p>The 2D view communicates board arrangement and footprint placement. The 3D view helps explain component presentation and approximate physical form. Open either image to inspect the original file at full resolution.</p></div><div class="case-study-image-grid">' +
@@ -590,7 +616,7 @@ function buildProducts() {
     const focus = product.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
     const considerations = product.considerations.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
     const visual = productVisual(product, "../../");
-    const detailBody = pageHero("Product system", product.title, product.tagline, trail, "product-detail", 2) +
+    const detailBody = pageHero("Product system", product.title, product.tagline, trail, "product-detail", 2, null, {layout:"single",label:"SYSTEM OVERVIEW / ILLUSTRATIVE VIEW",images:[{src:product.visual,alt:product.visualAlt,width:960,height:620}]}) +
       '<section class="sec system-overview"><div class="wrap system-overview-grid">' +
       '<div class="system-overview-copy"><span class="kick">System overview</span><h2>What the system is designed to address.</h2>' +
       '<p>' + escapeHtml(product.overview) + '</p>' +
