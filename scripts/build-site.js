@@ -296,7 +296,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
   const rel = "../".repeat(depth);
   const serviceMenu = [
     '<a href="' + rel + 'services/"' + (current === "services" ? ' aria-current="page"' : "") +
-    '><span class="ico">' + ICON.layers + '</span><span><b>All services</b><small>Overview and project process</small></span></a>',
+    '><span class="ico">' + ICON.layers + '</span><span><b>All services</b><small>Overview and engineering process</small></span></a>',
     ...SERVICES.map((service) =>
       '<a href="' + rel + service.slug + '/"' + (current === service.slug ? ' aria-current="page"' : "") +
       '><span class="ico">' + ICON[service.icon] + '</span><span><b>' + escapeHtml(service.nav) +
@@ -382,7 +382,7 @@ const HERO_PANELS = {
   products: { ariaLabel: "Featured engineering system areas", eyebrow: "FEATURED SYSTEMS", title: "Three practical system areas",
     items: [["01","Solar fault detection","Measure, evaluate and publish operating data"],["02","Attendance management","Capture, transfer and store attendance events"],["03","Health monitoring","Collect readings and communicate information"]],
     note: "Each system has its own architecture, operating sequence and engineering considerations." },
-  portfolio: { ariaLabel: "How to review the engineering portfolio", eyebrow: "PROJECT RECORDS", title: "Two views of each board",
+  portfolio: { ariaLabel: "How to review the engineering portfolio", eyebrow: "PORTFOLIO RECORDS", title: "Two views of each board",
     items: [["01","2D PCB layout","Placement, routing and board arrangement"],["02","3D visualisation","Component positions and physical presentation"],["03","Project notes","Design focus and stated limitations"]],
     note: "The images show design views, not independent electrical test results or production approval." },
   research: { ariaLabel: "Technical research topics", eyebrow: "TECHNICAL NOTES", title: "Four focused topics",
@@ -598,20 +598,20 @@ function buildPortfolio() {
   const body = pageHero("Engineering portfolio", "PCB layouts and microcontroller development boards", DATA.portfolio.intro,
     trail, "portfolio") +
     '<section class="sec portfolio-section"><div class="wrap"><div class="sec-h"><span class="kick">Selected PCB work</span>' +
-    '<h2>From board layout to a visualised assembly.</h2><p>Each project below pairs its 2D board layout with a corresponding 3D view so component placement, interfaces and board packaging can be reviewed together.</p></div>' +
+    '<h2>From board layout to a visualised assembly.</h2><p>Each board below pairs its 2D layout with a corresponding 3D view so component placement, interfaces and board packaging can be reviewed together.</p></div>' +
     '<div class="portfolio-project-list">' + projects + '</div>' +
     '<p class="portfolio-note">' + escapeHtml(DATA.portfolio.note) + '</p></div></section>' +
     howItWorksSection("HOW TO EXPLORE THE PORTFOLIO", "Read the layout and the 3D view together", "The paired images show different aspects of each board. Use them to understand the design arrangement, not as proof of electrical performance or manufacturing approval.", [
       { title: "Inspect the 2D layout", description: "Review the board outline, component footprints, placement, routing and the arrangement shown in the PCB view." },
       { title: "Compare the 3D view", description: "Look at component orientation, connector positions, approximate physical presentation and the relationship between parts." },
-      { title: "Check the project notes", description: "Read the stated design focus and limitations. Ask for further technical information where a decision depends on test or production evidence." }
+      { title: "Review the design notes", description: "Read the stated design focus and limitations. Ask for further technical information where a decision depends on test or production evidence." }
     ], "Portfolio images are design representations. Testing, fabrication status and field performance should only be stated when separately documented.") +
     '<section class="sec sec-soft portfolio-tools-section"><div class="wrap"><div class="sec-h"><span class="kick">Design environments</span>' +
     '<h2>Tools for electronics and product design.</h2><p>EDA and mechanical CAD tools are selected according to the project, design constraints and required handover.</p></div>' +
     '<div class="portfolio-tool-grid">' + tools + '</div></div></section>' +
     ctaBand("Have a board or product in mind?", "Share your schematic, board layout, product concept or existing prototype, and tell us the outcome you need.", "../");
   renderPage("portfolio/", "PCB Portfolio | Original 2D Layouts and 3D Board Views | Linqore",
-    "Explore Linqore PCB projects: a battery charging and 12 V / 3 A motor control board, an ESP32-based development board and a PIC18F development board.",
+    "Explore Linqore’s selected PCB portfolio: a battery charging and 12 V / 3 A motor control board, an ESP32-based development board and a PIC18F development board.",
     body, [breadcrumbSchema(trail)], "portfolio");
 }
 
