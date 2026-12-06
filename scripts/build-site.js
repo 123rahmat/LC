@@ -286,8 +286,8 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<div class="dd' + (serviceCurrent ? " cur" : "") + '"><button type="button" aria-expanded="false" aria-haspopup="true">Services ' + ICON.down + '</button><div class="dd-menu">' + serviceMenu + "</div></div>",
     navLink(rel, "#process", "How it works", "home-process", current),
     navLink(rel, "portfolio/", "Portfolio", "portfolio", current),
-    navLink(rel, "about/", "About us", "about", current),
     navLink(rel, "research/", "R&amp;D", "research", current),
+    navLink(rel, "about/", "About us", "about", current),
     navLink(rel, "contact/", "Contact", "contact", current),
     "</nav></div></header>"
   ].join("");
