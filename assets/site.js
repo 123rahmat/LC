@@ -29,6 +29,7 @@
     nav();
     reveal();
     portfolioImages();
+    portfolioLightbox();
     form();
     var y = doc.getElementById('yr');
     if (y) y.textContent = String(new Date().getFullYear());
@@ -118,6 +119,39 @@
     });
   }
 
+  /* ---------- Accessible full-resolution portfolio preview ---------- */
+  function portfolioLightbox() {
+    var dialog = doc.createElement('dialog');
+    dialog.className = 'portfolio-lightbox';
+    dialog.setAttribute('aria-label', 'Full-resolution project image preview');
+    var close = doc.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close image preview');
+    close.textContent = '×';
+    var image = doc.createElement('img');
+    var caption = doc.createElement('p');
+    dialog.appendChild(close);
+    dialog.appendChild(image);
+    dialog.appendChild(caption);
+    doc.body.appendChild(dialog);
+    close.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    doc.addEventListener('click', function (event) {
+      var link = event.target.closest('a[data-lightbox]');
+      if (!link || typeof dialog.showModal !== 'function') return;
+      event.preventDefault();
+      var thumb = link.querySelector('img');
+      var figure = link.closest('figure');
+      var label = figure && figure.querySelector('figcaption');
+      image.src = link.href;
+      image.alt = thumb ? thumb.alt : 'Full-resolution engineering project image';
+      caption.textContent = label ? label.textContent.replace(/\s+/g, ' ').trim() : image.alt;
+      dialog.showModal();
+    });
+  }
+
   /* ---------- Contact form (FormSubmit) ---------- */
   function form() {
     var f = doc.getElementById('quote');
@@ -154,8 +188,12 @@
         if (!ok && !bad) bad = el[n];
       });
       if (bad) { show('Please fill in your name, a phone number or email, and a short description.', 'err'); bad.focus(); return; }
-      // Bots: filled honeypot or submitted inhumanly fast. Pretend success, send nothing.
-      if (el._honey.value || Date.now() - started < 2500) { done(); return; }
+      // Do not report a successful submission when spam checks prevented a request.
+      if (el._honey.value) return;
+      if (Date.now() - started < 2500) {
+        show('Please review your details and wait a moment before sending.', 'err');
+        return;
+      }
       var contact = el.contact.value.trim();
       var data = {
         _subject: 'New enquiry: ' + el.name.value.trim() + (el.service.value ? ' - ' + el.service.value : ''),
@@ -185,7 +223,7 @@
     function done() {
       f.innerHTML = '';
       var d = doc.createElement('div'); d.className = 'done';
-      d.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><h3>Thank you, message received</h3><p>We will reply by WhatsApp, phone or email with a scope, timeline and quotation.</p>';
+      d.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><h3>Thank you. Your enquiry has been submitted.</h3><p>We will review the information and reply using the contact details you provided. Any scope, deliverables, estimate and schedule will be discussed before work begins.</p>';
       f.appendChild(d);
       d.setAttribute('tabindex', '-1'); d.focus();
     }

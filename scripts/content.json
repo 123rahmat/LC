@@ -265,8 +265,8 @@
     ]
   },
   "portfolio": {
-    "intro": "Selected electronics board designs, shown through paired 2D PCB layouts and 3D visualisations. Each project description focuses on the visible design features and intended use of the board.",
-    "note": "These images show PCB layouts and 3D design visualisations. They do not by themselves represent electrical test results, field performance, fabrication approval or completed manufacturing.",
+    "intro": "A focused record of selected electronics hardware designs. Explore original 2D PCB layouts, corresponding 3D board visualisations and project-specific engineering notes. Each case study separates visible design information from the test and production evidence that would need to be confirmed independently.",
+    "note": "The portfolio documents design representations supplied for review. It does not, by itself, establish electrical testing, prototype validation, manufacturing approval, certification or field performance.",
     "tools": [
       {
         "title": "PCB design and electronics",
@@ -312,7 +312,46 @@
         "layoutWidth": 3054,
         "layoutHeight": 1623,
         "renderWidth": 2114,
-        "renderHeight": 914
+        "renderHeight": 914,
+        "detail": {
+          "intro": "This project record presents a combined battery-charging and 12 V / 3 A motor-control board through its original layout and 3D design view. The focus is the way the charging area, battery-holder arrangement and motor-control electronics are brought together on one PCB.",
+          "intent": "The board is arranged around two related functions: a battery-charging section and a motor-control section identified for a 12 V / 3 A application. The supplied views make the battery-holder positions, power components, control area and overall board arrangement easier to discuss as one design.",
+          "designAreas": [
+            {
+              "title": "Battery-holder arrangement",
+              "copy": "The 2D and 3D views show three battery-holder positions. A detailed review should confirm the supported cell type, orientation, polarity protection, electrical configuration and mechanical retention from the native design."
+            },
+            {
+              "title": "Charging and power section",
+              "copy": "The visible power components indicate the charging and power-management area. Component ratings, charge profile, thermal behaviour and protection requirements must be checked against the selected battery chemistry and intended operating conditions."
+            },
+            {
+              "title": "Motor-control section",
+              "copy": "The project is identified as a 12 V / 3 A motor-control board. The motor type, startup or stall current, switching-device ratings, protection, heat dissipation and supply behaviour are important review points for the actual application."
+            }
+          ],
+          "reviewPoints": [
+            "Confirm battery chemistry, cell arrangement and the intended charging profile.",
+            "Verify polarity protection, current limits, thermal margins and component ratings.",
+            "Check motor startup/stall current, switching-device ratings and protection strategy.",
+            "Review connectors, clearances, mounting and enclosure fit before a prototype is released."
+          ],
+          "boundary": "The supplied images are PCB design views. They do not establish a validated battery-charging profile, electrical safety approval, thermal performance, motor-load testing, manufacturing status or completed product operation. Those points require the native design, component specifications and suitable engineering verification.",
+          "questions": [
+            {
+              "q": "Does the board support a particular battery chemistry?",
+              "a": "The supplied portfolio notes do not specify the battery chemistry. Cell type, series/parallel arrangement, charging method and protection requirements must be confirmed from the schematic and component selection before use."
+            },
+            {
+              "q": "Is the 12 V / 3 A motor rating a verified test result?",
+              "a": "It is the stated design/application description for this project record. The available images alone do not demonstrate load testing, temperature rise or continuous operating performance."
+            },
+            {
+              "q": "Can the design be adapted for a different motor or battery?",
+              "a": "Potentially, but the power stage, charging circuit, protection and thermal design would need a review against the new battery and motor specifications. Any changes should be scoped as an engineering task."
+            }
+          ]
+        }
       },
       {
         "id": "esp32-development",
@@ -332,7 +371,46 @@
         "layoutWidth": 1938,
         "layoutHeight": 1134,
         "renderWidth": 4048,
-        "renderHeight": 2328
+        "renderHeight": 2328,
+        "detail": {
+          "intro": "This project record presents an ESP32-based development board intended for connected-device and IoT prototyping. The paired views show the module and antenna area, USB-C interface, tactile controls and expansion headers used to organise the development hardware.",
+          "intent": "The board brings the main microcontroller module and common development interfaces onto a compact PCB. Its visible features make it suitable as a starting point for discussing firmware bring-up, external sensor connections, enclosure constraints and the practical interfaces needed during prototype development.",
+          "designAreas": [
+            {
+              "title": "Microcontroller module and antenna zone",
+              "copy": "The ESP32 module and its antenna area are central to the board layout. The final design review should check the module variant, antenna keep-out, ground clearance and the effect of nearby enclosure materials."
+            },
+            {
+              "title": "USB-C and user controls",
+              "copy": "The 3D view identifies a USB-C connector and tactile controls. The schematic and layout should be checked for the selected USB interface, power path, boot/reset behaviour, connector mechanical support and accessible button placement."
+            },
+            {
+              "title": "Expansion headers and external interfaces",
+              "copy": "The side header arrangement provides access for external connections. Pin mapping, voltage compatibility, current limits, protection and the intended sensor or peripheral wiring should be documented for the target use."
+            }
+          ],
+          "reviewPoints": [
+            "Confirm the exact ESP32 module and its antenna clearance requirements.",
+            "Review USB-C wiring, power regulation, protection and connector retention.",
+            "Document the boot/reset controls and exposed GPIO pin mapping.",
+            "Check header spacing, voltage compatibility and the mechanical envelope of the enclosure."
+          ],
+          "boundary": "The paired images represent the board layout and a 3D visualisation. They do not prove wireless range, USB compliance, power integrity, firmware behaviour, RF approval, prototype testing or manufacturing readiness. Such claims require the specified module, schematic, firmware and appropriate tests.",
+          "questions": [
+            {
+              "q": "Can this board be programmed for a custom IoT application?",
+              "a": "The project is presented as an ESP32-based development board. A custom application would need a defined pin map, firmware requirements, sensors or peripherals, power budget and connectivity needs before a suitable development scope can be agreed."
+            },
+            {
+              "q": "Does the 3D view confirm wireless performance?",
+              "a": "No. The 3D view shows physical placement and the antenna area. Wireless performance depends on the selected module, antenna clearance, enclosure, board ground arrangement and measured RF behaviour."
+            },
+            {
+              "q": "Can additional sensors or expansion headers be added?",
+              "a": "Potentially. The available GPIO, voltage levels, bus interfaces, power budget and board space should be reviewed first. The required sensors and wiring should be listed before modifying the design."
+            }
+          ]
+        }
       },
       {
         "id": "pic18f-development",
@@ -352,7 +430,46 @@
         "layoutWidth": 1083,
         "layoutHeight": 1677,
         "renderWidth": 2120,
-        "renderHeight": 2241
+        "renderHeight": 2241,
+        "detail": {
+          "intro": "This project record presents a PIC18F microcontroller development board with a central controller layout, long side headers for I/O access, USB-C connection and reset-related components. The 2D layout and 3D view show the board arrangement from complementary design perspectives.",
+          "intent": "The board is arranged as a microcontroller development platform with accessible I/O connections. The layout provides a basis for discussing programming and power interfaces, header pin assignment, reset behaviour, firmware bring-up and the mechanical arrangement of the board.",
+          "designAreas": [
+            {
+              "title": "Central PIC18F controller area",
+              "copy": "The main controller occupies the centre of the board. A detailed engineering record should identify the exact PIC18F device, package, oscillator arrangement, programming/debug interface and the supporting circuit requirements."
+            },
+            {
+              "title": "Side headers and I/O access",
+              "copy": "The long side headers provide a visible expansion arrangement. Their pinout, supply rails, logic levels, connector pitch and mapping to microcontroller peripherals should be documented for reliable development use."
+            },
+            {
+              "title": "USB-C, reset and support circuitry",
+              "copy": "The 3D view shows a USB-C interface and reset control. The circuit should be checked to establish whether USB is used for power, programming or another interface, and to confirm the reset and protection circuitry."
+            }
+          ],
+          "reviewPoints": [
+            "Confirm the exact PIC18F part number, package and programming/debug method.",
+            "Check header pin numbering, exposed peripheral functions and supply rails.",
+            "Verify the USB-C power/data role and the associated protection components.",
+            "Review reset circuitry, oscillator requirements and the mechanical clearance around connectors."
+          ],
+          "boundary": "The available views communicate the PCB arrangement and its physical presentation. They do not establish the exact device configuration, successful programming, I/O validation, USB functionality, electrical testing, production status or field performance. These require the full schematic, firmware and suitable hardware verification.",
+          "questions": [
+            {
+              "q": "Which PIC18F microcontroller is used?",
+              "a": "The supplied project description identifies the board family as PIC18F but does not specify the exact device part number. That detail should be confirmed from the schematic or native board files."
+            },
+            {
+              "q": "Are all side-header pins mapped and documented?",
+              "a": "The layout shows the header arrangement, but a pin-by-pin mapping is not included in the supplied portfolio notes. The project files should be reviewed to prepare an accurate pinout and interface table."
+            },
+            {
+              "q": "Can the board be adapted for another PIC18F device?",
+              "a": "A change of device may affect the package, pin mapping, power, oscillator, programming interface and board layout. Compatibility should be confirmed against the selected controller and the required peripheral set."
+            }
+          ]
+        }
       }
     ]
   },

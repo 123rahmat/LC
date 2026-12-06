@@ -40,7 +40,7 @@ const CSP = [
   "script-src 'self'",
   "style-src 'self'",
   "font-src 'self'",
-  "img-src 'self' data: https://images.pexels.com",
+  "img-src 'self' data:",
   "connect-src 'self' https://formsubmit.co",
   "base-uri 'none'",
   "form-action 'none'",
@@ -159,16 +159,16 @@ if (contentServices.some((service) => !serviceLinks.get(service.t)) ||
 
 const SERVICE_IMAGES = {
   "product-design": {
-    src: "https://images.pexels.com/photos/7504746/pexels-photo-7504746.jpeg?cs=srgb&dl=pexels-cottonbro-7504746.jpg&fm=jpg",
-    alt: "Product designer using CAD software at a desktop workstation"
+    src: "assets/illustrations/product-design.svg",
+    alt: "Original vector engineering illustration of a mechanical product enclosure and CAD assembly"
   },
   "embedded-systems": {
-    src: "https://images.pexels.com/photos/32633641/pexels-photo-32633641.jpeg?cs=srgb&dl=pexels-alexeydemidov-32633641.jpg&fm=jpg",
-    alt: "Microcontroller and breadboard on an electronics workbench"
+    src: "assets/illustrations/embedded-systems.svg",
+    alt: "Original vector engineering illustration of a microcontroller board, sensors and interfaces"
   },
   "pcb-design": {
-    src: "https://images.pexels.com/photos/35652412/pexels-photo-35652412.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    alt: "Close-up of electronic circuit board components"
+    src: "assets/illustrations/pcb-design.svg",
+    alt: "Original vector engineering illustration of a printed circuit board and copper routing"
   }
 };
 const SERVICE_WORKFLOWS = {
@@ -281,15 +281,10 @@ function productVisual(product, prefix = "") {
     escapeHtml(product.visualAlt || product.title) + '" loading="lazy" decoding="async">';
 }
 function homeDisciplineMap() {
-  const nodes = [
-    ["Product design", "Form, CAD and mechanical fit", "product-design/"],
-    ["Embedded systems", "Sensors, control and firmware", "embedded-systems/"],
-    ["PCB engineering", "Circuits, layout and interfaces", "pcb-design/"]
-  ];
-  return '<div class="studio-hero-map"><div class="hero-map-heading"><span>CONNECTED ENGINEERING</span><b>Three disciplines, one product</b></div>' +
-    '<ol class="hero-map-track">' + nodes.map(([title, detail, href], index) =>
-      '<li><a class="hero-map-node" href="' + href + '"><small>0' + (index + 1) + '</small><b>' + title + '</b><span>' + detail + '</span></a></li>'
-    ).join("") + '</ol><p class="hero-map-foot">Integrated from initial requirements through engineering and verification</p></div>';
+  return '<figure class="studio-hero-visual" data-rv>' +
+    '<img src="assets/illustrations/engineering-system.svg" width="900" height="680" alt="Illustrative engineering composition connecting mechanical product design, embedded electronics and PCB development" fetchpriority="high" decoding="async">' +
+    '<figcaption><span>MECHANICAL / CAD</span><i></i><span>EMBEDDED</span><i></i><span>PCB ENGINEERING</span></figcaption>' +
+    '</figure>';
 }
 function renderPage(pagePath, title, description, body, schemas = [], current = "") {
   const depth = pagePath.split("/").filter(Boolean).length;
@@ -313,13 +308,11 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<nav class="nav" id="nav" aria-label="Main">',
     navLink(rel, "", "Home", "home", current),
     '<div class="dd' + (serviceCurrent ? " cur" : "") + '"><button type="button" aria-expanded="false" aria-haspopup="true">Services ' + ICON.down + '</button><div class="dd-menu">' + serviceMenu + "</div></div>",
-    navLink(rel, "products/", "Products", "products", current),
-    navLink(rel, "#process", "How it works", "home-process", current),
     navLink(rel, "portfolio/", "Portfolio", "portfolio", current),
-    navLink(rel, "research/", "Research", "research", current),
-    navLink(rel, "about/", "About", "about", current),
+    navLink(rel, "#process", "How it works", "home-process", current),
+    navLink(rel, "research/", "R&amp;D", "research", current),
+    navLink(rel, "about/", "About us", "about", current),
     navLink(rel, "contact/", "Contact", "contact", current),
-    '<a class="btn cta" href="' + rel + 'contact/">Discuss a project</a>',
     "</nav></div></header>"
   ].join("");
 
@@ -327,7 +320,8 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<footer class="ftr"><div class="wrap"><div class="cols">',
     '<div><a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a><p>Product research, mechanical design, embedded systems, PCB development and post-handover support in Islamabad, Pakistan.</p></div>',
     '<div><h2 class="fh">Services</h2><ul>' + SERVICES.map((s) => '<li><a href="' + rel + s.slug + '/">' + escapeHtml(s.nav) + "</a></li>").join("") + "</ul></div>",
-    '<div><h2 class="fh">Company</h2><ul><li><a href="' + rel + 'products/">Products &amp; systems</a></li><li><a href="' + rel + 'portfolio/">Portfolio</a></li><li><a href="' + rel + 'research/">Research &amp; notes</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
+    '<div><h2 class="fh">Explore</h2><ul><li><a href="' + rel + 'services/">Services</a></li><li><a href="' + rel + 'portfolio/">Portfolio</a></li><li><a href="' + rel + '#process">How it works</a></li><li><a href="' + rel + 'research/">R&amp;D</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li></ul></div>',
+    '<div><h2 class="fh">Website information</h2><ul><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
     '<div><h2 class="fh">Contact</h2><ul><li><a href="' + WA + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="' + rel + 'contact/">Project enquiry</a></li><li>' + escapeHtml(CONTACT.city) + "</li></ul></div>",
     '</div><div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span class="bot-contact"><a href="tel:' + TEL + '">' + escapeHtml(PHONE) + '</a><span aria-hidden="true">·</span><a href="mailto:' + escapeHtml(CONTACT.email) + '">' + escapeHtml(CONTACT.email) + '</a></span></div></div></footer>',
     '<a class="wa-fab" href="' + WA + '" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">' + WAICON + "<span>WhatsApp</span></a>"
@@ -452,28 +446,61 @@ function portfolioProjectCards() {
     const loading = index === 0 ? "eager" : "lazy";
     const layoutShape = project.layoutHeight / project.layoutWidth > 1.12 ? "is-portrait" : "is-landscape";
     const renderShape = project.renderHeight / project.renderWidth > 1.12 ? "is-portrait" : "is-landscape";
-    const layoutPriority = index === 0 ? ' fetchpriority="high"' : "";
+    const priority = index === 0 ? ' fetchpriority="high"' : "";
+    const detailHref = escapeHtml(project.id) + "/";
     return '<article class="portfolio-project" id="' + escapeHtml(project.id) + '" data-rv>' +
       '<div class="portfolio-project-copy"><span class="project-kicker">' + escapeHtml(project.number) + ' / ' + escapeHtml(project.category) + '</span>' +
-      '<h2>' + escapeHtml(project.title) + '</h2><p>' + escapeHtml(project.summary) + '</p>' +
-      '<ul class="project-focus">' + project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></div>' +
+      '<h2><a class="portfolio-project-title" href="' + detailHref + '">' + escapeHtml(project.title) + '</a></h2><p>' + escapeHtml(project.summary) + '</p>' +
+      '<ul class="project-focus">' + project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul>' +
+      '<a class="portfolio-case-link" href="' + detailHref + '">Open project record ' + ICON.arr + '</a></div>' +
       '<div class="portfolio-project-media">' +
-      '<figure class="project-image layout-view ' + layoutShape + '"><a class="project-image-zoom" href="../' + escapeHtml(project.layout) + '" target="_blank" rel="noopener noreferrer" aria-label="Open original full-resolution 2D PCB layout for ' + escapeHtml(project.title) + '">' +
-      '<img src="../' + escapeHtml(project.layout) + '" width="' + project.layoutWidth + '" height="' + project.layoutHeight + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="' + loading + '" decoding="async"' + layoutPriority + '></a>' +
-      '<figcaption><span>2D PCB layout</span><span class="project-image-link-label">View full size ↗</span></figcaption></figure>' +
-      '<figure class="project-image render-view ' + renderShape + '"><a class="project-image-zoom" href="../' + escapeHtml(project.render) + '" target="_blank" rel="noopener noreferrer" aria-label="Open original full-resolution 3D board visualisation for ' + escapeHtml(project.title) + '">' +
+      '<figure class="project-image layout-view ' + layoutShape + '"><a class="project-image-zoom" data-lightbox href="../' + escapeHtml(project.layout) + '" aria-label="Enlarge original full-resolution 2D PCB layout for ' + escapeHtml(project.title) + '">' +
+      '<img src="../' + escapeHtml(project.layout) + '" width="' + project.layoutWidth + '" height="' + project.layoutHeight + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="' + loading + '" decoding="async"' + priority + '></a>' +
+      '<figcaption><span>2D / PCB layout</span><span class="project-image-link-label">Enlarge image ↗</span></figcaption></figure>' +
+      '<figure class="project-image render-view ' + renderShape + '"><a class="project-image-zoom" data-lightbox href="../' + escapeHtml(project.render) + '" aria-label="Enlarge original full-resolution 3D board visualisation for ' + escapeHtml(project.title) + '">' +
       '<img src="../' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + loading + '" decoding="async"></a>' +
-      '<figcaption><span>3D board visualisation</span><span class="project-image-link-label">View full size ↗</span></figcaption></figure>' +
-      '</div></article>';
+      '<figcaption><span>3D / board visualisation</span><span class="project-image-link-label">Enlarge image ↗</span></figcaption></figure></div></article>';
   }).join("");
 }
-
+function portfolioProjectDetailPage(project) {
+  const prefix = "../../", detail = project.detail;
+  if (!detail || !Array.isArray(detail.designAreas) || !Array.isArray(detail.reviewPoints) || !Array.isArray(detail.questions)) throw new Error("Portfolio case-study copy is incomplete: " + project.id);
+  const trail = [["Home", ""], ["Portfolio", "portfolio/"], [project.title, "portfolio/" + project.id + "/"]];
+  const focus = project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
+  const areas = detail.designAreas.map((item, index) => '<article class="case-study-point"><span>0' + (index + 1) + '</span><div><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.copy) + '</p></div></article>').join("");
+  const checks = detail.reviewPoints.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
+  const questions = detail.questions.map((item) => [item.q, item.a]);
+  const view = (asset, alt, label, shapeClass, width, height) =>
+    '<figure class="case-study-image ' + shapeClass + '"><a data-lightbox href="' + prefix + escapeHtml(asset) + '" aria-label="Enlarge ' + escapeHtml(label) + ' for ' + escapeHtml(project.title) + '">' +
+    '<img src="' + prefix + escapeHtml(asset) + '" width="' + width + '" height="' + height + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async"></a>' +
+    '<figcaption><span>' + escapeHtml(label) + '</span><span>Open full view ↗</span></figcaption></figure>';
+  const layoutClass = project.layoutHeight / project.layoutWidth > 1.12 ? "layout-view is-portrait" : "layout-view";
+  const renderClass = project.renderHeight / project.renderWidth > 1.12 ? "render-view is-portrait" : "render-view";
+  const panel = {ariaLabel:"Project record summary",eyebrow:"PROJECT RECORD / "+project.number,title:"Design overview",
+    items:[["01","Project area",project.category],["02","Views provided","Original 2D layout and matching 3D visualisation"],["03","Record focus","Visible board features and design considerations"]],
+    note:"This project record describes the supplied design views. It does not imply unrecorded testing or production status."};
+  const body = pageHero(project.category,project.title,detail.intro,trail,"portfolio",2,panel) +
+    '<section class="sec case-study-overview"><div class="wrap case-study-overview-grid"><div><span class="kick">PROJECT INTENT</span><h2>What this board is designed to bring together.</h2><p>' + escapeHtml(detail.intent) + '</p><ul class="project-focus case-study-focus">' + focus + '</ul></div>' +
+    '<aside class="case-study-facts"><span class="kick">DESIGN RECORD</span><dl><div><dt>Project</dt><dd>' + escapeHtml(project.title) + '</dd></div><div><dt>Engineering area</dt><dd>' + escapeHtml(project.category) + '</dd></div><div><dt>Visual material</dt><dd>2D layout + 3D visualisation</dd></div><div><dt>Review status</dt><dd>Design views presented for discussion</dd></div></dl></aside></div></section>' +
+    '<section class="sec sec-soft case-study-visuals"><div class="wrap"><div class="sec-h"><span class="kick">DESIGN VIEWS</span><h2>Read the layout and 3D view together.</h2><p>The 2D view communicates board arrangement and footprint placement. The 3D view helps explain component presentation and approximate physical form. Open either image to inspect the original file at full resolution.</p></div><div class="case-study-image-grid">' +
+    view(project.layout,project.layoutAlt,"2D / PCB layout",layoutClass,project.layoutWidth,project.layoutHeight) +
+    view(project.render,project.renderAlt,"3D / board visualisation",renderClass,project.renderWidth,project.renderHeight) + '</div></div></section>' +
+    '<section class="sec"><div class="wrap case-study-details"><div><span class="kick">ENGINEERING CONTEXT</span><h2>Design areas worth reviewing.</h2><div class="case-study-point-list">' + areas + '</div></div>' +
+    '<aside class="case-study-review"><span class="kick">REVIEW CHECKLIST</span><h3>Questions for the next engineering review.</h3><ul>' + checks + '</ul></aside></div></section>' +
+    '<section class="sec sec-soft"><div class="wrap"><div class="case-study-boundary"><span class="kick">SCOPE AND EVIDENCE</span><h2>What this project record does—and does not—claim.</h2><p>' + escapeHtml(detail.boundary) + '</p></div></div></section>' +
+    '<section class="sec faq-section"><div class="wrap"><div class="sec-h"><span class="kick">PROJECT QUESTIONS</span><h2>Questions about this design.</h2></div>' + faq(questions) + '</div></section>' +
+    ctaBand("Discuss a similar board or your own requirement.","Share the circuit, board files, product constraints or development goal. We can discuss a suitable engineering scope and the deliverables to define before work begins.",prefix);
+  const schema={"@context":"https://schema.org","@type":"CreativeWork","name":project.title,"description":project.summary,
+    "url":BASE+"portfolio/"+project.id+"/","image":[BASE+project.layout,BASE+project.render],"creator":{"@id":BASE+"#org"}};
+  renderPage("portfolio/"+project.id+"/",project.title+" | Linqore Engineering Portfolio",detail.intro,body,
+    [schema,breadcrumbSchema(trail),faqSchema(questions)],"portfolio");
+}
 function buildServicesOverview() {
   const cards = SERVICES.map((service) => {
     const item = contentServices.find((entry) => service.slug === serviceLinks.get(entry.t));
     const photo = SERVICE_IMAGES[service.slug] || SERVICE_IMAGES["product-design"];
-    return '<article class="service-overview-card"><figure class="service-overview-photo"><img src="' + escapeHtml(photo.src) +
-      '" alt="' + escapeHtml(photo.alt) + '" loading="lazy" decoding="async"><figcaption>ILLUSTRATIVE REFERENCE</figcaption></figure>' +
+    return '<article class="service-overview-card"><figure class="service-overview-photo"><img src="' + escapeHtml("../" + photo.src) +
+      '" alt="' + escapeHtml(photo.alt) + '" loading="lazy" decoding="async"><figcaption>ENGINEERING VISUAL</figcaption></figure>' +
       '<div class="service-overview-copy"><span class="ico-b">' + ICON[service.icon] + '</span><h3>' +
       escapeHtml(service.nav) + '</h3><p>' + escapeHtml(item.d) + '</p><a class="text-link" href="../' +
       service.slug + '/">View service details ' + ICON.arr + '</a></div></article>';
@@ -509,7 +536,7 @@ function buildServicePages() {
       '<article><span class="check">' + ICON.check + '</span><div><h3>' + escapeHtml(heading) +
       '</h3><p>' + escapeHtml(text) + '</p></div></article>'
     ).join("");
-    const serviceImage = '<figure class="service-feature-image"><img src="' + escapeHtml(photo.src) + '" alt="' +
+    const serviceImage = '<figure class="service-feature-image"><img src="' + escapeHtml("../" + photo.src) + '" alt="' +
       escapeHtml(photo.alt) + '" loading="lazy" decoding="async"><figcaption>ILLUSTRATIVE REFERENCE</figcaption></figure>';
     const workflow = SERVICE_WORKFLOWS[service.slug];
     const how = workflow ? howItWorksSection("HOW IT WORKS", workflow.title, workflow.intro, workflow.steps, workflow.note) : "";
@@ -590,31 +617,34 @@ function buildProducts() {
 function buildPortfolio() {
   const projects = portfolioProjectCards();
   const tools = DATA.portfolio.tools.map((group) =>
-    '<article class="portfolio-tool-card"><span class="kick">' + escapeHtml(group.title) + '</span>' +
-    '<p>' + escapeHtml(group.description) + '</p><ul class="tags">' +
-    group.items.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></article>'
+    '<article class="portfolio-tool-card"><span class="kick">' + escapeHtml(group.title) + '</span><p>' + escapeHtml(group.description) +
+    '</p><ul class="tags">' + group.items.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></article>'
   ).join("");
   const trail = [["Home", ""], ["Portfolio", "portfolio/"]];
-  const body = pageHero("Engineering portfolio", "PCB layouts and microcontroller development boards", DATA.portfolio.intro,
-    trail, "portfolio") +
-    '<section class="sec portfolio-section"><div class="wrap"><div class="sec-h"><span class="kick">Selected PCB work</span>' +
-    '<h2>From board layout to a visualised assembly.</h2><p>Each board below pairs its 2D layout with a corresponding 3D view so component placement, interfaces and board packaging can be reviewed together.</p></div>' +
-    '<div class="portfolio-project-list">' + projects + '</div>' +
-    '<p class="portfolio-note">' + escapeHtml(DATA.portfolio.note) + '</p></div></section>' +
-    howItWorksSection("HOW TO EXPLORE THE PORTFOLIO", "Read the layout and the 3D view together", "The paired images show different aspects of each board. Use them to understand the design arrangement, not as proof of electrical performance or manufacturing approval.", [
-      { title: "Inspect the 2D layout", description: "Review the board outline, component footprints, placement, routing and the arrangement shown in the PCB view." },
-      { title: "Compare the 3D view", description: "Look at component orientation, connector positions, approximate physical presentation and the relationship between parts." },
-      { title: "Review the design notes", description: "Read the stated design focus and limitations. Ask for further technical information where a decision depends on test or production evidence." }
-    ], "Portfolio images are design representations. Testing, fabrication status and field performance should only be stated when separately documented.") +
-    '<section class="sec sec-soft portfolio-tools-section"><div class="wrap"><div class="sec-h"><span class="kick">Design environments</span>' +
-    '<h2>Tools for electronics and product design.</h2><p>EDA and mechanical CAD tools are selected according to the project, design constraints and required handover.</p></div>' +
-    '<div class="portfolio-tool-grid">' + tools + '</div></div></section>' +
-    ctaBand("Have a board or product in mind?", "Share your schematic, board layout, product concept or existing prototype, and tell us the outcome you need.", "../");
-  renderPage("portfolio/", "PCB Portfolio | Original 2D Layouts and 3D Board Views | Linqore",
-    "Explore Linqore’s selected PCB portfolio: a battery charging and 12 V / 3 A motor control board, an ESP32-based development board and a PIC18F development board.",
-    body, [breadcrumbSchema(trail)], "portfolio");
+  const questions = [
+    ["What does each project record include?", "Each record pairs the supplied 2D PCB layout with its corresponding 3D visualisation, then explains the visible design focus and points to consider in a technical review."],
+    ["Do the images prove that a board has been electrically tested or manufactured?", "No. A PCB layout and 3D design view are design representations. They do not establish electrical test results, fabrication approval, assembly status, safety certification or performance in use."],
+    ["Can Linqore review an existing schematic or PCB?", "Yes. Share the available native design files, schematic, board revision and the outcome you need. Review, correction or redesign work is scoped separately after the material is understood."],
+    ["Can a similar board be developed for my product?", "A similar engineering task can be discussed. Component choices, current and voltage requirements, interfaces, enclosure limits, operating conditions and target deliverables must be defined for the actual application."]
+  ];
+  const body = pageHero("Engineering portfolio","Hardware design records, explained clearly",DATA.portfolio.intro,trail,"portfolio") +
+    '<section class="sec portfolio-section"><div class="wrap"><div class="sec-h"><span class="kick">SELECTED BOARD WORK</span><h2>Original layout and 3D views. One record for each design.</h2>' +
+    '<p>Explore the three supplied PCB projects. Each project page separates what can be seen in the design from the engineering questions that would need to be checked before a prototype or production decision.</p></div>' +
+    '<div class="portfolio-project-list">' + projects + '</div><p class="portfolio-note">' + escapeHtml(DATA.portfolio.note) + '</p></div></section>' +
+    howItWorksSection("HOW TO REVIEW A DESIGN","Use the views as evidence of layout—not as a performance claim","A useful review reads the electronic layout and the physical presentation together, then checks project-specific constraints in the native design files and on the intended hardware.",[
+      {title:"Read the 2D layout",description:"Inspect the board outline, component footprints, connector positions, signal routing and the way the functional sections are arranged."},
+      {title:"Compare the 3D view",description:"Check component orientation, mechanical clearance, connector access and the relationship between the board and its physical components."},
+      {title:"Check the actual requirements",description:"Confirm electrical ratings, thermal limits, interfaces, assembly constraints, design-rule results and prototype test needs against the intended application."}
+    ],"A visualisation is useful for communication, but electrical verification, physical inspection and prototype testing remain separate engineering activities.") +
+    '<section class="sec sec-soft portfolio-tools-section"><div class="wrap"><div class="sec-h"><span class="kick">DESIGN ENVIRONMENTS</span><h2>Tools and platforms represented in the work.</h2>' +
+    '<p>Tools are selected according to the project, the existing source files and the required handover. The list below identifies the environments relevant to the supplied portfolio records.</p></div><div class="portfolio-tool-grid">' + tools + '</div></div></section>' +
+    '<section class="sec faq-section"><div class="wrap"><div class="sec-h"><span class="kick">PORTFOLIO FAQ</span><h2>Clear answers about the work shown.</h2><p>We separate visible design material from test, manufacturing and delivery claims so visitors can evaluate the work fairly.</p></div>' + faq(questions) + '</div></section>' +
+    ctaBand("Have a board or product requirement?","Share the schematic, board layout, product concept or existing prototype, and tell us what you need the design to achieve.","../");
+  renderPage("portfolio/","Engineering Portfolio | PCB Layouts and Hardware Case Studies | Linqore",
+    "Explore Linqore's PCB portfolio: original 2D layouts, 3D board views and technical case-study notes for a battery charger and motor-control board, ESP32 development board and PIC18F development board.",
+    body,[breadcrumbSchema(trail),faqSchema(questions)],"portfolio");
+  DATA.portfolio.projects.forEach(portfolioProjectDetailPage);
 }
-
 function homeProductsSection() {
   const cards = DATA.products.items.map((product) =>
     '<article class="home-product-card"><a class="home-product-image" href="products/' + escapeHtml(product.slug) + '/">' +
@@ -674,10 +704,10 @@ function buildHome() {
   }).join("");
   const body = [
     '<section class="studio-hero"><div class="wrap studio-hero-grid"><div class="studio-hero-copy"><span class="studio-kicker">LINQORE <i></i> PRODUCT ENGINEERING</span>',
-    '<h1>Engineering products with <em>clarity at every stage.</em></h1><p class="studio-hero-lead">Linqore provides mechanical design, embedded systems and PCB engineering as distinct services, with the option to coordinate them when a product needs an integrated solution.</p>',
-    '<div class="studio-actions"><a class="btn btn-p" href="contact/">Discuss a project '+ICON.arr+'</a><a class="studio-text-link" href="services/">Explore our capabilities</a></div><div class="studio-hero-tags"><span>Mechanical & CAD</span><span>Embedded systems</span><span>PCB engineering</span></div>',
+    '<h1>Engineering from <em>concept to clear handover.</em></h1><p class="studio-hero-lead">Linqore brings product design, embedded firmware and PCB engineering together when a physical product needs them to work as one. Start with a single engineering task or discuss a coordinated development scope.</p>',
+    '<div class="studio-actions"><a class="btn btn-p" href="contact/">Discuss a project '+ICON.arr+'</a><a class="studio-text-link" href="portfolio/">Explore our work</a></div><div class="studio-hero-tags"><span>Clear project scope</span><span>Defined deliverables</span><span>Documented handover</span></div>',
     '</div>' + homeDisciplineMap() + '</div></section>',
-    '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>ENGINEERING CAPABILITIES</span><b>Product development</b><i></i><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>PCB design</b></div></section>',
+    '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>HOW CLIENT WORK IS ORGANISED</span><b>Scope agreed before work</b><i></i><b>Review points defined</b><i></i><b>Deliverables listed</b><i></i><b>Handover documented</b></div></section>',
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One coordinated approach.</h2><p>Commission mechanical design, embedded development or PCB work on its own — or coordinate the disciplines when the product needs an integrated solution.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
     '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head studio-process-head"><div class="studio-process-heading"><span class="studio-kicker">HOW WE WORK</span><h2>A clear process, shaped around your product.</h2></div><div class="studio-process-intro"><p>We help you assess the idea, choose the right engineering services, and take the agreed work through review and handover.</p><p>Mechanical CAD, embedded systems and PCB design are distinct services. Commission one on its own or bring them together when your product needs an integrated solution. Follow-up support can be arranged after delivery.</p></div></div>'+steps+'<div class="studio-cycle-note"><b>Start where you are.</b><span>Bring us an early idea, a specific engineering task or an existing product that needs technical support. We will discuss the requirement and agree a suitable scope before work begins.</span></div></div></section>',
     homeProductsSection(),
@@ -718,9 +748,9 @@ function buildResearch() {
     ]) +
     '<section class="sec sec-soft research-library"><div class="wrap"><div class="sec-h"><span class="kick">Technical library</span><h2>Browse the engineering notes.</h2><p>Each note focuses on a practical decision, the factors to compare and the checks worth making before moving to the next stage.</p></div><nav class="research-toc" aria-label="Browse technical notes">' + toc + '</nav><div class="research-entry-list">' + notes + '</div></div></section>' +
     ctaBand("Working through a design decision?","Share your schematic, CAD model, firmware challenge or product requirement. We can discuss the right scope for a review or development task.","../");
-  renderPage("research/","Engineering Research and Technical Notes | Linqore",
-    "Practical engineering notes on microcontrollers, embedded firmware, PCB design and mechanical product development.",
-    body,[breadcrumbSchema([["Home",""],["Research","research/"]])],"research");
+  renderPage("research/","Research & Development | Engineering Notes | Linqore",
+    "Research and development notes on microcontrollers, embedded firmware, PCB design and mechanical product development.",
+    body,[breadcrumbSchema([["Home",""],["R&D","research/"]])],"research");
 }
 
 function buildAbout() {
@@ -730,7 +760,7 @@ function buildAbout() {
     "</h3><p>" + escapeHtml(value.d) + "</p></article>"
   ).join("");
   const body = pageHero("About Linqore", "Engineering support shaped around the product", DATA.about.intro,
-    [["Home", ""], ["About", "about/"]], "about") +
+    [["Home", ""], ["About us", "about/"]], "about") +
     '<section class="sec"><div class="wrap about-intro-grid"><div><span class="kick">Who we are</span><h2>Focused on the engineering behind useful products.</h2></div>' +
     '<div class="about-copy">' + story + "</div></div></section>" +
     '<section class="sec sec-soft"><div class="wrap"><div class="sec-h"><span class="kick">How we work</span><h2>Three principles guide each engagement.</h2></div>' +
@@ -830,9 +860,10 @@ function buildMetadata() {
   const pages = [
     "", "services/", "product-design/", "embedded-systems/", "pcb-design/",
     "products/", "products/solar-fault-detection/", "products/attendance-management/", "products/health-monitoring/",
-    "portfolio/", "research/", "about/", "contact/", "privacy/", "terms/"
+    "portfolio/", ...DATA.portfolio.projects.map((project) => "portfolio/" + project.id + "/"),
+    "research/", "about/", "contact/", "privacy/", "terms/"
   ];
-  const priority = { "": "1.0", "services/": "0.9", "products/": "0.9", "products/solar-fault-detection/": "0.75", "products/attendance-management/": "0.75", "products/health-monitoring/": "0.75", "portfolio/": "0.85", "research/": "0.8", "contact/": "0.9", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2" };
+  const priority = { "": "1.0", "services/": "0.9", "products/": "0.9", "products/solar-fault-detection/": "0.75", "products/attendance-management/": "0.75", "products/health-monitoring/": "0.75", "portfolio/": "0.9", "research/": "0.8", "contact/": "0.9", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2" };
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     pages.map((url) => '  <url><loc>' + BASE + url + '</loc><priority>' + (priority[url] || "0.8") + "</priority></url>").join("\n") +
     "\n</urlset>\n";
@@ -873,7 +904,7 @@ function build() {
     }
   }
   walk(OUT);
-  if (htmlFiles.length !== 16) throw new Error("Expected 15 site pages plus 404; built " + htmlFiles.length + " HTML files.");
+  if (htmlFiles.length !== 19) throw new Error("Expected 18 site pages plus 404; built " + htmlFiles.length + " HTML files.");
   const pageTitles = new Set();
   for (const file of htmlFiles) {
     const document = fs.readFileSync(file, "utf8");
@@ -893,7 +924,7 @@ function build() {
     "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest",
     "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
-    "services/index.html", "products/index.html", "products/solar-fault-detection/index.html", "products/attendance-management/index.html", "products/health-monitoring/index.html", "portfolio/index.html", "research/index.html", "about/index.html", "contact/index.html",
+    "services/index.html", "products/index.html", "products/solar-fault-detection/index.html", "products/attendance-management/index.html", "products/health-monitoring/index.html", "portfolio/index.html", ...DATA.portfolio.projects.map((project) => "portfolio/" + project.id + "/index.html"), "research/index.html", "about/index.html", "contact/index.html",
     "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
     "assets/portfolio/compact-controller-2d.png", "assets/portfolio/compact-controller-3d.png",
     "assets/portfolio/expansion-board-2d.png", "assets/portfolio/expansion-board-3d.png",
@@ -946,6 +977,10 @@ function build() {
     }
   }
 
+  for (const visual of ["engineering-system.svg", "product-design.svg", "embedded-systems.svg", "pcb-design.svg"]) {
+    const visualPath = path.join(ROOT, "assets/illustrations", visual);
+    if (!fs.existsSync(visualPath) || fs.statSync(visualPath).size < 1000) throw new Error("Engineering illustration is missing or incomplete: " + visual);
+  }
   const cssSource = fs.readFileSync(path.join(ROOT, "assets/site.css"), "utf8");
   if (cssSource.split("{").length !== cssSource.split("}").length) throw new Error("Unbalanced CSS rule braces.");
   if (cssSource.includes(".studio-process-grid") || cssSource.includes(".studio-step")) throw new Error("Obsolete workflow CSS remains in the stylesheet.");
@@ -1005,8 +1040,17 @@ function build() {
   if (homeHtml.includes("home-work-grid") || homeHtml.includes("portfolio-project")) {
     throw new Error("Portfolio content must not be duplicated on the homepage.");
   }
-  if (!portfolioHtml.includes('class="portfolio-project-list"')) {
-    throw new Error("The Portfolio page is missing its board collection.");
+  if (!portfolioHtml.includes('class="portfolio-project-list"') || !portfolioHtml.includes("Clear answers about the work shown.")) throw new Error("The Portfolio page is missing its board collection or project guidance.");
+  const mainNavigation = homeHtml.split('<nav class="nav" id="nav"')[1]?.split("</nav>")[0] || "";
+  const requiredNavigation = ['href=""', 'Services ', 'href="portfolio/">Portfolio</a>', 'href="#process">How it works</a>', 'href="research/">R&amp;D</a>', 'href="about/">About us</a>', 'href="contact/">Contact</a>'];
+  for (const item of requiredNavigation) if (!mainNavigation.includes(item)) throw new Error("Main navigation is missing: " + item);
+  if (mainNavigation.includes('href="products/"') || mainNavigation.includes('>Products</a>') || mainNavigation.includes('>Research</a>')) throw new Error("Extra items remain in the main navigation.");
+  for (const project of DATA.portfolio.projects) {
+    const projectPath = "portfolio/" + project.id + "/index.html";
+    const projectHtml = fs.readFileSync(path.join(OUT, projectPath), "utf8");
+    if (!projectHtml.includes('class="case-study-image-grid"') || !projectHtml.includes("SCOPE AND EVIDENCE") ||
+        !projectHtml.includes('src="../../' + project.layout + '"') || !projectHtml.includes('src="../../' + project.render + '"')) throw new Error("Portfolio case-study page is incomplete: " + project.id);
+    if (!fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8").includes(BASE + "portfolio/" + project.id + "/")) throw new Error("Portfolio case-study page is missing from sitemap: " + project.id);
   }
   const serviceHtml = fs.readFileSync(path.join(OUT, "product-design", "index.html"), "utf8");
   const nestedProductHtml = fs.readFileSync(path.join(OUT, "products", "attendance-management", "index.html"), "utf8");
