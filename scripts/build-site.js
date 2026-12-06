@@ -952,8 +952,8 @@ function build() {
   if (!cssSource.includes(".step,.step:nth-child(even)") || !cssSource.includes(".studio-phase-grid{")) {
     throw new Error("Responsive workflow layout rules are missing.");
   }
-  const cssVariables = new Set([...cssSource.matchAll(/--([\\w-]+)\\s*:/g)].map((match) => match[1]));
-  const undefinedCssVariables = [...new Set([...cssSource.matchAll(/var\\(--([\\w-]+)(?:\\s*,[^)]*)?\\)/g)]
+  const cssVariables = new Set([...cssSource.matchAll(/--([\w-]+)\s*:/g)].map((match) => match[1]));
+  const undefinedCssVariables = [...new Set([...cssSource.matchAll(/var\(--([\w-]+)(?:\s*,[^)]*)?\)/g)]
     .map((match) => match[1]).filter((name) => !cssVariables.has(name)))];
   if (undefinedCssVariables.length) throw new Error("Undefined CSS custom properties: " + undefinedCssVariables.join(", "));
   const requiredThemeTokens = ["color-scheme:light", "--ink:#102a43", "--text:#40566b", "--muted:#596f84", "--paper:#ffffff", "--canvas:#f4f7fb", "--blue:#245f96"];
@@ -967,7 +967,7 @@ function build() {
       !cssSource.includes(".studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:1fr}")) {
     throw new Error("Tablet and mobile card grid rules are missing.");
   }
-  const cssHex = Object.fromEntries([...cssSource.matchAll(/--([\\w-]+):\\s*(#[0-9a-fA-F]{6})/g)]
+  const cssHex = Object.fromEntries([...cssSource.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)]
     .map((match) => [match[1], match[2]]));
   const luminance = (hex) => {
     const channels = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255)
