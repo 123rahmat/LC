@@ -20,8 +20,9 @@ const SERVICE_DEFS = [
     slug: "product-design",
     title: "Product design and development",
     short: "Turn a product idea into a considered mechanical design.",
-    image: "assets/illustrations/product-design.svg",
-    imageAlt: "Mechanical product enclosure and CAD assembly illustration",
+    image: "assets/hero/engineering-stages-sprite.webp",
+    imageAlt: "Exploded mechanical product enclosure and CAD assembly visual",
+    visualClass: "mechanical-crop",
     label: "MECHANICAL DESIGN",
     intro: "We help shape a product from its first requirements through concept development, mechanical CAD and prototype planning. The work considers how the product should function, how its parts fit together and what needs to be resolved before a prototype is made.",
     areas: [
@@ -37,8 +38,9 @@ const SERVICE_DEFS = [
     slug: "embedded-systems",
     title: "Embedded systems solutions",
     short: "Develop the firmware and device logic behind connected hardware.",
-    image: "assets/illustrations/embedded-systems.svg",
-    imageAlt: "Microcontroller board with embedded interface illustration",
+    image: "assets/hero/engineering-stages-sprite.webp",
+    imageAlt: "Electronic circuit board with controller and interface components visual",
+    visualClass: "electronics-crop",
     label: "FIRMWARE & DEVICE CONTROL",
     intro: "We develop embedded firmware for microcontroller-based products, bringing sensors, actuators, control logic and communication interfaces together. Platform and firmware structure are selected against the device behaviour, timing, power and interface requirements.",
     areas: [
@@ -54,8 +56,9 @@ const SERVICE_DEFS = [
     slug: "pcb-design",
     title: "PCB design and electronics",
     short: "Develop the circuit and board layout for practical hardware.",
-    image: "assets/illustrations/pcb-design.svg",
-    imageAlt: "PCB circuit traces and electronic component placement illustration",
+    image: "assets/portfolio/compact-controller-3d.png",
+    imageAlt: "Three-dimensional rendered microcontroller PCB design from the Linqore portfolio",
+    visualClass: "pcb-render",
     label: "CIRCUIT & PCB ENGINEERING",
     intro: "We develop electronic circuits and PCB layouts around the function, components and physical constraints of the device. The work can start from a requirement or an existing schematic and proceed through component selection, placement, routing and an agreed fabrication-file handover.",
     areas: [
@@ -113,7 +116,7 @@ function pageIntro(eyebrow, title, description, trail, imageSrc, imageAlt, depth
 }
 function serviceCard(service, rel, number) {
   return '<article class="service-card" data-reveal><a class="service-card-media" href="' + rel + service.slug + '/">' +
-    img(service.image, service.imageAlt, "", false) + '<span class="media-index">0' + number + '</span></a>' +
+    img(service.image, service.imageAlt, "service-discipline-image " + service.visualClass, false) + '<span class="media-index">0' + number + '</span></a>' +
     '<div class="service-card-body"><div class="service-label">' + esc(service.label) + '</div>' +
     '<h3><a href="' + rel + service.slug + '/">' + esc(service.title) + '</a></h3>' +
     '<p>' + esc(service.short) + '</p><a class="text-link" href="' + rel + service.slug + '/">Explore capability ' + icon.arrow + '</a></div></article>';
@@ -235,16 +238,6 @@ function buildHome() {
     '<h3>' + esc(note.title) + '</h3><p>' + esc(note.summary) + '</p><span class="text-link">Read the note ' + icon.arrow + '</span></a>'
   ).join("");
   const homeFaq = DATA.faq.items.slice(0, 5);
-  const heroStages = [
-    ["stage-one", "01", "Mechanical design", "Exploded enclosure and mechanical CAD structure"],
-    ["stage-two", "02", "Electronics", "Electronic circuit and PCB component layout"],
-    ["stage-three", "03", "Hardware integration", "Internal hardware, wiring and device assembly"],
-    ["stage-four", "04", "Finished device", "Complete product form ready for engineering review"]
-  ].map((stage) =>
-    '<figure class="hero-stage-card ' + stage[0] + '" data-reveal><div class="hero-stage-art">' +
-    img("assets/hero/engineering-stages-sprite.webp", "", "hero-stage-image", false) + '</div>' +
-    '<figcaption><span>' + stage[1] + '</span><b>' + esc(stage[2]) + '</b></figcaption></figure>'
-  ).join("");
   const body = [
     '<section class="home-hero"><div class="hero-glow"></div><div class="container hero-grid"><div class="hero-copy">' +
       '<span class="hero-kicker"><i></i> PRODUCT ENGINEERING / ISLAMABAD, PAKISTAN</span>' +
@@ -252,13 +245,10 @@ function buildHome() {
       '<p class="hero-lead">Linqore brings mechanical product design, embedded systems and PCB engineering together to help turn a practical requirement into a considered hardware solution.</p>' +
       '<div class="hero-actions"><a class="button button-primary" href="portfolio/">Explore our work ' + icon.arrow + '</a>' +
       '<a class="button button-outline" href="#process">See how we work ' + icon.arrow + '</a></div>' +
-      '<div class="hero-proof"><span>' + icon.shield + ' Clear scope</span><span>' + icon.layers + ' Defined deliverables</span><span>' + icon.circuit + ' Technical handover</span></div></div>' +
+      '</div>' +
       '<div class="hero-visual-wrap"><figure class="hero-visual" data-reveal>' +
-      img("assets/hero/engineering-workflow.webp","Engineering product progression from mechanical design through electronics, embedded integration and the finished device","hero-workflow-image",true) +
-      '<figcaption><span>MECHANICAL DESIGN</span><i></i><span>ELECTRONICS</span><i></i><span>EMBEDDED CONTROL</span><i></i><span>INTEGRATION</span></figcaption></figure>' +
-      '<div class="hero-stage-heading"><span>FROM CONCEPT TO COMPLETE HARDWARE</span><i></i></div>' +
-      '<div class="hero-stage-strip" aria-label="Four stages of Linqore engineering work">' + heroStages + '</div>' +
-      '<div class="hero-visual-note"><span class="note-dot"></span><span>One product. Connected engineering disciplines.</span></div></div></div></section>',
+      img("assets/hero/engineering-workflow.webp","Linqore engineering process: mechanical product design, electronics, embedded hardware integration and a finished device","hero-workflow-image",true) +
+      '</figure></div></div></section>',
     '<section class="capability-ribbon"><div class="container capability-ribbon-inner">' +
       '<div class="capability-ribbon-heading"><span class="eyebrow">WHAT WE DEVELOP</span><p>Connected engineering disciplines for practical hardware.</p></div>' +
       '<div class="capability-items">' +
@@ -336,7 +326,7 @@ function buildServicePages() {
       '<span class="eyebrow">'+esc(service.label)+'</span><h1>'+esc(service.title)+'.</h1><p>'+esc(service.intro)+'</p>'+
       '<div class="hero-actions"><a class="button button-primary" href="../contact/?service='+encodeURIComponent(service.title)+'">Discuss this service '+icon.arrow+'</a>'+
       '<a class="text-link text-link-light" href="../portfolio/">Review project work '+icon.arrow+'</a></div></div>'+
-      '<figure class="service-hero-visual">'+img(service.image,service.imageAlt,"",true)+'<figcaption>'+esc(service.label)+' / LINQORE ENGINEERING</figcaption></figure></div></section>'+
+      '<figure class="service-hero-visual">'+img(service.image,service.imageAlt,"service-discipline-image " + service.visualClass,true)+'<figcaption>'+esc(service.label)+' / LINQORE ENGINEERING</figcaption></figure></div></section>'+
       '<section class="section"><div class="container"><div class="section-heading section-heading-split"><div><span class="eyebrow">SCOPE OF WORK</span><h2>What this discipline <em>covers.</em></h2></div>'+
       '<p>The exact tasks are selected against your requirement. These are the main areas we can review and develop within an agreed project scope.</p></div><div class="detail-areas">'+areas+'</div></div></section>'+
       '<section class="section section-soft"><div class="container deliverables-grid"><div><span class="eyebrow">TYPICAL OUTPUTS</span><h2>What can be included in the <em>handover.</em></h2>'+
@@ -515,7 +505,7 @@ function validate() {
     }
     return html;
   }).join("\n");
-  if(!full.includes("engineering-workflow.webp") || !full.includes("engineering-stages-sprite.webp") || !full.includes("hero-stage-strip")) throw new Error("Homepage engineering image sequence is missing.");
+  if(!full.includes("engineering-workflow.webp") || full.includes("hero-stage-strip") || full.includes("hero-visual-note")) throw new Error("Homepage must use one single engineering hero image.");
   if(!full.includes('id="process"')) throw new Error("Engineering process section is missing.");
   if(!full.includes("Battery Charging &amp; 12 V / 3 A Motor Control Board")) throw new Error("Portfolio content is missing.");
   if(full.includes("id=\"f-product\"")||full.includes('name="product"')) throw new Error("Retired product selection remains in a form.");
@@ -531,9 +521,6 @@ function validate() {
     "assets/logo.svg", "assets/brand-mark.svg",
     "assets/illustrations/engineering-cycle.svg",
     "assets/illustrations/engineering-system.svg",
-    "assets/illustrations/product-design.svg",
-    "assets/illustrations/embedded-systems.svg",
-    "assets/illustrations/pcb-design.svg",
     "assets/illustrations/research-lab.svg",
     "assets/hero/engineering-workflow.webp",
     "assets/hero/engineering-stages-sprite.webp",
@@ -564,10 +551,8 @@ function validate() {
   new vm.Script(js,{filename:"assets/site.js"});
   if(!js.includes("formsubmit.co/ajax")) throw new Error("Contact form handler is missing.");
   const hero=path.join(OUT,"assets/hero/engineering-workflow.webp");
-  const stages=path.join(OUT,"assets/hero/engineering-stages-sprite.webp");
   if(!fs.existsSync(hero)||fs.statSync(hero).size<5000) throw new Error("Homepage engineering hero image is missing or too small.");
-  if(!fs.existsSync(stages)||fs.statSync(stages).size<5000) throw new Error("Homepage engineering stage images are missing or too small.");
-  if(!css.includes("hero-stage-art") || !css.includes("stagePulse")) throw new Error("Homepage stage image animation styles are missing.");
+  if(!css.includes("service-discipline-image") || !css.includes("singleHeroDrift")) throw new Error("Service photography or homepage hero motion styles are missing.");
   if(!css.includes(".hero-stage-image")) throw new Error("The individual hero stage images are not styled.");
   console.log("Built and validated "+htmlFiles.length+" HTML documents. Product catalogue removed; original PCB case studies retained.");
 }
