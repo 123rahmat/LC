@@ -570,7 +570,7 @@ em{color:var(--blue);font-style:normal}
 }
 
 /* Replace cartoon discipline icons with rendered engineering visuals. */
-.service-card-media{position:relative;isolation:isolate;min-height:225px;background:#071b33}
+.service-card-media{position:relative;isolation:isolate;height:auto;min-height:0;aspect-ratio:16/9;padding:0;background:#071b33}
 .service-card-media .service-discipline-image{display:block;width:100%;height:100%;object-fit:contain}
 .service-card-media .service-discipline-image.mechanical-crop,
 .service-card-media .service-discipline-image.electronics-crop{
@@ -578,8 +578,8 @@ em{color:var(--blue);font-style:normal}
 }
 .service-card-media .service-discipline-image.mechanical-crop{transform:translate(0,0)}
 .service-card-media .service-discipline-image.electronics-crop{transform:translateX(-50%)}
-.service-card-media .service-discipline-image.pcb-render{padding:13px;background:#f4f7fa;object-fit:contain}
-.service-hero-visual{position:relative;aspect-ratio:16/9;overflow:hidden;background:#071b33}
+.service-card-media .service-discipline-image.pcb-render{padding:15px;background:#f4f7fa;object-fit:contain}
+.service-hero-visual{position:relative;aspect-ratio:16/9;overflow:hidden;padding:0;background:#071b33}
 .service-hero-visual .service-discipline-image{display:block;width:100%;height:100%;object-fit:contain}
 .service-hero-visual .service-discipline-image.mechanical-crop,
 .service-hero-visual .service-discipline-image.electronics-crop{
@@ -613,7 +613,7 @@ img{height:auto}
   .hero-grid{gap:28px}
   .hero-visual{border-radius:13px}
   .hero-workflow-image{border-radius:12px;animation:none}
-  .service-card-media{height:215px;min-height:215px}
+  .service-card-media{height:auto;min-height:0;aspect-ratio:16/9}
   .service-hero-visual{aspect-ratio:16/10}
 }
 @media(prefers-reduced-motion:reduce){
