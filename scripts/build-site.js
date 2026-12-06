@@ -349,9 +349,6 @@ const HERO_PANELS = {
   "pcb-design": { ariaLabel: "PCB design workflow overview", eyebrow: "PCB DESIGN", title: "From circuit to board",
     items: [["01","Circuit","Requirements, schematic and components"],["02","Layout","Placement, routing and mechanical fit"],["03","Release","Design checks and fabrication data"]],
     note: "ERC and DRC checks support engineering review; they do not replace it or guarantee product performance." },
-  products: { ariaLabel: "Featured engineering system areas", eyebrow: "FEATURED SYSTEMS", title: "Three practical system areas",
-    items: [["01","Solar fault detection","Measure, evaluate and publish operating data"],["02","Attendance management","Capture, transfer and store attendance events"],["03","Health monitoring","Collect readings and communicate information"]],
-    note: "Each system has its own architecture, operating sequence and engineering considerations." },
   portfolio: { ariaLabel: "How to review the engineering portfolio", eyebrow: "PORTFOLIO RECORDS", title: "Two views of each board",
     items: [["01","2D PCB layout","Placement, routing and board arrangement"],["02","3D visualisation","Component positions and physical presentation"],["03","Project notes","Design focus and stated limitations"]],
     note: "The images show design views, not independent electrical test results or production approval." },
@@ -370,19 +367,13 @@ const HERO_PANELS = {
 };
 
 const HERO_VISUALS = {
-  services:{layout:"trio",label:"PRODUCT ENGINEERING / SELECTED BOARD WORK",images:[
-    {src:"assets/portfolio/compact-controller-3d.png",alt:"ESP32 development board render",width:4048,height:2328},
-    {src:"assets/portfolio/battery-board-3d.png",alt:"Battery and motor control board render",width:2114,height:914},
-    {src:"assets/portfolio/expansion-board-3d.png",alt:"PIC18F development board render",width:2120,height:2241}]},
-  "product-design":{layout:"single",label:"PRODUCT / HARDWARE INTEGRATION",images:[{src:"assets/portfolio/battery-board-3d.png",alt:"Hardware board render showing component arrangement",width:2114,height:914}]},
-  "embedded-systems":{layout:"single",label:"EMBEDDED / ESP32 DEVELOPMENT",images:[{src:"assets/portfolio/compact-controller-3d.png",alt:"Three-dimensional ESP32 development board render",width:4048,height:2328}]},
-  "pcb-design":{layout:"pair",label:"PCB / LAYOUT AND PHYSICAL VIEW",images:[
-    {src:"assets/portfolio/battery-board-2d.png",alt:"Original battery motor control PCB layout",width:3054,height:1623},
-    {src:"assets/portfolio/battery-board-3d.png",alt:"Three-dimensional battery motor control board render",width:2114,height:914}]},
-  products:{layout:"trio",label:"SYSTEMS / EMBEDDED HARDWARE",images:[
-    {src:"assets/portfolio/battery-board-3d.png",alt:"Power electronics board render",width:2114,height:914},
-    {src:"assets/portfolio/compact-controller-3d.png",alt:"ESP32 board render",width:4048,height:2328},
-    {src:"assets/portfolio/expansion-board-3d.png",alt:"PIC18F board render",width:2120,height:2241}]},
+  services:{layout:"trio",label:"ENGINEERING CAPABILITIES / THREE DISCIPLINES",images:[
+    {src:"assets/illustrations/product-design.svg",alt:"Mechanical product design and enclosure CAD illustration",width:720,height:460},
+    {src:"assets/illustrations/embedded-systems.svg",alt:"Embedded controller and firmware interface illustration",width:720,height:460},
+    {src:"assets/illustrations/pcb-design.svg",alt:"PCB schematic and layout engineering illustration",width:720,height:460}]},
+  "product-design":{layout:"single",label:"PRODUCT DESIGN / MECHANICAL CAD",images:[{src:"assets/illustrations/product-design.svg",alt:"Mechanical product enclosure and CAD assembly illustration",width:720,height:460}]},
+  "embedded-systems":{layout:"single",label:"EMBEDDED SYSTEMS / FIRMWARE",images:[{src:"assets/illustrations/embedded-systems.svg",alt:"Microcontroller, peripheral and firmware interface illustration",width:720,height:460}]},
+  "pcb-design":{layout:"single",label:"PCB ENGINEERING / CIRCUIT TO LAYOUT",images:[{src:"assets/illustrations/pcb-design.svg",alt:"PCB design illustration showing circuit traces and component placement",width:720,height:460}]},
   portfolio:{layout:"trio",label:"SELECTED HARDWARE / THREE PROJECT RECORDS",images:[
     {src:"assets/portfolio/battery-board-3d.png",alt:"Battery motor control 3D design view",width:2114,height:914},
     {src:"assets/portfolio/compact-controller-3d.png",alt:"ESP32 3D design view",width:4048,height:2328},
@@ -394,10 +385,12 @@ const HERO_VISUALS = {
   "project-pic18f-development":{layout:"pair",label:"PIC18F / DEVELOPMENT HARDWARE",images:[
     {src:"assets/portfolio/expansion-board-2d.png",alt:"PIC18F 2D layout",width:1083,height:1677},{src:"assets/portfolio/expansion-board-3d.png",alt:"PIC18F 3D render",width:2120,height:2241}]},
   research:{layout:"pair",label:"R&D / DESIGN REVIEW",images:[
-    {src:"assets/illustrations/research-lab.svg",alt:"Electronics prototyping measurement illustration",width:720,height:460},{src:"assets/portfolio/expansion-board-3d.png",alt:"PIC18F board render",width:2120,height:2241}]},
+    {src:"assets/illustrations/research-lab.svg",alt:"Electronics prototyping measurement illustration",width:720,height:460},{src:"assets/illustrations/engineering-system.svg",alt:"Engineering system architecture illustration",width:900,height:680}]},
   about:{layout:"trio",label:"LINQORE / ENGINEERING DISCIPLINES",images:[
-    {src:"assets/portfolio/battery-board-3d.png",alt:"Power electronics design",width:2114,height:914},{src:"assets/portfolio/compact-controller-3d.png",alt:"Embedded controller design",width:4048,height:2328},{src:"assets/portfolio/expansion-board-3d.png",alt:"Microcontroller board design",width:2120,height:2241}]},
-  contact:{layout:"single",label:"START WITH A PRODUCT REQUIREMENT",images:[{src:"assets/portfolio/compact-controller-3d.png",alt:"ESP32 development board render",width:4048,height:2328}]}
+    {src:"assets/illustrations/product-design.svg",alt:"Product design and mechanical CAD illustration",width:720,height:460},
+    {src:"assets/illustrations/embedded-systems.svg",alt:"Embedded systems and firmware illustration",width:720,height:460},
+    {src:"assets/illustrations/pcb-design.svg",alt:"PCB engineering illustration",width:720,height:460}]},
+  contact:{layout:"single",label:"START WITH A CLEAR ENGINEERING BRIEF",images:[{src:"assets/illustrations/engineering-cycle.svg",alt:"Engineering process from requirements through design and review",width:900,height:680}]}
 };
 function heroMediaMarkup(artKind,visualOverride,panel) {
   const visual=visualOverride || HERO_VISUALS[artKind];
@@ -1019,6 +1012,14 @@ function build() {
       if (project[view + "Width"] !== dimensions.width || project[view + "Height"] !== dimensions.height) throw new Error("Incorrect declared image dimensions: " + asset);
       if (!portfolioHtml.includes('src="' + BASE + asset + '"')) throw new Error("Portfolio page does not use source PNG: " + asset);
       if (homeHtml.includes('src="' + asset + '"')) throw new Error("Portfolio images must not be duplicated on the homepage: " + asset);
+    }
+  }
+
+  for (const file of htmlFiles) {
+    const pageHtml = fs.readFileSync(file, "utf8");
+    const isPortfolioRecord = file.includes(path.join("portfolio", ""));
+    if (!isPortfolioRecord && /src="[^"]*assets\/portfolio\/[^"]+\.png"/.test(pageHtml)) {
+      throw new Error("Original PCB project imagery must only appear in the Portfolio section: " + file);
     }
   }
 
