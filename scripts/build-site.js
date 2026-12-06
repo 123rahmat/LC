@@ -500,6 +500,32 @@ function validate() {
       if(!html.includes(BASE+file)) throw new Error("Project image not used on its case study: "+file);
     }
   }
+  const requiredVisuals = [
+    "assets/logo.svg", "assets/brand-mark.svg",
+    "assets/illustrations/engineering-cycle.svg",
+    "assets/illustrations/engineering-system.svg",
+    "assets/illustrations/product-design.svg",
+    "assets/illustrations/embedded-systems.svg",
+    "assets/illustrations/pcb-design.svg",
+    "assets/illustrations/research-lab.svg",
+    "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
+    "assets/portfolio/compact-controller-2d.png", "assets/portfolio/compact-controller-3d.png",
+    "assets/portfolio/expansion-board-2d.png", "assets/portfolio/expansion-board-3d.png"
+  ];
+  for (const visual of requiredVisuals) {
+    if (!fs.existsSync(path.join(ROOT, visual))) throw new Error("Required website visual is missing: " + visual);
+  }
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, "utf8");
+    for (const match of html.matchAll(/<img\\b[^>]*\\bsrc="([^"]+)"/g)) {
+      const source = match[1];
+      if (source.startsWith("data:")) continue;
+      const localPath = source.startsWith(BASE)
+        ? path.join(ROOT, source.slice(BASE.length))
+        : path.resolve(path.dirname(file), source);
+      if (!fs.existsSync(localPath)) throw new Error("Generated image points to a missing local asset: " + source + " in " + file);
+    }
+  }
   const css=fs.readFileSync(path.join(ROOT,"assets/site.css"),"utf8");
   if(css.split("{").length!==css.split("}").length) throw new Error("Unbalanced CSS rules.");
   for(const term of ["--navy-950:","--blue:","@media(max-width:860px)","@media(max-width:600px)","prefers-reduced-motion"]) {
