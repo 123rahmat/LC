@@ -557,65 +557,23 @@ em{color:var(--blue);font-style:normal}
 
 
 
-/* Clean single-image homepage hero */
-.home-hero{padding:clamp(54px,6.5vw,82px) 0 68px}
-.hero-grid{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(34px,4vw,58px)}
-.hero-visual-wrap{width:100%;max-width:790px;margin-left:auto}
-.hero-visual{position:relative;overflow:hidden;margin:0;padding:0;border:1px solid rgba(150,207,246,.28);border-radius:18px;background:#071b33;box-shadow:0 28px 74px rgba(0,0,0,.32);transform:none}
-.hero-visual:before{display:none}
-.hero-workflow-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:17px;filter:saturate(1.04) contrast(1.04);animation:singleHeroDrift 16s ease-in-out infinite alternate}
-@keyframes singleHeroDrift{
-  from{transform:scale(1.005);filter:saturate(1.02) contrast(1.02)}
-  to{transform:scale(1.045);filter:saturate(1.1) contrast(1.045)}
-}
-
-/* Replace cartoon discipline icons with rendered engineering visuals. */
-.service-card-media{position:relative;isolation:isolate;height:auto;min-height:0;aspect-ratio:16/9;padding:0;background:#071b33}
-.service-card-media .service-discipline-image{display:block;width:100%;height:100%;object-fit:contain}
-.service-card-media .service-discipline-image.mechanical-crop,
-.service-card-media .service-discipline-image.electronics-crop{
-  position:absolute;top:0;left:0;width:200%!important;height:200%!important;max-width:none;max-height:none;object-fit:cover
-}
-.service-card-media .service-discipline-image.mechanical-crop{transform:translate(0,0)}
-.service-card-media .service-discipline-image.electronics-crop{transform:translateX(-50%)}
-.service-card-media .service-discipline-image.pcb-render{padding:15px;background:#f4f7fa;object-fit:contain}
-.service-hero-visual{position:relative;aspect-ratio:16/9;overflow:hidden;padding:0;background:#071b33}
-.service-hero-visual .service-discipline-image{display:block;width:100%;height:100%;object-fit:contain}
-.service-hero-visual .service-discipline-image.mechanical-crop,
-.service-hero-visual .service-discipline-image.electronics-crop{
-  position:absolute;top:0;left:0;width:200%!important;height:200%!important;max-width:none;max-height:none;object-fit:cover
-}
-.service-hero-visual .service-discipline-image.mechanical-crop{transform:translate(0,0)}
-.service-hero-visual .service-discipline-image.electronics-crop{transform:translateX(-50%)}
-.service-hero-visual .service-discipline-image.pcb-render{padding:18px;background:#f4f7fa;object-fit:contain}
-
-/* Image sizing, overflow and header consistency across all routes. */
-.site-header{width:100%}
-.header-inner{min-width:0}
-.primary-nav{min-width:0}
-.primary-nav>a{line-height:1.35}
-main{min-width:0;overflow:clip}
-figure{max-width:100%}
-img{height:auto}
-.project-visual img{height:100%;aspect-ratio:auto}
-.service-card-media,.service-hero-visual,.subhero-visual{min-width:0}
-@media(max-width:1100px){
-  .hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:34px}
-}
-@media(max-width:860px){
-  .hero-grid{grid-template-columns:1fr;gap:32px}
-  .hero-copy{max-width:760px}
-  .hero-visual-wrap{max-width:850px;margin-inline:auto}
-  .hero-visual{transform:none}
-}
-@media(max-width:600px){
-  .home-hero{padding:42px 0 49px}
-  .hero-grid{gap:28px}
-  .hero-visual{border-radius:13px}
-  .hero-workflow-image{border-radius:12px;animation:none}
-  .service-card-media{height:auto;min-height:0;aspect-ratio:16/9}
-  .service-hero-visual{aspect-ratio:16/10}
-}
-@media(prefers-reduced-motion:reduce){
-  .hero-workflow-image{animation:none!important;transform:none!important}
-}
+/* Blend the workflow artwork into the whole hero region instead of a separate card. */
+.home-hero{position:relative;display:flex;align-items:center;min-height:560px;overflow:hidden;padding:clamp(86px,10vw,138px) 0;background-color:#06182e;background-image:linear-gradient(90deg,rgba(6,24,46,.99) 0%,rgba(6,24,46,.95) 31%,rgba(6,24,46,.76) 54%,rgba(6,24,46,.32) 100%),url("hero/engineering-workflow.webp");background-position:center,right center;background-size:cover,cover;background-repeat:no-repeat;color:#fff}
+.home-hero:before{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(141,191,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(141,191,230,.045) 1px,transparent 1px);background-size:42px 42px;content:"";pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 38%,#000)}
+.home-hero:after{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 82% 45%,rgba(23,121,190,.22),transparent 48%);content:"";pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:block;width:100%}.hero-copy{position:relative;z-index:2;max-width:720px}.hero-copy h1{max-width:680px}.hero-lead{max-width:610px}
+.hero-visual-wrap,.hero-visual,.hero-workflow-image{display:none!important}
+/* Three dedicated, crisp vector service illustrations. */
+.service-card-media{position:relative;display:block;isolation:isolate;width:100%;height:auto;min-height:0;aspect-ratio:16/9;overflow:hidden;padding:0;background:#081d33}
+.service-card-media .service-illustration{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;transition:transform .4s ease}
+.service-card:hover .service-card-media .service-illustration{transform:scale(1.025)}.media-index{z-index:2}
+.services-grid-page .service-card-media{height:auto;min-height:0;aspect-ratio:16/9}
+.service-hero-visual{overflow:hidden;margin:0;padding:0;border:1px solid rgba(155,204,239,.25);border-radius:18px;background:#071b33;box-shadow:0 24px 64px rgba(0,0,0,.22)}
+.service-hero-visual .service-illustration{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0;background:#071b33}
+.service-hero-visual figcaption{padding:12px 16px 13px;border-top:1px solid rgba(155,204,239,.17);color:#a7c5dd;font:500 9px/1.5 var(--mono);letter-spacing:.12em}
+.site-header{width:100%}.header-inner,.primary-nav{min-width:0}.primary-nav>a{line-height:1.35}main{min-width:0;overflow:clip}
+figure,img{max-width:100%}img{height:auto}.project-visual img{height:100%;aspect-ratio:auto}.service-card-media,.service-hero-visual,.subhero-visual{min-width:0}
+@media(max-width:1100px){.home-hero{min-height:520px;background-position:center,62% center}.hero-copy{max-width:680px}}
+@media(max-width:860px){.home-hero{min-height:520px;padding:78px 0 82px;background-position:center,67% center;background-image:linear-gradient(90deg,rgba(6,24,46,.98) 0%,rgba(6,24,46,.9) 48%,rgba(6,24,46,.64) 100%),url("hero/engineering-workflow.webp")}.hero-grid{display:block}.hero-copy{max-width:680px}}
+@media(max-width:600px){.home-hero{min-height:0;padding:58px 0 64px;background-position:center,68% center;background-image:linear-gradient(90deg,rgba(6,24,46,.98) 0%,rgba(6,24,46,.94) 58%,rgba(6,24,46,.8) 100%),url("hero/engineering-workflow.webp")}.hero-copy h1{font-size:clamp(40px,11vw,55px)}.hero-lead{font-size:15px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}.service-card-media,.services-grid-page .service-card-media{height:auto;min-height:0;aspect-ratio:16/9}.service-hero-visual .service-illustration{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.service-card-media .service-illustration{transition:none}}
