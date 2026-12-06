@@ -508,6 +508,21 @@ function validate() {
   if(!full.includes("engineering-workflow.webp") || full.includes("hero-stage-strip") || full.includes("hero-visual-note")) throw new Error("Homepage must use one single engineering hero image.");
   if(!full.includes('id="process"')) throw new Error("Engineering process section is missing.");
   if(!full.includes("Battery Charging &amp; 12 V / 3 A Motor Control Board")) throw new Error("Portfolio content is missing.");
+  const homeHtml = fs.readFileSync(path.join(OUT,"index.html"),"utf8");
+  if ((homeHtml.match(/hero-workflow-image/g) || []).length !== 1) throw new Error("Homepage must show one clear hero image.");
+  if (/hero-stage-card|hero-stage-strip|hero-visual-note|hero-proof/.test(homeHtml)) throw new Error("Old miniature hero elements remain on the homepage.");
+  if (!homeHtml.includes("WHAT WE DEVELOP") || (homeHtml.match(/class="capability-item"/g) || []).length !== 5) throw new Error("The five-item capability strip is incomplete.");
+  const serviceVisuals = [
+    ["product-design","assets/hero/engineering-stages-sprite.webp"],
+    ["embedded-systems","assets/hero/engineering-stages-sprite.webp"],
+    ["pcb-design","assets/portfolio/compact-controller-3d.png"]
+  ];
+  for (const item of serviceVisuals) {
+    const page = fs.readFileSync(path.join(OUT,item[0],"index.html"),"utf8");
+    if (!page.includes(item[1])) throw new Error("Required service visual missing from " + item[0] + ".");
+  }
+  if (/product-design\.svg|embedded-systems\.svg|pcb-design\.svg/.test(full)) throw new Error("Obsolete cartoon service illustrations remain in generated pages.");
+
   if(full.includes("id=\"f-product\"")||full.includes('name="product"')) throw new Error("Retired product selection remains in a form.");
   for(const project of DATA.portfolio.projects) {
     for(const file of [project.layout,project.render]) {
