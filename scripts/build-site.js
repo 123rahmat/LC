@@ -952,6 +952,39 @@ function build() {
   if (!cssSource.includes(".step,.step:nth-child(even)") || !cssSource.includes(".studio-phase-grid{")) {
     throw new Error("Responsive workflow layout rules are missing.");
   }
+  const cssVariables = new Set([...cssSource.matchAll(/--([\\w-]+)\\s*:/g)].map((match) => match[1]));
+  const undefinedCssVariables = [...new Set([...cssSource.matchAll(/var\\(--([\\w-]+)(?:\\s*,[^)]*)?\\)/g)]
+    .map((match) => match[1]).filter((name) => !cssVariables.has(name)))];
+  if (undefinedCssVariables.length) throw new Error("Undefined CSS custom properties: " + undefinedCssVariables.join(", "));
+  const requiredThemeTokens = ["color-scheme:light", "--ink:#102a43", "--text:#40566b", "--muted:#596f84", "--paper:#ffffff", "--canvas:#f4f7fb", "--blue:#245f96"];
+  for (const token of requiredThemeTokens) {
+    if (!cssSource.includes(token)) throw new Error("Accessible light theme token is missing: " + token);
+  }
+  for (const breakpoint of ["@media(max-width:1100px)", "@media(max-width:860px)", "@media(max-width:600px)"]) {
+    if (!cssSource.includes(breakpoint)) throw new Error("Responsive breakpoint is missing: " + breakpoint);
+  }
+  if (!cssSource.includes(".studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}") ||
+      !cssSource.includes(".studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:1fr}")) {
+    throw new Error("Tablet and mobile card grid rules are missing.");
+  }
+  const cssHex = Object.fromEntries([...cssSource.matchAll(/--([\\w-]+):\\s*(#[0-9a-fA-F]{6})/g)]
+    .map((match) => [match[1], match[2]]));
+  const luminance = (hex) => {
+    const channels = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255)
+      .map((value) => value <= .04045 ? value / 12.92 : Math.pow((value + .055) / 1.055, 2.4));
+    return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+  };
+  const contrast = (foreground, background) => {
+    const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+    return (values[0] + .05) / (values[1] + .05);
+  };
+  for (const token of ["ink", "text", "muted", "blue"]) {
+    for (const surface of ["paper", "canvas"]) {
+      if (!cssHex[token] || !cssHex[surface] || contrast(cssHex[token], cssHex[surface]) < 4.5) {
+        throw new Error("CSS contrast falls below WCAG AA for --" + token + " on --" + surface + ".");
+      }
+    }
+  }
 
   const siteScript = fs.readFileSync(path.join(ROOT, "assets/site.js"), "utf8");
   try {
