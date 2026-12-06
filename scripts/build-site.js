@@ -631,7 +631,7 @@ function buildPortfolio() {
     '<section class="sec portfolio-section"><div class="wrap"><div class="sec-h"><span class="kick">SELECTED BOARD WORK</span><h2>Original layout and 3D views. One record for each design.</h2>' +
     '<p>Explore the three supplied PCB projects. Each project page separates what can be seen in the design from the engineering questions that would need to be checked before a prototype or production decision.</p></div>' +
     '<div class="portfolio-project-list">' + projects + '</div><p class="portfolio-note">' + escapeHtml(DATA.portfolio.note) + '</p></div></section>' +
-    howItWorksSection("HOW TO REVIEW A DESIGN","Use the views as evidence of layout—not as a performance claim","A useful review reads the electronic layout and the physical presentation together, then checks project-specific constraints in the native design files and on the intended hardware.",[
+    howItWorksSection("HOW TO REVIEW A DESIGN","Read the layout and the 3D view together.","A useful review reads the electronic layout and the physical presentation together. The views are design evidence, not a substitute for electrical verification or prototype testing.",[
       {title:"Read the 2D layout",description:"Inspect the board outline, component footprints, connector positions, signal routing and the way the functional sections are arranged."},
       {title:"Compare the 3D view",description:"Check component orientation, mechanical clearance, connector access and the relationship between the board and its physical components."},
       {title:"Check the actual requirements",description:"Confirm electrical ratings, thermal limits, interfaces, assembly constraints, design-rule results and prototype test needs against the intended application."}
