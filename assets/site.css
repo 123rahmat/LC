@@ -688,8 +688,6 @@ svg.arr{width:1em;height:1em;flex:none}
 .studio-hero-visual--cycle{padding:12px;background:radial-gradient(ellipse at 50% 42%,rgba(42,105,151,.32),transparent 62%),linear-gradient(145deg,#102d49,#071b31);border-color:rgba(157,203,241,.34)}
 .studio-hero-visual--cycle img{display:block;width:100%;height:auto;aspect-ratio:9/6.8;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(0,0,0,.2))}
 .studio-hero-visual--cycle figcaption{justify-content:center;padding:12px 4px 2px;font-size:9px;letter-spacing:.075em}
-50%{transform:translate3d(0,-5px,0)}}
-86%{transform:translateX(120%)}}
 
 /* Individual image-led inner-page hero compositions. */
 .phero>.wrap{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,5vw,70px)}
@@ -724,7 +722,6 @@ svg.arr{width:1em;height:1em;flex:none}
 .phero--contact .phero-stage--single .phero-media-grid,.phero--contact .phero-stage--single .phero-shot{min-height:330px}
 .phero--product-design>.wrap,.phero--embedded-systems>.wrap,.phero--pcb-design>.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .phero--project-battery-motor-control>.wrap,.phero--project-esp32-development>.wrap,.phero--project-pic18f-development>.wrap{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
-.phero--products .phero-stage--trio .phero-media-grid{min-height:400px}
 
 /* Alternate text and hardware views so the portfolio reads like a design journal. */
 .portfolio-project-list{gap:24px}
