@@ -553,7 +553,7 @@ function validate() {
   const hero=path.join(OUT,"assets/hero/engineering-workflow.webp");
   if(!fs.existsSync(hero)||fs.statSync(hero).size<5000) throw new Error("Homepage engineering hero image is missing or too small.");
   if(!css.includes("service-discipline-image") || !css.includes("singleHeroDrift")) throw new Error("Service photography or homepage hero motion styles are missing.");
-  if(!css.includes(".hero-stage-image")) throw new Error("The individual hero stage images are not styled.");
+  if(!css.includes(".service-discipline-image.mechanical-crop") || !css.includes(".service-discipline-image.electronics-crop") || !css.includes(".service-discipline-image.pcb-render")) throw new Error("A product-grade service image is missing its layout rules.");
   console.log("Built and validated "+htmlFiles.length+" HTML documents. Product catalogue removed; original PCB case studies retained.");
 }
 function build() {
