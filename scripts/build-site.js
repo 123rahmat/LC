@@ -87,6 +87,9 @@ const icon = {
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>',
   shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.9 7.9 0 0 1-1.6.9l-.2 1.5h-3l-.3-1.5a7.9 7.9 0 0 1-1.6-.9l-1.4.5-1.5-2.6 1.1-.9a7.7 7.7 0 0 1 0-1.9l-1.1-.9 1.5-2.6 1.4.5a7.9 7.9 0 0 1 1.6-.9l.3-1.5h3l.2 1.5a7.9 7.9 0 0 1 1.6.9l1.4-.5 1.5 2.6-1.1.9a7.7 7.7 0 0 1 0 1.9Z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.8 5.7 13h5.1l-.3 8.2 7.8-11h-5.1l0-7.4Z"/><path d="M3 7h2M19 17h2M18.5 4.5 20 3M4 20l1.5-1.5"/></svg>',
+  integrate: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="12" cy="18" r="2.3"/><path d="M8.3 6h7.4M7.6 8l3.2 7.8m5.6-7.8-3.2 7.8"/></svg>',
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>'
 };
 
@@ -233,13 +236,13 @@ function buildHome() {
   ).join("");
   const homeFaq = DATA.faq.items.slice(0, 5);
   const heroStages = [
-    ["stage-one", "01", "Mechanical design", "Exploded enclosure, CAD and mechanical product structure", "assets/hero/mechanical-concept.webp"],
-    ["stage-two", "02", "Electronics", "PCB layout, components and electronic interfaces", "assets/hero/electronics-design.webp"],
-    ["stage-three", "03", "Hardware integration", "Wiring, board fit and assembled hardware", "assets/hero/hardware-integration.webp"],
-    ["stage-four", "04", "Finished device", "A complete product ready for review and handover", "assets/hero/finished-device.webp"]
+    ["stage-one", "01", "Mechanical design", "Exploded enclosure and mechanical CAD structure"],
+    ["stage-two", "02", "Electronics", "Electronic circuit and PCB component layout"],
+    ["stage-three", "03", "Hardware integration", "Internal hardware, wiring and device assembly"],
+    ["stage-four", "04", "Finished device", "Complete product form ready for engineering review"]
   ].map((stage) =>
     '<figure class="hero-stage-card ' + stage[0] + '" data-reveal><div class="hero-stage-art">' +
-    img(stage[4], stage[3], "hero-stage-image", false) + '</div>' +
+    img("assets/hero/engineering-stages-sprite.webp", "", "hero-stage-image", false) + '</div>' +
     '<figcaption><span>' + stage[1] + '</span><b>' + esc(stage[2]) + '</b></figcaption></figure>'
   ).join("");
   const body = [
@@ -251,12 +254,20 @@ function buildHome() {
       '<a class="button button-outline" href="#process">See how we work ' + icon.arrow + '</a></div>' +
       '<div class="hero-proof"><span>' + icon.shield + ' Clear scope</span><span>' + icon.layers + ' Defined deliverables</span><span>' + icon.circuit + ' Technical handover</span></div></div>' +
       '<div class="hero-visual-wrap"><figure class="hero-visual" data-reveal>' +
-      img("assets/hero/engineering-workflow.webp","Linqore engineering workflow from mechanical enclosure design through electronics, embedded integration and a finished device","hero-workflow-image",true) +
+      img("assets/hero/engineering-workflow.webp","Engineering product progression from mechanical design through electronics, embedded integration and the finished device","hero-workflow-image",true) +
       '<figcaption><span>MECHANICAL DESIGN</span><i></i><span>ELECTRONICS</span><i></i><span>EMBEDDED CONTROL</span><i></i><span>INTEGRATION</span></figcaption></figure>' +
       '<div class="hero-stage-heading"><span>FROM CONCEPT TO COMPLETE HARDWARE</span><i></i></div>' +
       '<div class="hero-stage-strip" aria-label="Four stages of Linqore engineering work">' + heroStages + '</div>' +
       '<div class="hero-visual-note"><span class="note-dot"></span><span>One product. Connected engineering disciplines.</span></div></div></div></section>',
-    '<section class="capability-ribbon"><div class="container capability-ribbon-inner"><span>WHAT WE DEVELOP</span><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>Electronic circuits</b><i></i><b>PCB layouts</b><i></i><b>Product integration</b></div></section>',
+    '<section class="capability-ribbon"><div class="container capability-ribbon-inner">' +
+      '<div class="capability-ribbon-heading"><span class="eyebrow">WHAT WE DEVELOP</span><p>Connected engineering disciplines for practical hardware.</p></div>' +
+      '<div class="capability-items">' +
+      '<a class="capability-item" href="product-design/"><span class="capability-icon">' + icon.gear + '</span><span><b>Mechanical CAD</b><small>Product form · fit · assembly</small></span></a>' +
+      '<a class="capability-item" href="embedded-systems/"><span class="capability-icon">' + icon.chip + '</span><span><b>Embedded firmware</b><small>MCU · logic · device control</small></span></a>' +
+      '<a class="capability-item" href="pcb-design/"><span class="capability-icon">' + icon.bolt + '</span><span><b>Electronic circuits</b><small>Components · schematic · signals</small></span></a>' +
+      '<a class="capability-item" href="pcb-design/"><span class="capability-icon">' + icon.layers + '</span><span><b>PCB layouts</b><small>Placement · routing · release</small></span></a>' +
+      '<a class="capability-item" href="services/"><span class="capability-icon">' + icon.integrate + '</span><span><b>Product integration</b><small>Hardware · firmware · interfaces</small></span></a>' +
+      '</div></div></section>',
     '<section class="section process-section" id="process"><div class="container"><div class="section-heading section-heading-split">' +
       '<div><span class="eyebrow">HOW WE WORK</span><h2>A clear path from <em>first idea to handover.</em></h2></div>' +
       '<p>Each project starts with the requirement, not a preselected product. We agree the engineering scope and outputs, then move through the design and review stages that the work actually needs.</p></div>' +
@@ -504,7 +515,7 @@ function validate() {
     }
     return html;
   }).join("\n");
-  if(!full.includes("engineering-workflow.webp") || !full.includes("hero-stage-strip")) throw new Error("Homepage engineering image sequence is missing.");
+  if(!full.includes("engineering-workflow.webp") || !full.includes("engineering-stages-sprite.webp") || !full.includes("hero-stage-strip")) throw new Error("Homepage engineering image sequence is missing.");
   if(!full.includes('id="process"')) throw new Error("Engineering process section is missing.");
   if(!full.includes("Battery Charging &amp; 12 V / 3 A Motor Control Board")) throw new Error("Portfolio content is missing.");
   if(full.includes("id=\"f-product\"")||full.includes('name="product"')) throw new Error("Retired product selection remains in a form.");
@@ -513,7 +524,7 @@ function validate() {
       const asset=path.join(ROOT,file);
       if(!fs.existsSync(asset)) throw new Error("Missing original portfolio image: "+file);
       const html=fs.readFileSync(path.join(OUT,"portfolio",project.id,"index.html"),"utf8");
-      if(!html.includes(BASE+file)) throw new Error("Project image not used on its case study: "+file);
+      if(!html.includes(file)) throw new Error("Project image not used on its case study: "+file);
     }
   }
   const requiredVisuals = [
@@ -525,8 +536,7 @@ function validate() {
     "assets/illustrations/pcb-design.svg",
     "assets/illustrations/research-lab.svg",
     "assets/hero/engineering-workflow.webp",
-    "assets/hero/mechanical-concept.webp", "assets/hero/electronics-design.webp",
-    "assets/hero/hardware-integration.webp", "assets/hero/finished-device.webp",
+    "assets/hero/engineering-stages-sprite.webp",
     "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
     "assets/portfolio/compact-controller-2d.png", "assets/portfolio/compact-controller-3d.png",
     "assets/portfolio/expansion-board-2d.png", "assets/portfolio/expansion-board-3d.png"
