@@ -919,6 +919,7 @@ function build() {
   const cssSource = fs.readFileSync(path.join(ROOT, "assets/site.css"), "utf8");
   if (cssSource.split("{").length !== cssSource.split("}").length) throw new Error("Unbalanced CSS rule braces.");
   if (cssSource.includes(".studio-process-grid") || cssSource.includes(".studio-step")) throw new Error("Obsolete workflow CSS remains in the stylesheet.");
+  if (/home-products-grid|home-product-card|product-card|system-architecture|system-overview|system-flow|products-grid/.test(cssSource)) throw new Error("Retired product catalogue styles remain in the stylesheet.");
   if (!cssSource.includes(".step,.step:nth-child(even)") || !cssSource.includes(".studio-phase-grid{")) {
     throw new Error("Responsive workflow layout rules are missing.");
   }
@@ -933,8 +934,8 @@ function build() {
   for (const breakpoint of ["@media(max-width:1100px)", "@media(max-width:860px)", "@media(max-width:600px)"]) {
     if (!cssSource.includes(breakpoint)) throw new Error("Responsive breakpoint is missing: " + breakpoint);
   }
-  if (!cssSource.includes(".studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}") ||
-      !cssSource.includes(".studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:1fr}")) {
+  if (!cssSource.includes(".studio-service-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}") ||
+      !cssSource.includes(".studio-service-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:1fr}")) {
     throw new Error("Tablet and mobile card grid rules are missing.");
   }
   const cssHex = Object.fromEntries([...cssSource.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)]
