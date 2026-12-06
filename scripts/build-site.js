@@ -158,9 +158,9 @@ if (contentServices.some((service) => !serviceLinks.get(service.t)) ||
 }
 
 const SERVICE_IMAGES = {
-  "product-design": {src:"assets/portfolio/battery-board-3d.png",alt:"Three-dimensional hardware board render showing component arrangement and physical form"},
-  "embedded-systems": {src:"assets/portfolio/compact-controller-3d.png",alt:"Three-dimensional render of the ESP32-based embedded development board"},
-  "pcb-design": {src:"assets/portfolio/expansion-board-3d.png",alt:"Three-dimensional render of the PIC18F development PCB"}
+  "product-design": {src:"assets/illustrations/product-design.svg",alt:"Mechanical product enclosure and CAD assembly illustration"},
+  "embedded-systems": {src:"assets/illustrations/embedded-systems.svg",alt:"Microcontroller, peripheral and firmware interface illustration"},
+  "pcb-design": {src:"assets/illustrations/pcb-design.svg",alt:"PCB circuit routing and component placement illustration"}
 };
 const SERVICE_WORKFLOWS = {
   "product-design": {
