@@ -103,15 +103,15 @@
 
   /* ---------- Portfolio and editorial image fallback ---------- */
   function portfolioImages() {
-    doc.querySelectorAll('.project-image-zoom img, .service-overview-photo img, .service-feature-image img').forEach(function (img) {
+    doc.querySelectorAll('.project-image-zoom img, .project-image img, .case-study-image img, .phero-shot img, .home-render-card img, .service-overview-photo img, .service-feature-image img, .studio-service-visual img').forEach(function (img) {
       function showFallback() {
-        var frame = img.closest('.portfolio-preview-image, .project-image-zoom, .editorial-photo, .studio-board-image, .service-overview-photo, .service-reference-image');
+        var frame = img.closest('.portfolio-preview-image, .project-image-zoom, .project-image, .case-study-image, .phero-shot, .home-render-card, .editorial-photo, .studio-board-image, .service-overview-photo, .service-feature-image, .service-reference-image');
         if (!frame || frame.querySelector('.image-fallback')) return;
         frame.classList.add('image-failed');
         var fallback = doc.createElement('span');
         fallback.className = 'image-fallback';
         fallback.setAttribute('role', 'status');
-        fallback.textContent = 'Image unavailable. Please try again or open the source image.';
+        fallback.textContent = 'The preview did not load. Open the image source to inspect the original file.';
         frame.appendChild(fallback);
       }
       img.addEventListener('error', showFallback, { once: true });
