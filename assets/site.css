@@ -9,16 +9,16 @@
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/plex-mono-500.woff2") format("woff2")}
 
 :root{
-  color-scheme:dark;
-  --navy-950:#050e19;--navy-900:#081625;--navy-800:#10263d;
-  --blue:#8fc4ee;--blue-600:#6ea9d8;--sky:#9cc7ee;--cyan:#7fd7e8;
-  --action:#2e6fa8;--action-2:#255c8f;--action-hover:#3478b2;
-  --ink:#f1f6fb;--text:#c2d1e1;--muted:#94a9c0;
-  --paper:#071321;--canvas:#0a1929;--panel:#0c1b2d;--panel-2:#10243a;--panel-3:#152c46;--soft:#0e2033;
-  --line:rgba(156,199,238,.14);--line-strong:rgba(156,199,238,.26);--line-dark:rgba(156,199,238,.2);
+  color-scheme:light;
+  --navy-950:#071a2e;--navy-900:#0b2742;--navy-800:#173d60;
+  --blue:#245f96;--blue-600:#1e527f;--sky:#91bee6;--cyan:#63b8ca;
+  --action:#245f96;--action-2:#1e527f;--action-hover:#2d70a9;
+  --ink:#102a43;--text:#40566b;--muted:#65798d;
+  --paper:#ffffff;--canvas:#f4f7fb;--panel:#ffffff;--panel-2:#f8fbfe;--panel-3:#eaf1f8;--soft:#edf3f8;
+  --line:rgba(16,42,67,.12);--line-strong:rgba(16,42,67,.22);--line-dark:rgba(255,255,255,.2);
   --r:10px;--r-lg:16px;--section-y:clamp(66px,7vw,96px);
-  --sh:inset 0 1px 0 rgba(255,255,255,.045),0 18px 44px rgba(0,0,0,.32);
-  --glow:0 24px 70px rgba(3,10,20,.55);
+  --sh:0 12px 32px rgba(16,42,67,.09);
+  --glow:0 24px 70px rgba(3,10,20,.18);
   --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --wrap:1200px;--gutter:clamp(20px,4vw,48px);--header:72px;
@@ -28,7 +28,7 @@
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 24px);-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(70% 42% at 82% 0%,rgba(46,111,168,.12),transparent 62%),linear-gradient(180deg,#071321 0,#060f1c 55%,#071321 100%);color:var(--text);font:16.5px/1.7 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,#f8fbfe 0,#fff 48%,#f8fbfe 100%);color:var(--text);font:16.5px/1.7 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 img,svg{display:block;max-width:100%}
 a{color:var(--blue);text-underline-offset:3px}
 button,input,textarea,select{font:inherit}
@@ -50,7 +50,7 @@ svg.arr{width:1em;height:1em;flex:none}
 .lead{font-size:clamp(17px,1.5vw,19px);line-height:1.7;color:var(--text)}
 
 /* Mono section labels */
-.kick,.studio-kicker,.project-kicker,.product-card-category,.studio-card-index{display:inline-flex;align-items:center;gap:10px;color:var(--sky);font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.kick,.studio-kicker,.project-kicker,.product-card-category,.studio-card-index{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .kick::before,.studio-kicker::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
 .studio-kicker i{display:none}
 
@@ -66,9 +66,9 @@ svg.arr{width:1em;height:1em;flex:none}
 .btn-g:hover,.btn-l:hover{background:rgba(156,199,238,.12);border-color:var(--sky);color:#fff}
 .btn-wa{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
 .btn-wa:hover{background:rgba(156,199,238,.12);border-color:var(--sky);color:#fff}
-.text-link,.studio-text-link,.studio-card-link,.product-card-link,.more{display:inline-flex;align-items:center;gap:8px;color:var(--sky);font-size:15px;font-weight:600;text-decoration:none}
+.text-link,.studio-text-link,.studio-card-link,.product-card-link,.more{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:15px;font-weight:600;text-decoration:none}
 .text-link svg,.studio-text-link svg,.studio-card-link svg,.product-card-link svg,.more svg{width:15px;height:15px;transition:transform .2s}
-.text-link:hover,.studio-text-link:hover,a:hover>.studio-card-link,.product-card-link:hover{color:#fff}
+.text-link:hover,.studio-text-link:hover,a:hover>.studio-card-link,.product-card-link:hover{color:var(--blue-600)}
 .text-link:hover svg,.studio-text-link:hover svg,a:hover .studio-card-link svg,.product-card-link:hover svg{transform:translateX(4px)}
 .btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 
@@ -269,7 +269,7 @@ svg.arr{width:1em;height:1em;flex:none}
 .phero>.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.72fr);align-items:center;gap:clamp(36px,6vw,82px)}
 .phero-copy{min-width:0}
 .phero h1{max-width:820px;margin:18px 0 18px;color:#fff;font-size:clamp(36px,4.5vw,58px);line-height:1.06;letter-spacing:-.045em}
-.phero .kick{color:var(--sky)}
+.phero .kick,.cta-band .kick{color:var(--sky)}
 .phero .lead{max-width:720px;color:rgba(255,255,255,.8)}
 .phero .sec-more{margin-top:26px}
 .phero .btn-p{background:#fff;color:var(--navy-900)}
@@ -575,7 +575,7 @@ svg.arr{width:1em;height:1em;flex:none}
   .studio-capabilities-row>span{flex-basis:100%}
   .studio-capabilities-row i{display:none}
   .studio-capabilities-row b:not(:last-of-type)::after{content:" /";color:var(--line-strong);margin-left:18px}
-  .studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:1fr}
+  .studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .studio-section-head-row,.studio-cta-inner,.cta-band,.system-contact-panel{flex-direction:column;align-items:flex-start}
   .values-grid,.process{grid-template-columns:1fr}
   .step,.step:nth-child(even),.step:nth-child(3n+2),.step:nth-child(3n+3){padding:24px 0;border-left:0}
@@ -603,6 +603,7 @@ svg.arr{width:1em;height:1em;flex:none}
   .studio-cta-inner{gap:24px}
   .studio-process-head{gap:14px}
   .studio-process-heading h2{font-size:clamp(32px,9vw,42px)}
+  .studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:1fr}
   .studio-phase-grid{grid-template-columns:1fr}
   .studio-phase,.studio-phase+.studio-phase{padding:21px 19px}
   .phero{padding-block:46px 50px}
