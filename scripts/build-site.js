@@ -104,7 +104,7 @@ function pageIntro(eyebrow, title, description, trail, imageSrc, imageAlt, depth
   const crumbs = (trail || []).map((item, index) =>
     crumb(item[0], rel + item[1], index === trail.length - 1)).join("");
   const visual = imageSrc ? '<figure class="subhero-visual">' + img(imageSrc, imageAlt, "", true) + '</figure>' : "";
-  return '<section class="subhero"><div class="container subhero-grid"><div class="subhero-copy">' +
+  return '<section class="subhero"><div class="container subhero-grid' + (imageSrc ? "" : " subhero-grid-single") + '"><div class="subhero-copy">' +
     '<ol class="breadcrumbs">' + crumbs + '</ol><span class="eyebrow">' + esc(eyebrow) + '</span>' +
     '<h1>' + esc(title) + '</h1><p>' + esc(description) + '</p></div>' + visual + '</div></section>';
 }
@@ -201,6 +201,7 @@ function renderPage(pagePath, title, description, body, current, schema) {
 const ORG = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": BASE + "#org",
   name: "Linqore",
   url: BASE,
   description: "Product design, embedded systems and PCB engineering.",
@@ -236,7 +237,7 @@ function buildHome() {
       '<a class="button button-outline" href="#process">See how we work ' + icon.arrow + '</a></div>' +
       '<div class="hero-proof"><span>' + icon.shield + ' Clear scope</span><span>' + icon.layers + ' Defined deliverables</span><span>' + icon.circuit + ' Technical handover</span></div></div>' +
       '<div class="hero-visual-wrap"><figure class="hero-visual" data-reveal>' +
-      img("assets/hero/engineering-workflow.webp","A product development journey shown through an exploded mechanical enclosure, electronic controller boards, sensor module and integrated finished device","",true) +
+      img("assets/illustrations/engineering-cycle.svg","A four-stage engineering process connecting requirements, design, integration and handover","",true) +
       '<figcaption><span>MECHANICAL DESIGN</span><i></i><span>ELECTRONICS</span><i></i><span>EMBEDDED CONTROL</span><i></i><span>INTEGRATION</span></figcaption></figure>' +
       '<div class="hero-visual-note"><span class="note-dot"></span><span>One product. Connected engineering disciplines.</span></div></div></div></section>',
     '<section class="capability-ribbon"><div class="container capability-ribbon-inner"><span>WHAT WE DEVELOP</span><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>Electronic circuits</b><i></i><b>PCB layouts</b><i></i><b>Product integration</b></div></section>',
@@ -286,8 +287,8 @@ function buildServices() {
   ).join("");
   const body = pageIntro("ENGINEERING SERVICES","The right engineering work for the product you are building.",
     "Choose a focused discipline or bring the mechanical, electronic and embedded requirements together under one agreed scope.",
-    [["Home",""],["Services","services/"]],"assets/hero/engineering-workflow.webp",
-    "Mechanical design, electronics and an integrated device shown as stages of product engineering.",1) +
+    [["Home",""],["Services","services/"]],"assets/illustrations/engineering-cycle.svg",
+    "A four-stage engineering process connecting requirements, design, integration and handover.",1) +
     '<section class="section"><div class="container"><div class="services-grid services-grid-page">'+cards+'</div></div></section>' +
     '<section class="section section-soft"><div class="container"><div class="section-heading"><span class="eyebrow">PROJECT FLOW</span><h2>How the work is organised.</h2><p>The exact sequence depends on the project, but the scope and deliverables are agreed before development begins.</p></div><ol class="simple-steps">'+stages+'</ol></div></section>' +
     ctaBand("Not sure which service you need?","Describe the product and the outcome you are working towards. We can help shape a sensible starting scope.","../");
@@ -326,8 +327,8 @@ function buildPortfolio() {
   ).join("");
   const body=pageIntro("ENGINEERING PORTFOLIO","A closer look at the design work.",
     "Original PCB layout files and 3D design views, presented together with the engineering context and review points that matter.",
-    [["Home",""],["Portfolio","portfolio/"]],"assets/hero/engineering-workflow.webp",
-    "Hardware development stages from mechanical parts and electronics through a complete device.",1)+
+    [["Home",""],["Portfolio","portfolio/"]],"assets/illustrations/engineering-cycle.svg",
+    "A four-stage engineering process connecting requirements, design, integration and handover.",1)+
     '<section class="section"><div class="container"><div class="section-heading section-heading-split"><div><span class="eyebrow">SELECTED PROJECT RECORDS</span><h2>Two design views. <em>One technical story.</em></h2></div>'+
     '<p>Open each project to view the original 2D PCB layout alongside its 3D visualisation. The notes distinguish what the drawings show from what still needs verification.</p></div><div class="projects-grid projects-grid-page">'+cards+'</div>'+
     '<p class="evidence-note">'+esc(DATA.portfolio.note)+'</p></div></section>'+
@@ -390,8 +391,8 @@ function buildAbout() {
     '<article class="value-card" data-reveal><span>0'+(index+1)+'</span><h3>'+esc(value.t)+'</h3><p>'+esc(value.d)+'</p></article>'
   ).join("");
   const body=pageIntro("ABOUT LINQORE","Engineering support shaped around the product.",
-    DATA.about.intro,[["Home",""],["About us","about/"]],"assets/hero/engineering-workflow.webp",
-    "Product engineering visual showing mechanical, electronic and embedded development stages.",1)+
+    DATA.about.intro,[["Home",""],["About us","about/"]],"assets/illustrations/engineering-cycle.svg",
+    "A four-stage engineering process connecting requirements, design, integration and handover.",1)+
     '<section class="section"><div class="container about-story-grid"><div><span class="eyebrow">OUR APPROACH</span><h2>Understand the need. <em>Define the work.</em></h2></div><div class="about-story">'+story+'</div></div></section>'+
     '<section class="section section-soft"><div class="container"><div class="section-heading"><span class="eyebrow">WORKING PRINCIPLES</span><h2>What guides each <em>engineering engagement.</em></h2></div><div class="values-grid">'+values+'</div></div></section>'+
     '<section class="section"><div class="container about-closing"><span class="eyebrow">CLEAR FROM THE START</span><h2>One focused task or a coordinated <em>product development scope.</em></h2><p>We agree the engineering work, review points and final outputs before the project moves ahead. Additional support is discussed as a separate scope when needed.</p><a class="text-link" href="../contact/">Start a project conversation '+icon.arrow+'</a></div></section>'+
@@ -487,7 +488,7 @@ function validate() {
     }
     return html;
   }).join("\n");
-  if(!full.includes("engineering-workflow.webp")) throw new Error("Homepage engineering visual is missing.");
+  if(!full.includes("engineering-cycle.svg")) throw new Error("Homepage engineering process visual is missing.");
   if(!full.includes('id="process"')) throw new Error("Engineering process section is missing.");
   if(!full.includes("Battery Charging &amp; 12 V / 3 A Motor Control Board")) throw new Error("Portfolio content is missing.");
   if(full.includes("id=\"f-product\"")||full.includes('name="product"')) throw new Error("Retired product selection remains in a form.");
@@ -507,7 +508,7 @@ function validate() {
   const js=fs.readFileSync(path.join(ROOT,"assets/site.js"),"utf8");
   new vm.Script(js,{filename:"assets/site.js"});
   if(!js.includes("formsubmit.co/ajax")) throw new Error("Contact form handler is missing.");
-  const hero=path.join(OUT,"assets/hero/engineering-workflow.webp");
+  const hero=path.join(OUT,"assets/illustrations/engineering-cycle.svg");
   if(!fs.existsSync(hero)||fs.statSync(hero).size<10000) throw new Error("Homepage hero visual is missing or too small.");
   console.log("Built and validated "+htmlFiles.length+" HTML documents. Product catalogue removed; original PCB case studies retained.");
 }
