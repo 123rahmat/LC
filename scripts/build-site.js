@@ -176,7 +176,7 @@ function renderPage(pagePath, title, description, body, current, schema) {
   const canonical = BASE + pagePath;
   const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests";
   const jsonLd = schema ? '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, "\\u003c") + '</script>' : "";
-  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+  let html = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta http-equiv="Content-Security-Policy" content="' + esc(csp) + '">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
     '<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#071b33">' +
@@ -193,6 +193,10 @@ function renderPage(pagePath, title, description, body, current, schema) {
     '<link rel="stylesheet" href="' + rel + 'assets/site.css?v=' + cssVersion + '">' +
     '<script src="' + rel + 'assets/site.js?v=' + jsVersion + '" defer></script>' + jsonLd +
     '</head><body>' + header(depth, current) + '<main id="main">' + body + '</main>' + footer(depth) + '</body></html>';
+  // Relative image URLs keep every asset on the page's own host. The previous
+  // absolute GitHub Pages URLs were blocked by img-src 'self' on Cloudflare.
+  html = html.replaceAll('src="' + BASE, 'src="' + rel);
+  html = html.replaceAll('href="' + BASE + 'assets/', 'href="' + rel + 'assets/');
   const target = pagePath ? path.join(OUT, pagePath, "index.html") : path.join(OUT, "index.html");
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, html + "\n", "utf8");
@@ -229,12 +233,13 @@ function buildHome() {
   ).join("");
   const homeFaq = DATA.faq.items.slice(0, 5);
   const heroStages = [
-    ["stage-one", "01", "Mechanical design", "Exploded enclosure, CAD and mechanical product structure"],
-    ["stage-two", "02", "Electronics", "PCB layout, components and electronic interfaces"],
-    ["stage-three", "03", "Hardware integration", "Wiring, board fit and assembled hardware"],
-    ["stage-four", "04", "Finished device", "A complete product ready for review and handover"]
+    ["stage-one", "01", "Mechanical design", "Exploded enclosure, CAD and mechanical product structure", "assets/hero/mechanical-concept.webp"],
+    ["stage-two", "02", "Electronics", "PCB layout, components and electronic interfaces", "assets/hero/electronics-design.webp"],
+    ["stage-three", "03", "Hardware integration", "Wiring, board fit and assembled hardware", "assets/hero/hardware-integration.webp"],
+    ["stage-four", "04", "Finished device", "A complete product ready for review and handover", "assets/hero/finished-device.webp"]
   ].map((stage) =>
-    '<figure class="hero-stage-card ' + stage[0] + '" data-reveal><div class="hero-stage-art" role="img" aria-label="' + esc(stage[3]) + '"></div>' +
+    '<figure class="hero-stage-card ' + stage[0] + '" data-reveal><div class="hero-stage-art">' +
+    img(stage[4], stage[3], "hero-stage-image", false) + '</div>' +
     '<figcaption><span>' + stage[1] + '</span><b>' + esc(stage[2]) + '</b></figcaption></figure>'
   ).join("");
   const body = [
@@ -449,7 +454,7 @@ function build404() {
   renderPage("404-temp/","Page not found | Linqore","The requested Linqore page could not be found.",body,"",null);
   const temp=path.join(OUT,"404-temp","index.html");
   let html=fs.readFileSync(temp,"utf8");
-  html=html.replace(/href="\.\.\//g,'href="'+BASE).replace(/src="\.\.\//g,'src="'+BASE);
+  html=html.replace(/href="\.\.\//g,'href="').replace(/src="\.\.\//g,'src="');
   html=html.replace('<link rel="canonical" href="'+BASE+'404-temp/">','<meta name="robots" content="noindex">');
   fs.writeFileSync(path.join(OUT,"404.html"),html,"utf8");
   fs.rmSync(path.join(OUT,"404-temp"),{recursive:true,force:true});
@@ -520,7 +525,8 @@ function validate() {
     "assets/illustrations/pcb-design.svg",
     "assets/illustrations/research-lab.svg",
     "assets/hero/engineering-workflow.webp",
-    "assets/hero/engineering-stages-sprite.webp",
+    "assets/hero/mechanical-concept.webp", "assets/hero/electronics-design.webp",
+    "assets/hero/hardware-integration.webp", "assets/hero/finished-device.webp",
     "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
     "assets/portfolio/compact-controller-2d.png", "assets/portfolio/compact-controller-3d.png",
     "assets/portfolio/expansion-board-2d.png", "assets/portfolio/expansion-board-3d.png"
@@ -552,7 +558,7 @@ function validate() {
   if(!fs.existsSync(hero)||fs.statSync(hero).size<5000) throw new Error("Homepage engineering hero image is missing or too small.");
   if(!fs.existsSync(stages)||fs.statSync(stages).size<5000) throw new Error("Homepage engineering stage images are missing or too small.");
   if(!css.includes("hero-stage-art") || !css.includes("stagePulse")) throw new Error("Homepage stage image animation styles are missing.");
-  if(!css.includes('url("./hero/engineering-stages-sprite.webp")')) throw new Error("The hero stage sprite is not connected to the stylesheet.");
+  if(!css.includes(".hero-stage-image")) throw new Error("The individual hero stage images are not styled.");
   console.log("Built and validated "+htmlFiles.length+" HTML documents. Product catalogue removed; original PCB case studies retained.");
 }
 function build() {
