@@ -601,7 +601,7 @@ function buildPortfolio() {
     '<h2>From board layout to a visualised assembly.</h2><p>Each project below pairs its 2D board layout with a corresponding 3D view so component placement, interfaces and board packaging can be reviewed together.</p></div>' +
     '<div class="portfolio-project-list">' + projects + '</div>' +
     '<p class="portfolio-note">' + escapeHtml(DATA.portfolio.note) + '</p></div></section>' +
-    howItWorksSection("HOW TO REVIEW THE WORK", "Read the layout and the 3D view together", "The paired images show different aspects of each board. Use them to understand the design arrangement, not as proof of electrical performance or manufacturing approval.", [
+    howItWorksSection("HOW TO EXPLORE THE PORTFOLIO", "Read the layout and the 3D view together", "The paired images show different aspects of each board. Use them to understand the design arrangement, not as proof of electrical performance or manufacturing approval.", [
       { title: "Inspect the 2D layout", description: "Review the board outline, component footprints, placement, routing and the arrangement shown in the PCB view." },
       { title: "Compare the 3D view", description: "Look at component orientation, connector positions, approximate physical presentation and the relationship between parts." },
       { title: "Check the project notes", description: "Read the stated design focus and limitations. Ask for further technical information where a decision depends on test or production evidence." }
@@ -962,22 +962,24 @@ function build() {
 
   const homeHtml = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
   const portfolioHtml = fs.readFileSync(path.join(OUT, "portfolio", "index.html"), "utf8");
-  if (!homeHtml.includes('id="work"') || !homeHtml.includes('class="home-work-grid"')) {
-    throw new Error("The homepage Work section is missing.");
+  if (!homeHtml.includes('id="process"') || !homeHtml.includes("HOW WE WORK")) {
+    throw new Error("The homepage How it works section is missing.");
   }
-  if (!homeHtml.includes('href="#work">Work</a>')) throw new Error("The homepage Work navigation anchor is missing.");
-  for (const project of DATA.portfolio.projects) {
-    for (const view of ["layout", "render"]) {
-      if (!homeHtml.includes('src="' + project[view] + '"')) {
-        throw new Error("The homepage Work section is missing a project view: " + project[view]);
-      }
-    }
+  if (!homeHtml.includes('href="#process">How it works</a>') ||
+      !homeHtml.includes('href="portfolio/">Portfolio</a>')) {
+    throw new Error("The homepage navigation must link to How it works and Portfolio.");
+  }
+  if (homeHtml.includes("home-work-grid") || homeHtml.includes("portfolio-project")) {
+    throw new Error("Portfolio content must not be duplicated on the homepage.");
+  }
+  if (!portfolioHtml.includes('class="portfolio-project-list"')) {
+    throw new Error("The Portfolio page is missing its board collection.");
   }
   const serviceHtml = fs.readFileSync(path.join(OUT, "product-design", "index.html"), "utf8");
   const nestedProductHtml = fs.readFileSync(path.join(OUT, "products", "attendance-management", "index.html"), "utf8");
-  if (!serviceHtml.includes('href="../#work">Work</a>') ||
-      !nestedProductHtml.includes('href="../../#work">Work</a>')) {
-    throw new Error("Work navigation does not resolve to the homepage section from inner pages.");
+  if (!serviceHtml.includes('href="../#process">How it works</a>') ||
+      !nestedProductHtml.includes('href="../../#process">How it works</a>')) {
+    throw new Error("How it works navigation does not resolve to the homepage section from inner pages.");
   }
   if (!homeHtml.includes('class="bot-contact"') ||
       homeHtml.includes('class="cta-details"')) {
@@ -997,7 +999,7 @@ function build() {
       if (dimensions.width < 800 || dimensions.height < 800 || dimensions.bytes < 50000) throw new Error("Portfolio image resolution is too small: " + asset);
       if (project[view + "Width"] !== dimensions.width || project[view + "Height"] !== dimensions.height) throw new Error("Incorrect declared image dimensions: " + asset);
       if (!portfolioHtml.includes('src="../' + asset + '"')) throw new Error("Portfolio page does not use source PNG: " + asset);
-      if (!homeHtml.includes('src="' + asset + '"')) throw new Error("The homepage Work section is missing the portfolio image: " + asset);
+      if (homeHtml.includes('src="' + asset + '"')) throw new Error("Portfolio images must not be duplicated on the homepage: " + asset);
     }
   }
 
