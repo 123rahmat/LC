@@ -228,6 +228,15 @@ function buildHome() {
     '<h3>' + esc(note.title) + '</h3><p>' + esc(note.summary) + '</p><span class="text-link">Read the note ' + icon.arrow + '</span></a>'
   ).join("");
   const homeFaq = DATA.faq.items.slice(0, 5);
+  const heroStages = [
+    ["stage-one", "01", "Mechanical design", "Exploded enclosure, CAD and mechanical product structure"],
+    ["stage-two", "02", "Electronics", "PCB layout, components and electronic interfaces"],
+    ["stage-three", "03", "Hardware integration", "Wiring, board fit and assembled hardware"],
+    ["stage-four", "04", "Finished device", "A complete product ready for review and handover"]
+  ].map((stage) =>
+    '<figure class="hero-stage-card ' + stage[0] + '" data-reveal><div class="hero-stage-art" role="img" aria-label="' + esc(stage[3]) + '"></div>' +
+    '<figcaption><span>' + stage[1] + '</span><b>' + esc(stage[2]) + '</b></figcaption></figure>'
+  ).join("");
   const body = [
     '<section class="home-hero"><div class="hero-glow"></div><div class="container hero-grid"><div class="hero-copy">' +
       '<span class="hero-kicker"><i></i> PRODUCT ENGINEERING / ISLAMABAD, PAKISTAN</span>' +
@@ -237,8 +246,10 @@ function buildHome() {
       '<a class="button button-outline" href="#process">See how we work ' + icon.arrow + '</a></div>' +
       '<div class="hero-proof"><span>' + icon.shield + ' Clear scope</span><span>' + icon.layers + ' Defined deliverables</span><span>' + icon.circuit + ' Technical handover</span></div></div>' +
       '<div class="hero-visual-wrap"><figure class="hero-visual" data-reveal>' +
-      img("assets/illustrations/engineering-cycle.svg","A four-stage engineering process connecting requirements, design, integration and handover","",true) +
+      img("assets/hero/engineering-workflow.webp","Linqore engineering workflow from mechanical enclosure design through electronics, embedded integration and a finished device","hero-workflow-image",true) +
       '<figcaption><span>MECHANICAL DESIGN</span><i></i><span>ELECTRONICS</span><i></i><span>EMBEDDED CONTROL</span><i></i><span>INTEGRATION</span></figcaption></figure>' +
+      '<div class="hero-stage-heading"><span>FROM CONCEPT TO COMPLETE HARDWARE</span><i></i></div>' +
+      '<div class="hero-stage-strip" aria-label="Four stages of Linqore engineering work">' + heroStages + '</div>' +
       '<div class="hero-visual-note"><span class="note-dot"></span><span>One product. Connected engineering disciplines.</span></div></div></div></section>',
     '<section class="capability-ribbon"><div class="container capability-ribbon-inner"><span>WHAT WE DEVELOP</span><b>Mechanical CAD</b><i></i><b>Embedded firmware</b><i></i><b>Electronic circuits</b><i></i><b>PCB layouts</b><i></i><b>Product integration</b></div></section>',
     '<section class="section process-section" id="process"><div class="container"><div class="section-heading section-heading-split">' +
@@ -488,7 +499,7 @@ function validate() {
     }
     return html;
   }).join("\n");
-  if(!full.includes("engineering-cycle.svg")) throw new Error("Homepage engineering process visual is missing.");
+  if(!full.includes("engineering-workflow.webp") || !full.includes("hero-stage-strip")) throw new Error("Homepage engineering image sequence is missing.");
   if(!full.includes('id="process"')) throw new Error("Engineering process section is missing.");
   if(!full.includes("Battery Charging &amp; 12 V / 3 A Motor Control Board")) throw new Error("Portfolio content is missing.");
   if(full.includes("id=\"f-product\"")||full.includes('name="product"')) throw new Error("Retired product selection remains in a form.");
@@ -508,6 +519,8 @@ function validate() {
     "assets/illustrations/embedded-systems.svg",
     "assets/illustrations/pcb-design.svg",
     "assets/illustrations/research-lab.svg",
+    "assets/hero/engineering-workflow.webp",
+    "assets/hero/engineering-stages-sprite.webp",
     "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
     "assets/portfolio/compact-controller-2d.png", "assets/portfolio/compact-controller-3d.png",
     "assets/portfolio/expansion-board-2d.png", "assets/portfolio/expansion-board-3d.png"
@@ -534,8 +547,11 @@ function validate() {
   const js=fs.readFileSync(path.join(ROOT,"assets/site.js"),"utf8");
   new vm.Script(js,{filename:"assets/site.js"});
   if(!js.includes("formsubmit.co/ajax")) throw new Error("Contact form handler is missing.");
-  const hero=path.join(OUT,"assets/illustrations/engineering-cycle.svg");
-  if(!fs.existsSync(hero)||fs.statSync(hero).size<1000) throw new Error("Homepage engineering process visual is missing or too small.");
+  const hero=path.join(OUT,"assets/hero/engineering-workflow.webp");
+  const stages=path.join(OUT,"assets/hero/engineering-stages-sprite.webp");
+  if(!fs.existsSync(hero)||fs.statSync(hero).size<5000) throw new Error("Homepage engineering hero image is missing or too small.");
+  if(!fs.existsSync(stages)||fs.statSync(stages).size<5000) throw new Error("Homepage engineering stage images are missing or too small.");
+  if(!css.includes("hero-stage-art") || !css.includes("stagePulse")) throw new Error("Homepage stage image animation styles are missing.");
   console.log("Built and validated "+htmlFiles.length+" HTML documents. Product catalogue removed; original PCB case studies retained.");
 }
 function build() {
