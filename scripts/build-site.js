@@ -947,6 +947,19 @@ function build() {
     }
   }
 
+  for (const [kind, visual] of Object.entries(HERO_VISUALS)) {
+    for (const image of visual.images) {
+      const sourcePath = path.join(ROOT, image.src);
+      if (!fs.existsSync(sourcePath)) throw new Error("Missing hero media for " + kind + ": " + image.src);
+      if (image.src.startsWith("assets/portfolio/")) {
+        const dimensions = pngDimensions(sourcePath);
+        if (dimensions.width !== image.width || dimensions.height !== image.height) {
+          throw new Error("Hero media dimensions do not match the generated layout for " + kind + ": " + image.src);
+        }
+      }
+    }
+  }
+
   const required = [
     "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest",
     "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
