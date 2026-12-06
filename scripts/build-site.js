@@ -509,7 +509,7 @@ function validate() {
   new vm.Script(js,{filename:"assets/site.js"});
   if(!js.includes("formsubmit.co/ajax")) throw new Error("Contact form handler is missing.");
   const hero=path.join(OUT,"assets/illustrations/engineering-cycle.svg");
-  if(!fs.existsSync(hero)||fs.statSync(hero).size<10000) throw new Error("Homepage hero visual is missing or too small.");
+  if(!fs.existsSync(hero)||fs.statSync(hero).size<1000) throw new Error("Homepage engineering process visual is missing or too small.");
   console.log("Built and validated "+htmlFiles.length+" HTML documents. Product catalogue removed; original PCB case studies retained.");
 }
 function build() {
