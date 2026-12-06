@@ -57,3 +57,8 @@ Then commit the generated domain updates and configure the same domain in the ho
 ## Security and publishing
 
 Every generated HTML page includes a Content Security Policy. Cloudflare also applies the rules in `_headers`. GitHub Actions are pinned to exact commits, deployment permissions are limited, and Dependabot checks workflow actions monthly.
+## Visual system
+
+The public website uses a restrained navy-and-white engineering identity: navy navigation and feature bands, white content surfaces, light blue-grey section backgrounds, dark readable body text, and one accessible engineering-blue accent. The shared stylesheet in `assets/site.css` owns all responsive layouts and component styling. It is checked during the build for balanced rules, defined custom properties, the required desktop/tablet/mobile breakpoints, and WCAG AA contrast for core text colours on the light surfaces.
+
+The homepage keeps the engineering process and product systems concise. PCB board layouts and their matching 3D visualisations live in the dedicated `/portfolio/` section rather than being repeated as project cards on the homepage.
