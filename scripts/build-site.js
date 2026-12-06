@@ -310,8 +310,8 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<div class="dd' + (serviceCurrent ? " cur" : "") + '"><button type="button" aria-expanded="false" aria-haspopup="true">Services ' + ICON.down + '</button><div class="dd-menu">' + serviceMenu + "</div></div>",
     navLink(rel, "portfolio/", "Portfolio", "portfolio", current),
     navLink(rel, "#process", "How it works", "home-process", current),
-    navLink(rel, "research/", "R&amp;D", "research", current),
     navLink(rel, "about/", "About us", "about", current),
+    navLink(rel, "research/", "R&amp;D", "research", current),
     navLink(rel, "contact/", "Contact", "contact", current),
     "</nav></div></header>"
   ].join("");
@@ -320,7 +320,7 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<footer class="ftr"><div class="wrap"><div class="cols">',
     '<div><a class="brand" href="' + (rel || "./") + '"><img src="' + rel + 'assets/logo.svg?v=' + V["assets/logo.svg"] + '" alt="Linqore" width="122" height="32"></a><p>Product research, mechanical design, embedded systems, PCB development and post-handover support in Islamabad, Pakistan.</p></div>',
     '<div><h2 class="fh">Services</h2><ul>' + SERVICES.map((s) => '<li><a href="' + rel + s.slug + '/">' + escapeHtml(s.nav) + "</a></li>").join("") + "</ul></div>",
-    '<div><h2 class="fh">Explore</h2><ul><li><a href="' + rel + 'services/">Services</a></li><li><a href="' + rel + 'portfolio/">Portfolio</a></li><li><a href="' + rel + '#process">How it works</a></li><li><a href="' + rel + 'research/">R&amp;D</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'contact/">Contact</a></li></ul></div>',
+    '<div><h2 class="fh">Explore</h2><ul><li><a href="' + rel + 'services/">Services</a></li><li><a href="' + rel + 'portfolio/">Portfolio</a></li><li><a href="' + rel + '#process">How it works</a></li><li><a href="' + rel + 'about/">About us</a></li><li><a href="' + rel + 'research/">R&amp;D</a></li><li><a href="' + rel + 'contact/">Contact</a></li></ul></div>',
     '<div><h2 class="fh">Website information</h2><ul><li><a href="' + rel + 'privacy/">Privacy policy</a></li><li><a href="' + rel + 'terms/">Terms of use</a></li></ul></div>',
     '<div><h2 class="fh">Contact</h2><ul><li><a href="' + WA + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="' + rel + 'contact/">Project enquiry</a></li><li>' + escapeHtml(CONTACT.city) + "</li></ul></div>",
     '</div><div class="bot"><span>&copy; 2025&ndash;<span id="yr">2026</span> Linqore. All rights reserved.</span><span class="bot-contact"><a href="tel:' + TEL + '">' + escapeHtml(PHONE) + '</a><span aria-hidden="true">·</span><a href="mailto:' + escapeHtml(CONTACT.email) + '">' + escapeHtml(CONTACT.email) + '</a></span></div></div></footer>',
@@ -695,11 +695,19 @@ function buildHome() {
         '<div class="studio-phase-outcome"><small>Follow-up</small><b>Optional support arranged to suit the project</b></div>' +
       '</article>' +
     '</div>';
+  const serviceVisuals = {
+    "product-design": {src:"assets/illustrations/product-design.svg",alt:"Isometric mechanical product enclosure and internal PCB arrangement",label:"MECHANICAL / CAD"},
+    "embedded-systems": {src:"assets/illustrations/embedded-systems.svg",alt:"Isometric microcontroller development board with embedded interfaces",label:"EMBEDDED / FIRMWARE"},
+    "pcb-design": {src:"assets/illustrations/pcb-design.svg",alt:"Isometric printed circuit board with core device and copper routing",label:"ELECTRONICS / PCB"}
+  };
   const services = contentServices.map((service,index) => {
     const slug = serviceLinks.get(service.t);
     const definition = SERVICES.find((item) => item.slug === slug);
-    if (!definition) throw new Error("Homepage service is not mapped to a service page: " + service.t);
-    return '<a class="studio-service-card" href="' + slug + '/"><span class="studio-card-index">0' + (index + 1) + ' / ENGINEERING</span><h3>' + escapeHtml(definition.nav) +
+    const visual = serviceVisuals[slug];
+    if (!definition || !visual) throw new Error("Homepage service visual is not mapped: " + service.t);
+    return '<a class="studio-service-card" href="' + slug + '/" data-rv>' +
+      '<figure class="studio-service-visual"><img src="' + visual.src + '" width="720" height="460" alt="' + escapeHtml(visual.alt) + '" loading="lazy" decoding="async"><figcaption>' + escapeHtml(visual.label) + '</figcaption></figure>' +
+      '<span class="studio-card-index">0' + (index + 1) + ' / ENGINEERING</span><h3>' + escapeHtml(definition.nav) +
       '</h3><p>' + escapeHtml(service.d) + '</p><span class="studio-card-link">Explore capability ' + ICON.arr + '</span></a>';
   }).join("");
   const body = [
@@ -740,7 +748,7 @@ function buildResearch() {
   ).join("");
   const body = pageHero("Research & engineering notes","Engineering decisions, explained in context.",DATA.research.intro,
     [["Home",""],["Research","research/"]],"research") +
-    '<section class="sec research-intro"><div class="wrap research-intro-grid"><div><span class="kick">Why these notes exist</span><h2>Understand the choices behind a practical design.</h2></div><div class="research-intro-copy"><p>Good engineering depends on the decisions made before and during implementation. These notes explain selected topics across microcontrollers, firmware, electronics, PCB layout and mechanical design.</p><p>Use them as a starting point for discussion and review. A real project still needs checks against its own operating conditions, safety requirements, components and manufacturing constraints.</p></div></div></section>' +
+    '<section class="sec research-intro"><div class="wrap research-intro-grid"><div><span class="kick">Why these notes exist</span><h2>Understand the choices behind a practical design.</h2><figure class="research-visual" data-rv><img src="../assets/illustrations/research-lab.svg" width="720" height="460" alt="Technical illustration of an electronics prototype under measurement and engineering review" loading="lazy" decoding="async"><figcaption>MEASUREMENT / REVIEW / VALIDATION</figcaption></figure></div><div class="research-intro-copy"><p>Good engineering depends on the decisions made before and during implementation. These notes explain selected topics across microcontrollers, firmware, electronics, PCB layout and mechanical design.</p><p>Use them as a starting point for discussion and review. A real project still needs checks against its own operating conditions, safety requirements, components and manufacturing constraints.</p></div></div></section>' +
     howItWorksSection("HOW TO USE THESE NOTES", "Turn a technical note into a design decision", "The notes are intended to help structure questions and reviews. They do not replace calculations, datasheets, prototype testing or project-specific engineering judgement.", [
       { title: "Identify the design question", description: "Start with the decision in front of you, such as choosing a microcontroller, structuring firmware or preparing a PCB for fabrication." },
       { title: "Compare the relevant factors", description: "Use the listed trade-offs and checks to compare options against the function, interfaces and constraints of the design." },
@@ -923,6 +931,7 @@ function build() {
   const required = [
     "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest",
     "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
+    "assets/illustrations/research-lab.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
     "services/index.html", "products/index.html", "products/solar-fault-detection/index.html", "products/attendance-management/index.html", "products/health-monitoring/index.html", "portfolio/index.html", ...DATA.portfolio.projects.map((project) => "portfolio/" + project.id + "/index.html"), "research/index.html", "about/index.html", "contact/index.html",
     "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
@@ -977,7 +986,7 @@ function build() {
     }
   }
 
-  for (const visual of ["engineering-system.svg", "product-design.svg", "embedded-systems.svg", "pcb-design.svg"]) {
+  for (const visual of ["engineering-system.svg", "product-design.svg", "embedded-systems.svg", "pcb-design.svg", "research-lab.svg"]) {
     const visualPath = path.join(ROOT, "assets/illustrations", visual);
     if (!fs.existsSync(visualPath) || fs.statSync(visualPath).size < 1000) throw new Error("Engineering illustration is missing or incomplete: " + visual);
   }
