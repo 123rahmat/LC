@@ -612,23 +612,21 @@ em{color:var(--blue);font-style:normal}
   width:100%;
   aspect-ratio:16/9;
   border-radius:7px;
-  background-image:url("./hero/engineering-stages-sprite.webp");
-  background-repeat:no-repeat;
-  background-size:200% 200%;
   background-color:#0a2948;
   animation:stagePulse 7.2s ease-in-out infinite;
   will-change:transform,filter;
 }
+.hero-stage-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;animation:stageImageDrift 7.2s ease-in-out infinite;will-change:transform,filter}
 .hero-stage-art:after{
   position:absolute;
   inset:0;
   background:linear-gradient(180deg,rgba(3,18,34,.02),rgba(3,18,34,.22));
   content:"";
 }
-.stage-one .hero-stage-art{background-position:0 0;animation-delay:-.4s}
-.stage-two .hero-stage-art{background-position:100% 0;animation-delay:-2.2s}
-.stage-three .hero-stage-art{background-position:0 100%;animation-delay:-4s}
-.stage-four .hero-stage-art{background-position:100% 100%;animation-delay:-5.8s}
+.stage-one .hero-stage-image{animation-delay:-.4s}
+.stage-two .hero-stage-image{animation-delay:-2.2s}
+.stage-three .hero-stage-image{animation-delay:-4s}
+.stage-four .hero-stage-image{animation-delay:-5.8s}
 .hero-stage-card figcaption{
   display:flex;
   align-items:center;
@@ -681,6 +679,7 @@ em{color:var(--blue);font-style:normal}
   0%,100%{transform:translateY(0);border-color:rgba(143,201,241,.25)}
   50%{transform:translateY(-3px);border-color:rgba(117,192,243,.54)}
 }
+@keyframes stageImageDrift{0%,100%{transform:scale(1);filter:brightness(.98) saturate(1)}50%{transform:scale(1.07);filter:brightness(1.14) saturate(1.12)}}
 @keyframes stagePulse{
   0%,100%{filter:brightness(.98) saturate(1);transform:scale(1)}
   50%{filter:brightness(1.14) saturate(1.12);transform:scale(1.035)}
@@ -707,7 +706,7 @@ em{color:var(--blue);font-style:normal}
   .hero-workflow-image{animation:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero-visual,.hero-visual:after,.hero-workflow-image,.hero-stage-card,.hero-stage-art,.hero-visual-note{
+  .hero-visual,.hero-visual:after,.hero-workflow-image,.hero-stage-card,.hero-stage-art,.hero-stage-image,.hero-visual-note{
     animation:none!important;
     transform:none!important;
     filter:none!important;
