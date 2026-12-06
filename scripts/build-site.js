@@ -910,7 +910,7 @@ function build() {
   const researchHtml = fs.readFileSync(path.join(OUT, "research", "index.html"), "utf8");
   if (!researchHtml.includes('class="research-entry"') || !researchHtml.includes("Engineering decisions, explained in context.")) {
     throw new Error("Research page structure is missing or incomplete.");
-  }  }
+  }
 
   for (const visual of ["engineering-system.svg", "product-design.svg", "embedded-systems.svg", "pcb-design.svg", "research-lab.svg"]) {
     const visualPath = path.join(ROOT, "assets/illustrations", visual);
