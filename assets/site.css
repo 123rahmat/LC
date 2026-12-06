@@ -50,7 +50,7 @@ svg.arr{width:1em;height:1em;flex:none}
 .lead{font-size:clamp(17px,1.5vw,19px);line-height:1.7;color:var(--text)}
 
 /* Mono section labels */
-.kick,.studio-kicker,.project-kicker,.product-card-category,.studio-card-index{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.kick,.studio-kicker,.project-kicker,.studio-card-index{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .kick::before,.studio-kicker::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
 .studio-kicker i{display:none}
 
@@ -66,10 +66,10 @@ svg.arr{width:1em;height:1em;flex:none}
 .btn-g:hover,.btn-l:hover{background:var(--soft);border-color:var(--blue);color:var(--navy-900)}
 .btn-wa{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
 .btn-wa:hover{background:rgba(156,199,238,.12);border-color:var(--sky);color:#fff}
-.text-link,.studio-text-link,.studio-card-link,.product-card-link,.more{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:15px;font-weight:600;text-decoration:none}
-.text-link svg,.studio-text-link svg,.studio-card-link svg,.product-card-link svg,.more svg{width:15px;height:15px;transition:transform .2s}
-.text-link:hover,.studio-text-link:hover,a:hover>.studio-card-link,.product-card-link:hover{color:var(--blue-600)}
-.text-link:hover svg,.studio-text-link:hover svg,a:hover .studio-card-link svg,.product-card-link:hover svg{transform:translateX(4px)}
+.text-link,.studio-text-link,.studio-card-link,.more{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:15px;font-weight:600;text-decoration:none}
+.text-link svg,.studio-text-link svg,.studio-card-link svg svg,.more svg{width:15px;height:15px;transition:transform .2s}
+.text-link:hover,.studio-text-link:hover,a:hover>.studio-card-link:hover{color:var(--blue-600)}
+.text-link:hover svg,.studio-text-link:hover svg,a:hover .studio-card-link svg:hover svg{transform:translateX(4px)}
 .btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 
 /* ---------- Header ---------- */
@@ -209,43 +209,10 @@ svg.arr{width:1em;height:1em;flex:none}
 .studio-cycle-note b{flex:none;color:var(--ink);font-weight:650}
 .studio-cycle-note span{min-width:0}
 /* Architecture diagrams (used on product cards and product pages) */
-.system-architecture-section{border-top:1px solid var(--line);background:var(--canvas)}
-.system-architecture{margin:0}
-.system-architecture figcaption{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
-.system-architecture figcaption b{color:var(--ink);font-size:19px;font-weight:600}
-.system-architecture-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:n}
-.architecture-node{position:relative;padding:20px 20px 20px 0;border-top:2px solid var(--navy-900)}
-.architecture-node+.architecture-node{padding-left:20px;border-left:1px solid var(--line-strong)}
-.architecture-index{display:block;margin-bottom:10px;color:var(--blue);font:500 12px var(--mono);letter-spacing:.1em}
-.architecture-node b{display:block;margin-bottom:6px;color:var(--ink);font-size:16.5px;font-weight:650;line-height:1.3}
-.architecture-node p{color:var(--text);font-size:14.5px;line-height:1.55}
 /* compact: small spec table inside cards */
-.system-architecture.is-compact .system-architecture-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
-.system-architecture.is-compact .architecture-node{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.system-architecture.is-compact .architecture-node+.architecture-node{padding-left:0;border-left:0}
-.system-architecture.is-compact .architecture-node:nth-child(2){padding-left:0;border-left:0}
-.system-architecture.is-compact .architecture-node:nth-child(even){padding-left:16px}
-.system-architecture.is-compact .architecture-index{margin:0}
-.system-architecture.is-compact .architecture-node b{margin:0;font-size:14px;font-weight:600}
-.system-architecture.is-compact .architecture-node p{display:none}
 
 /* Home product cards */
-.home-products-grid,.products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.home-product-card,.product-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
-.home-product-card:hover,.product-card:hover{border-color:var(--line-strong);box-shadow:var(--sh);transform:translateY(-3px)}
-.home-product-image,.product-card-image{position:relative;display:grid;place-items:center;min-height:220px;aspect-ratio:4/3;overflow:hidden;padding:22px;border-bottom:1px solid var(--line);background:linear-gradient(rgba(36,91,145,.06) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(36,91,145,.06) 1px,transparent 1px) 0 0/22px 22px,var(--canvas);color:inherit;text-decoration:none}
-.home-product-image>span,.product-card-number{position:absolute;right:16px;top:14px;z-index:1;color:var(--muted);font:500 11.5px var(--mono);letter-spacing:.1em}
-.product-visual-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.home-product-image .product-visual-image,.product-card-image .product-visual-image{max-height:260px}
-.home-product-copy,.product-card-copy{display:flex;flex:1;flex-direction:column;gap:10px;padding:26px 26px 28px}
-.home-product-copy small{color:var(--blue);font:500 11.5px var(--mono);letter-spacing:.12em}
-.home-product-copy h3,.product-card-copy h2{font-size:21px;line-height:1.25}
-.home-product-copy h3 a,.product-card-copy h2 a{color:var(--ink);text-decoration:none}
-.home-product-copy h3 a:hover,.product-card-copy h2 a:hover{color:var(--blue)}
-.home-product-copy p,.product-card-copy p{color:var(--text);font-size:15.5px;line-height:1.7}
-.product-card-tagline{color:var(--ink)!important;font-weight:500}
-.home-product-copy .studio-card-link,.product-card-link{margin-top:auto;padding-top:12px}
-.products-reference-note,.portfolio-note{max-width:880px;margin-top:34px;padding-left:16px;border-left:2px solid var(--line-strong);color:var(--muted);font-size:14px;line-height:1.7}
+.portfolio-note{max-width:880px;margin-top:34px;padding-left:16px;border-left:2px solid var(--line-strong);color:var(--muted);font-size:14px;line-height:1.7}
 
 /* ---------- Closing call to action ---------- */
 .studio-cta{width:min(calc(100% - var(--gutter) - var(--gutter)),var(--wrap));margin:0 auto 22px;padding:clamp(38px,5vw,64px) 0;border:1px solid rgba(156,199,238,.16);border-radius:22px;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--navy-900),var(--navy-950))}
@@ -345,36 +312,6 @@ svg.arr{width:1em;height:1em;flex:none}
 .faq p{padding:0 22px 22px;color:var(--text);font-size:16px;line-height:1.75}
 
 /* ---------- Product detail ---------- */
-.system-overview-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:start}
-.system-overview-copy h2{margin:16px 0 18px;font-size:clamp(28px,3.2vw,40px)}
-.system-overview-copy>p{font-size:17px;line-height:1.8}
-.system-boundary{margin-top:26px;padding:18px 20px;border-left:3px solid var(--blue);background:var(--canvas)}
-.system-boundary b{display:block;margin-bottom:6px;color:var(--ink);font-size:15px}
-.system-boundary p{font-size:15px;line-height:1.7}
-.system-overview-visual{display:grid;place-items:center;min-height:320px;padding:24px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff}
-.system-overview-visual .product-visual-image{width:100%;height:clamp(280px,34vw,460px);object-fit:contain;object-position:center}
-.system-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
-.system-two-col h2{margin:14px 0 20px;font-size:clamp(24px,2.6vw,32px)}
-.system-two-col li{position:relative;padding:14px 0 14px 28px;border-top:1px solid var(--line);color:var(--text);font-size:16px;line-height:1.6}
-.system-two-col li:last-child{border-bottom:1px solid var(--line)}
-.system-two-col li::before{content:"";position:absolute;left:2px;top:23px;width:10px;height:10px;border:2px solid var(--blue);border-radius:2px}
-.system-flow{margin-top:clamp(54px,6vw,84px)}
-.system-flow .sec-h{margin-bottom:30px}
-.system-flow-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
-.system-flow-step{padding:24px 24px 8px 0}
-.system-flow-step+.system-flow-step{padding-left:24px;border-left:1px solid var(--line-strong)}
-.system-flow-step small{color:var(--blue);font:500 12px var(--mono);letter-spacing:.12em}
-.system-flow-step h3{margin:10px 0 8px;font-size:21px}
-.system-flow-step p{color:var(--text);font-size:15.5px;line-height:1.65}
-.system-contact-panel{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:clamp(28px,4vw,48px);border-radius:var(--r-lg);background:var(--navy-900);color:#fff}
-.system-contact-panel .kick{color:var(--sky)}
-.system-contact-panel h2{margin:14px 0 12px;color:#fff;font-size:clamp(25px,3vw,36px)}
-.system-contact-panel p{max-width:560px;color:rgba(255,255,255,.78);font-size:16px}
-.system-contact-panel .btn-p{background:#fff;color:var(--navy-900);flex:none}
-.system-contact-panel .btn-p:hover{background:var(--sky)}
-.system-back-link{margin-top:28px}
-.system-back-link a{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none}
-.system-back-link svg{transform:rotate(180deg)}
 
 /* ---------- Portfolio ---------- */
 .portfolio-project-list{display:grid;gap:28px}
@@ -538,10 +475,6 @@ svg.arr{width:1em;height:1em;flex:none}
   .step:nth-child(odd),.studio-phase:nth-child(odd){padding-left:0;border-left:0}
   .step:nth-child(even),.studio-phase:nth-child(even){padding-left:24px;border-left:1px solid var(--line-strong)}
   .step:nth-child(n+3),.studio-phase:nth-child(n+3){border-top:1px solid var(--line-strong);padding-top:26px}
-  .system-flow-track,.system-architecture-track{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .system-flow-step:nth-child(odd),.architecture-node:nth-child(odd){padding-left:0;border-left:0}
-  .system-flow-step:nth-child(even),.architecture-node:nth-child(even){padding-left:24px;border-left:1px solid var(--line-strong)}
-  .system-flow-step:nth-child(n+3),.architecture-node:nth-child(n+3){border-top:1px solid var(--line-strong)}
   .research-toc{grid-template-columns:repeat(2,minmax(0,1fr))}
   .research-body{grid-template-columns:1fr 1fr}
   .research-topic:nth-child(odd){padding-left:0;border-left:0}
@@ -566,7 +499,7 @@ svg.arr{width:1em;height:1em;flex:none}
   .dd-menu b{font-weight:500}
   .dd-menu small{color:rgba(255,255,255,.64)}
   .dd-menu .ico{background:rgba(255,255,255,.08);color:var(--sky)}
-  .studio-hero-grid,.system-overview-grid,.research-intro-grid,.about-intro-grid,.faq-section>.wrap,.detail-grid,.contact-grid,.how-layout{grid-template-columns:1fr}
+  .studio-hero-grid,.research-intro-grid,.about-intro-grid,.faq-section>.wrap,.detail-grid,.contact-grid,.how-layout{grid-template-columns:1fr}
   .how-heading{max-width:760px}
   .how-note{grid-column:1}
   .faq-section .sec-h,.detail-aside{position:static}
@@ -575,8 +508,8 @@ svg.arr{width:1em;height:1em;flex:none}
   .studio-capabilities-row>span{flex-basis:100%}
   .studio-capabilities-row i{display:none}
   .studio-capabilities-row b:not(:last-of-type)::after{content:" /";color:var(--line-strong);margin-left:18px}
-  .studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .studio-section-head-row,.studio-cta-inner,.cta-band,.system-contact-panel{flex-direction:column;align-items:flex-start}
+  .studio-service-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio-section-head-row,.studio-cta-inner,.cta-band{flex-direction:column;align-items:flex-start}
   .values-grid,.process{grid-template-columns:1fr}
   .step,.step:nth-child(even),.step:nth-child(3n+2),.step:nth-child(3n+3){padding:24px 0;border-left:0}
   .step+.step{border-top:1px solid var(--line-strong)}
@@ -585,10 +518,6 @@ svg.arr{width:1em;height:1em;flex:none}
   .studio-phase-engineering{border-top-color:var(--blue)}
   .studio-phase-support{border-top-color:var(--blue-600)}
   .studio-cycle-note{flex-direction:column;gap:4px}
-  .system-flow-track,.system-architecture-track{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .system-flow-step,.system-flow-step+.system-flow-step,.architecture-node,.architecture-node+.architecture-node{padding-left:0;border-left:0}
-  .system-flow-step:nth-child(even),.architecture-node:nth-child(even){padding-left:18px;border-left:1px solid var(--line-strong)}
-  .system-flow-step:nth-child(n+3),.architecture-node:nth-child(n+3){border-top:1px solid var(--line-strong)}
   .phero>.wrap{grid-template-columns:1fr}
   .phero-panel{max-width:560px}
   .portfolio-project-copy{grid-template-columns:1fr}
@@ -603,7 +532,7 @@ svg.arr{width:1em;height:1em;flex:none}
   .studio-cta-inner{gap:24px}
   .studio-process-head{gap:14px}
   .studio-process-heading h2{font-size:clamp(32px,9vw,42px)}
-  .studio-service-grid,.home-products-grid,.products-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:1fr}
+  .studio-service-grid,.service-overview-grid,.portfolio-tool-grid{grid-template-columns:1fr}
   .studio-phase-grid{grid-template-columns:1fr}
   .studio-phase,.studio-phase+.studio-phase{padding:21px 19px}
   .phero{padding-block:46px 50px}
@@ -618,18 +547,13 @@ svg.arr{width:1em;height:1em;flex:none}
   .studio-hero h1{font-size:clamp(36px,10.4vw,46px)}
   .studio-actions .btn{width:100%}
   .studio-hero-tags span{padding-right:12px;margin-right:12px;font-size:11.5px}
-  .system-flow-track,.system-architecture-track{grid-template-columns:1fr}
   .how-steps{grid-template-columns:1fr}
   .how-step{min-height:0}
-  .system-flow-step,.system-flow-step+.system-flow-step,.architecture-node,.architecture-node+.architecture-node{padding-left:0;border-left:0}
-  .system-flow-step+.system-flow-step{border-top:1px solid var(--line-strong);margin-top:12px}
-  .architecture-node+.architecture-node{border-top:1px solid var(--line-strong)}
-  .system-two-col,.portfolio-project-media,.fgrid,.detail-aside{grid-template-columns:1fr}
   .f.full{grid-column:auto}
   .form .row .btn{width:100%}
   .legal p{padding-left:0}
   .legal h2{flex-direction:column;gap:6px}
-  .cta-band .btns,.cta-band .btn,.studio-cta .btn,.system-contact-panel .btn{width:100%}
+  .cta-band .btns,.cta-band .btn,.studio-cta .btn .btn{width:100%}
   .cols{grid-template-columns:1fr 1fr;gap:30px 18px}
   .cols>div:first-child{grid-column:1/-1}
   .bot{flex-direction:column;align-items:flex-start;margin-top:36px}
@@ -739,8 +663,6 @@ svg.arr{width:1em;height:1em;flex:none}
 /* ---------- Consistent media rhythm and page transitions ---------- */
 .service-overview-photo img,.service-feature-image img{object-fit:contain;padding:12px}
 .service-overview-card:hover .service-overview-photo img{transform:translateY(-2px) scale(1.025)}
-.home-product-card:hover .home-product-image .product-visual-image,.product-card:hover .product-card-image .product-visual-image{transform:translateY(-3px) scale(1.025)}
-.home-product-image .product-visual-image,.product-card-image .product-visual-image{transition:transform .45s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 10px 14px rgba(16,42,67,.08))}
 .phero .crumbs{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .phero .crumbs li+li::before{content:"/";margin-right:12px;color:rgba(255,255,255,.38)}
 .phero .phero-copy{animation:pageIntro .65s ease both}
@@ -757,7 +679,7 @@ svg.arr{width:1em;height:1em;flex:none}
   .research-visual{margin-top:18px}
 }
 @media(prefers-reduced-motion:reduce){
-  .studio-service-card:hover,.studio-service-visual img,.home-product-image .product-visual-image,.product-card-image .product-visual-image{transform:none;transition:none}
+  .studio-service-card:hover,.studio-service-visual img{transform:none;transition:none}
   .phero .phero-copy,.phero-panel{animation:none}
 }
 
@@ -766,8 +688,8 @@ svg.arr{width:1em;height:1em;flex:none}
 .studio-hero-visual--cycle{padding:12px;background:radial-gradient(ellipse at 50% 42%,rgba(42,105,151,.32),transparent 62%),linear-gradient(145deg,#102d49,#071b31);border-color:rgba(157,203,241,.34)}
 .studio-hero-visual--cycle img{display:block;width:100%;height:auto;aspect-ratio:9/6.8;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(0,0,0,.2))}
 .studio-hero-visual--cycle figcaption{justify-content:center;padding:12px 4px 2px;font-size:9px;letter-spacing:.075em}
-@keyframes boardFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
-@keyframes renderGlint{0%,72%,100%{transform:translateX(-120%)}86%{transform:translateX(120%)}}
+50%{transform:translate3d(0,-5px,0)}}
+86%{transform:translateX(120%)}}
 
 /* Individual image-led inner-page hero compositions. */
 .phero>.wrap{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,5vw,70px)}
