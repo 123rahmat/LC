@@ -760,3 +760,130 @@ svg.arr{width:1em;height:1em;flex:none}
   .studio-service-card:hover,.studio-service-visual img,.home-product-image .product-visual-image,.product-card-image .product-visual-image{transform:none;transition:none}
   .phero .phero-copy,.phero-panel{animation:none}
 }
+
+
+/* LINQORE PRODUCT-FIRST VISUAL SYSTEM */
+.studio-hero-visual--product{padding:14px;background:linear-gradient(145deg,#102d49,#071b31);border-color:rgba(157,203,241,.34);perspective:1100px}
+.home-product-stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:1fr 1fr;gap:12px;min-height:390px}
+.home-render-card{position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(20,56,88,.14);border-radius:12px;background:linear-gradient(145deg,#fdfefe,#e8eff6);box-shadow:0 16px 38px rgba(0,0,0,.19);isolation:isolate}
+.home-render-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 26%,rgba(255,255,255,.5) 48%,transparent 66%);transform:translateX(-120%);animation:renderGlint 11s ease-in-out infinite;pointer-events:none}
+.home-render-card img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;padding:12px;filter:drop-shadow(0 12px 13px rgba(15,37,58,.17));transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s}
+.home-render-card--main{grid-row:1/3}
+.home-render-card--main img{padding:18px;animation:boardFloat 8s ease-in-out infinite}
+.home-render-card--secondary img{animation:boardFloat 8.7s .8s ease-in-out infinite}
+.home-render-card--tertiary img{animation:boardFloat 9.4s 1.5s ease-in-out infinite}
+.home-render-card span{position:absolute;left:10px;bottom:9px;z-index:2;padding:5px 8px;border:1px solid rgba(255,255,255,.7);border-radius:4px;background:rgba(8,29,49,.88);color:#fff;font:500 9px/1.2 var(--mono);letter-spacing:.09em}
+.studio-hero-visual--product:hover .home-render-card--main img{transform:translateY(-4px) rotateX(2deg) scale(1.025)}
+.studio-hero-visual--product figcaption{justify-content:flex-start;padding-inline:7px;font-size:9px;letter-spacing:.08em}
+@keyframes boardFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+@keyframes renderGlint{0%,72%,100%{transform:translateX(-120%)}86%{transform:translateX(120%)}}
+
+/* Individual image-led inner-page hero compositions. */
+.phero>.wrap{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,5vw,70px)}
+.phero-copy{align-self:center}
+.phero-stage{position:relative;min-width:0;align-self:center;animation:heroStageIn .8s cubic-bezier(.2,.7,.2,1) both}
+.phero-media-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px;min-height:310px;perspective:1000px}
+.phero-shot{position:relative;display:grid;place-items:center;min-width:0;min-height:0;margin:0;overflow:hidden;border:1px solid rgba(156,199,238,.3);border-radius:13px;background:linear-gradient(145deg,#fdfefe,#e7eef5);box-shadow:0 25px 60px rgba(0,0,0,.2);isolation:isolate}
+.phero-shot::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(36,95,150,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(36,95,150,.045) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.phero-shot img{position:relative;z-index:1;display:block;width:100%;height:100%;max-height:100%;object-fit:contain;padding:14px;filter:drop-shadow(0 15px 18px rgba(16,42,67,.17));transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s}
+.phero-shot:hover img{transform:translateY(-5px) scale(1.035);filter:drop-shadow(0 22px 22px rgba(16,42,67,.24))}
+.phero-stage--single .phero-media-grid,.phero-stage--single .phero-shot{min-height:370px}
+.phero-stage--pair .phero-media-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(260px,1fr)}
+.phero-stage--pair .phero-shot{min-height:260px}
+.phero-stage--trio .phero-media-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);grid-template-rows:repeat(2,minmax(145px,1fr));min-height:370px}
+.phero-stage--trio .phero-shot--1{grid-row:1/3}
+.phero-media-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:0 3px;color:rgba(255,255,255,.84);font:500 9px/1.5 var(--mono);letter-spacing:.1em}
+.phero-media-caption small{color:rgba(183,216,242,.68);font:inherit}
+.phero-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:16px;overflow:hidden;border:1px solid rgba(156,199,238,.22);border-radius:9px;background:rgba(156,199,238,.2)}
+.phero-specs>div{min-width:0;padding:11px 12px;background:rgba(5,20,36,.7)}
+.phero-specs span,.phero-specs b,.phero-specs small{display:block}
+.phero-specs span{color:var(--sky);font:500 9px var(--mono)}
+.phero-specs b{margin:5px 0 3px;color:#fff;font-size:11px}
+.phero-specs small{color:rgba(255,255,255,.62);font-size:10px;line-height:1.4}
+@keyframes heroStageIn{from{opacity:0;transform:translate3d(0,13px,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.phero--portfolio>.wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.phero--portfolio .phero-stage--trio .phero-media-grid{min-height:420px}
+.phero--services>.wrap{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.phero--research>.wrap{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.phero--research .phero-stage--pair .phero-media-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.phero--about>.wrap{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.phero--contact>.wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.phero--contact .phero-stage--single .phero-media-grid,.phero--contact .phero-stage--single .phero-shot{min-height:330px}
+.phero--product-design>.wrap,.phero--embedded-systems>.wrap,.phero--pcb-design>.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.phero--project-battery-motor-control>.wrap,.phero--project-esp32-development>.wrap,.phero--project-pic18f-development>.wrap{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.phero--products .phero-stage--trio .phero-media-grid{min-height:400px}
+
+/* Alternate text and hardware views so the portfolio reads like a design journal. */
+.portfolio-project-list{gap:24px}
+.portfolio-project{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(22px,3.5vw,48px);align-items:center;padding:clamp(22px,3vw,36px);border:1px solid var(--line);border-top:2px solid var(--navy-900);border-radius:18px;background:#fff;transition:box-shadow .35s,border-color .35s,transform .35s}
+.portfolio-project:nth-child(even){grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+.portfolio-project:nth-child(even) .portfolio-project-copy{grid-column:2;grid-row:1}
+.portfolio-project:nth-child(even) .portfolio-project-media{grid-column:1;grid-row:1}
+.portfolio-project:hover{border-color:rgba(36,95,150,.42);box-shadow:0 24px 55px rgba(16,42,67,.1);transform:translateY(-3px)}
+.portfolio-project-copy{display:block;min-width:0;margin:0}
+.portfolio-project-copy h2{margin:14px 0 12px;font-size:clamp(24px,2.5vw,34px);line-height:1.14}
+.portfolio-project-copy>p{font-size:15.5px;line-height:1.7}
+.portfolio-project-copy .project-focus{margin-top:20px}
+.project-focus{display:grid;gap:0;padding:12px 16px;border-left:2px solid var(--blue);border-radius:0 8px 8px 0;background:var(--canvas)}
+.portfolio-project-media{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;min-width:0}
+.project-image{border-color:#dce5ee;background:#f0f4f8}
+.project-image-zoom{min-height:260px;padding:12px;background:linear-gradient(145deg,#fbfdff,#e5edf5)}
+.project-image.is-landscape .project-image-zoom{aspect-ratio:5/4}
+.project-image.is-portrait .project-image-zoom{aspect-ratio:4/5}
+.project-image img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center}
+.project-image.render-view img{filter:drop-shadow(0 14px 13px rgba(15,37,58,.16))}
+.project-image.layout-view img{filter:drop-shadow(0 7px 9px rgba(15,37,58,.1))}
+.project-image figcaption{padding:11px 12px;font-size:10px;letter-spacing:.025em}
+.project-image-link-label{white-space:nowrap}
+.image-failed{position:relative!important;background:#eef3f8!important}
+.image-failed .image-fallback{position:absolute;inset:8px;z-index:3;display:grid;place-items:center;padding:16px;border:1px dashed #91a9bf;border-radius:7px;background:#f8fbfe;color:#40566b;font-size:13px;line-height:1.55;text-align:center}
+.image-failed .image-fallback::before{content:"IMAGE PREVIEW UNAVAILABLE";display:block;color:#245f96;font:600 10px var(--mono);letter-spacing:.1em}
+.image-failed img{opacity:0}
+.case-study-image{background:#f0f4f8;border-color:#dce5ee}
+.case-study-image a{min-height:330px;background:linear-gradient(145deg,#fbfdff,#e7eef5)}
+.case-study-image img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 13px 15px rgba(16,42,67,.13))}
+.case-study-image figcaption{font-size:10px;letter-spacing:.035em}
+.studio-service-visual{background:linear-gradient(145deg,#fdfefe,#e8eff6)}
+.studio-service-visual img,.service-overview-photo img,.service-feature-image img{object-fit:contain!important;padding:14px!important;filter:drop-shadow(0 13px 16px rgba(16,42,67,.15))}
+.studio-service-card:hover .studio-service-visual img{transform:translateY(-5px) scale(1.04)}
+.service-overview-photo,.service-feature-image{background:linear-gradient(145deg,#fdfefe,#e8eff6)}
+.service-overview-photo img,.service-feature-image img{object-fit:contain!important}
+@media(max-width:1100px){
+ .home-product-stage{min-height:340px}
+ .portfolio-project,.portfolio-project:nth-child(even){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+ .portfolio-project:nth-child(even) .portfolio-project-copy{grid-column:1;grid-row:1}
+ .portfolio-project:nth-child(even) .portfolio-project-media{grid-column:2;grid-row:1}
+}
+@media(max-width:860px){
+ .phero>.wrap,.phero--portfolio>.wrap,.phero--services>.wrap,.phero--research>.wrap,.phero--about>.wrap,.phero--contact>.wrap,.phero--product-design>.wrap,.phero--embedded-systems>.wrap,.phero--pcb-design>.wrap,.phero--project-battery-motor-control>.wrap,.phero--project-esp32-development>.wrap,.phero--project-pic18f-development>.wrap{grid-template-columns:1fr}
+ .phero-stage{width:100%;max-width:760px}
+ .phero-stage--single .phero-media-grid,.phero-stage--single .phero-shot{min-height:320px}
+ .portfolio-project,.portfolio-project:nth-child(even){grid-template-columns:1fr}
+ .portfolio-project:nth-child(even) .portfolio-project-copy,.portfolio-project:nth-child(even) .portfolio-project-media{grid-column:1;grid-row:auto}
+ .portfolio-project-media{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .studio-hero-visual--product{padding:9px;border-radius:13px}
+ .home-product-stage{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:1fr 1fr;min-height:250px;gap:7px}
+ .home-render-card{border-radius:8px}
+ .home-render-card img{padding:5px}
+ .home-render-card--main img{padding:8px}
+ .home-render-card span{left:6px;bottom:6px;padding:4px 5px;font-size:7px}
+ .phero-stage--single .phero-media-grid,.phero-stage--single .phero-shot{min-height:250px}
+ .phero-stage--pair .phero-media-grid{grid-template-columns:1fr 1fr;grid-template-rows:minmax(170px,1fr);min-height:170px;gap:7px}
+ .phero-stage--pair .phero-shot{min-height:170px}
+ .phero-stage--trio .phero-media-grid{grid-template-columns:1fr 1fr;grid-template-rows:155px 105px;min-height:267px;gap:7px}
+ .phero-stage--trio .phero-shot--1{grid-column:1/-1;grid-row:1}
+ .phero-stage--trio .phero-shot--2,.phero-stage--trio .phero-shot--3{grid-row:2}
+ .phero-shot img{padding:7px}
+ .phero-media-caption{align-items:flex-start;flex-direction:column;gap:2px;font-size:8px}
+ .phero-specs{grid-template-columns:1fr;gap:1px}
+ .portfolio-project-media{grid-template-columns:1fr}
+ .project-image-zoom{min-height:230px}
+ .case-study-image a{min-height:235px;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-render-card::after,.home-render-card--main img,.home-render-card--secondary img,.home-render-card--tertiary img,.phero-stage{animation:none!important}
+ .phero-shot img,.home-render-card img,.portfolio-project{transition:none!important}
+ .phero-shot:hover img,.studio-hero-visual--product:hover .home-render-card--main img,.studio-service-card:hover .studio-service-visual img{transform:none!important}
+}
