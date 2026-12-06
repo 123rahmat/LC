@@ -38,7 +38,7 @@ The output is written to `public/`. The same Node.js build is used for both host
 - **GitHub Pages:** `.github/workflows/pages.yml` runs `node scripts/build-site.js`, checks the generated pages and security policy, then publishes `public/`.
 - **Cloudflare:** `wrangler.jsonc` runs the same JavaScript builder; the Worker serves the generated `public/` assets.
 
-The website uses semantic HTML, one shared responsive CSS file, one shared JavaScript file and consistent deep-navy branding. The three real PCB projects use original high-resolution PNG exports, with build-time checks for image dimensions and page references. Supporting editorial photographs are used only as contextual service imagery; they are not presented as Linqore project work. The portfolio distinguishes the original board layouts from their 3D visualisations. No framework or front-end dependency installation is required.
+The website uses semantic HTML, one shared responsive CSS system and one shared JavaScript file. The homepage opens with a separate engineering-workflow visual showing how requirements, mechanical design, electronics, embedded control and integration connect; it does not use the owner’s PCB renders as the hero image. Each service has its own discipline illustration. Original high-resolution PCB exports are reserved for the Portfolio, where every case study pairs the 2D layout with its corresponding 3D view. The build checks local image paths, page counts, retired product references, metadata, CSS structure and JavaScript syntax. No front-end framework or dependency installation is required.
 
 ## Contact form
 
