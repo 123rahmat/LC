@@ -530,7 +530,7 @@ function validate() {
   }
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, "utf8");
-    for (const match of html.matchAll(/<img\\b[^>]*\\bsrc="([^"]+)"/g)) {
+    for (const match of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
       const source = match[1];
       if (source.startsWith("data:")) continue;
       const localPath = source.startsWith(BASE)
@@ -552,6 +552,7 @@ function validate() {
   if(!fs.existsSync(hero)||fs.statSync(hero).size<5000) throw new Error("Homepage engineering hero image is missing or too small.");
   if(!fs.existsSync(stages)||fs.statSync(stages).size<5000) throw new Error("Homepage engineering stage images are missing or too small.");
   if(!css.includes("hero-stage-art") || !css.includes("stagePulse")) throw new Error("Homepage stage image animation styles are missing.");
+  if(!css.includes('url("./hero/engineering-stages-sprite.webp")')) throw new Error("The hero stage sprite is not connected to the stylesheet.");
   console.log("Built and validated "+htmlFiles.length+" HTML documents. Product catalogue removed; original PCB case studies retained.");
 }
 function build() {
