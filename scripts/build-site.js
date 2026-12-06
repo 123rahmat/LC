@@ -257,27 +257,10 @@ function navLink(rel, href, label, key, current) {
   return '<a href="' + rel + href + '"' + (current === key ? ' aria-current="page"' : "") + ">" + label + "</a>";
 }
 
-function architectureDiagram(product, compact = false) {
-  const nodes = (product.architecture || []).map((node, index) =>
-    '<li class="architecture-node"><span class="architecture-index">0' + (index + 1) + '</span>' +
-    '<b>' + escapeHtml(node.title) + '</b><p>' + escapeHtml(node.detail) + '</p></li>'
-  ).join("");
-  return '<figure class="system-architecture' + (compact ? ' is-compact' : '') + '">' +
-    (!compact ? '<figcaption><span class="kick">SYSTEM ARCHITECTURE</span><b>' + escapeHtml(product.title) + '</b></figcaption>' : '') +
-    '<ol class="system-architecture-track" aria-label="' + escapeHtml(product.title) + ' system flow">' + nodes + '</ol></figure>';
-}
-function productVisual(product, prefix = "") {
-  const src = prefix + product.visual;
-  return '<img class="product-visual-image" src="' + escapeHtml(src) + '" alt="' +
-    escapeHtml(product.visualAlt || product.title) + '" loading="lazy" decoding="async">';
-}
 function homeDisciplineMap() {
-  return '<figure class="studio-hero-visual studio-hero-visual--product" data-rv aria-label="Linqore hardware design portfolio preview">' +
-    '<div class="home-product-stage">' +
-    '<div class="home-render-card home-render-card--main"><img src="' + BASE + 'assets/portfolio/battery-board-3d.png" width="2114" height="914" alt="Three-dimensional battery charging and motor control board render" fetchpriority="high" decoding="async"><span>POWER / CONTROL</span></div>' +
-    '<div class="home-render-card home-render-card--secondary"><img src="' + BASE + 'assets/portfolio/compact-controller-3d.png" width="4048" height="2328" alt="Three-dimensional ESP32 development board render" decoding="async"><span>EMBEDDED / ESP32</span></div>' +
-    '<div class="home-render-card home-render-card--tertiary"><img src="' + BASE + 'assets/portfolio/expansion-board-3d.png" width="2120" height="2241" alt="Three-dimensional PIC18F development board render" decoding="async"><span>PCB / PIC18F</span></div>' +
-    '</div><figcaption><span>DESIGN RECORDS</span><i></i><span>2D LAYOUTS</span><i></i><span>3D HARDWARE VIEWS</span></figcaption></figure>';
+  return '<figure class="studio-hero-visual studio-hero-visual--cycle" data-rv aria-label="Linqore engineering process: define, design, integrate, review and hand over">' +
+    '<img src="' + BASE + 'assets/illustrations/engineering-cycle.svg" width="900" height="680" alt="Engineering process cycle showing requirements, product and CAD design, electronics and firmware integration, and review and handover" fetchpriority="high" decoding="async">' +
+    '<figcaption><span>DEFINE THE NEED</span><i></i><span>ENGINEER THE SOLUTION</span><i></i><span>REVIEW &amp; HAND OVER</span></figcaption></figure>';
 }
 function renderPage(pagePath, title, description, body, schemas = [], current = "") {
   const depth = pagePath.split("/").filter(Boolean).length;
@@ -301,8 +284,8 @@ function renderPage(pagePath, title, description, body, schemas = [], current = 
     '<nav class="nav" id="nav" aria-label="Main">',
     navLink(rel, "", "Home", "home", current),
     '<div class="dd' + (serviceCurrent ? " cur" : "") + '"><button type="button" aria-expanded="false" aria-haspopup="true">Services ' + ICON.down + '</button><div class="dd-menu">' + serviceMenu + "</div></div>",
-    navLink(rel, "portfolio/", "Portfolio", "portfolio", current),
     navLink(rel, "#process", "How it works", "home-process", current),
+    navLink(rel, "portfolio/", "Portfolio", "portfolio", current),
     navLink(rel, "about/", "About us", "about", current),
     navLink(rel, "research/", "R&amp;D", "research", current),
     navLink(rel, "contact/", "Contact", "contact", current),
@@ -580,59 +563,6 @@ function buildServicePages() {
   });
 }
 
-function buildProducts() {
-  const cards = DATA.products.items.map((product) =>
-    '<article class="product-card"><a class="product-card-image" href="' + escapeHtml(product.slug) + '/">' +
-    productVisual(product, "../") + '<span class="product-card-number">' + escapeHtml(product.number) + '</span></a>' +
-    '<div class="product-card-copy"><span class="product-card-category">' + escapeHtml(product.category) + '</span>' +
-    '<h2><a href="' + escapeHtml(product.slug) + '/">' + escapeHtml(product.title) + '</a></h2>' +
-    '<p class="product-card-tagline">' + escapeHtml(product.tagline) + '</p><p>' + escapeHtml(product.summary) + '</p>' +
-    '<a class="product-card-link" href="' + escapeHtml(product.slug) + '/">Explore system ' + ICON.arr + '</a></div></article>'
-  ).join("");
-  const body = pageHero("Products and systems", "Engineering systems for specific, practical needs", DATA.products.intro,
-    [["Home",""],["Products","products/"]], "products") +
-    '<section class="sec products-intro"><div class="wrap"><div class="sec-h"><span class="kick">Featured systems</span>' +
-    '<h2>Three different challenges. Three dedicated system areas.</h2><p>Each system has its own overview, engineering focus and implementation considerations.</p></div>' +
-    '<div class="products-grid">' + cards + '</div><p class="products-reference-note">' + escapeHtml(DATA.products.note) + '</p></div></section>' +
-    howItWorksSection("HOW TO REVIEW A SYSTEM", "Understand the purpose, architecture and operating sequence", "Each system page separates the problem it addresses from its technical structure and the sequence it follows. Review all three before deciding whether the system fits a particular requirement.", [
-      { title: "Start with the purpose", description: "Read the overview to understand the problem the system is intended to address and the information it handles." },
-      { title: "Follow the architecture", description: "Trace the main inputs, controller or processing stage, and the communication or output path." },
-      { title: "Review operation and limits", description: "Read the operating steps and engineering considerations, including any safety or validation boundaries." }
-    ], "The system pages describe engineering concepts and intended operation; they are not a substitute for project-specific verification.") +
-    ctaBand("Have a system requirement in mind?", "Discuss a product, integration requirement or a similar engineering challenge with Linqore.", "../");
-  renderPage("products/", "Products and Engineering Systems | Linqore",
-    "Explore Linqore engineering systems for solar fault detection, attendance management and health monitoring.",
-    body, [breadcrumbSchema([["Home",""],["Products","products/"]])], "products");
-  DATA.products.items.forEach((product) => {
-    const pagePath = "products/" + product.slug + "/";
-    const trail = [["Home",""],["Products","products/"],[product.title,pagePath]];
-    const focus = product.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
-    const considerations = product.considerations.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
-    const visual = productVisual(product, "../../");
-    const detailBody = pageHero("Product system", product.title, product.tagline, trail, "product-detail", 2, null, {layout:"single",label:"SYSTEM OVERVIEW / ILLUSTRATIVE VIEW",images:[{src:product.visual,alt:product.visualAlt,width:960,height:620}]}) +
-      '<section class="sec system-overview"><div class="wrap system-overview-grid">' +
-      '<div class="system-overview-copy"><span class="kick">System overview</span><h2>What the system is designed to address.</h2>' +
-      '<p>' + escapeHtml(product.overview) + '</p>' +
-      (product.safetyNote ? '<div class="system-boundary"><b>Safety and validation</b><p>' + escapeHtml(product.safetyNote) + '</p></div>' : '') +
-      '</div><div class="system-overview-visual">' + visual + '</div></div></section>' +
-      '<section class="sec system-architecture-section"><div class="wrap">' + architectureDiagram(product) + '</div></section>' +
-      '<section class="sec sec-soft system-capabilities"><div class="wrap"><div class="system-two-col">' +
-      '<article><span class="kick">System focus</span><h2>Core areas of the system</h2><ul>' + focus + '</ul></article>' +
-      '<article><span class="kick">Engineering considerations</span><h2>What needs to be engineered carefully</h2><ul>' +
-      considerations + '</ul></article></div>' +
-      (product.workflow && product.workflow.length ? '<div class="system-flow"><div class="sec-h"><span class="kick">HOW IT WORKS</span><h2>How the system works</h2></div><ol class="system-flow-track">' +
-      product.workflow.map((step, index) => '<li class="system-flow-step"><small>STEP 0' + (index + 1) + '</small><h3>' + escapeHtml(step.title) + '</h3><p>' + escapeHtml(step.description) + '</p></li>').join('') +
-      '</ol></div>' : '') + '</div></section>' +
-      '<section class="sec system-contact"><div class="wrap"><div class="system-contact-panel"><div><span class="kick">PRODUCT ENQUIRY</span>' +
-      '<h2>Discuss this system or a related requirement.</h2><p>Technical scope, integration details and delivery expectations are reviewed against the actual project revision.</p></div>' +
-      '<a class="btn btn-p" href="../../contact/?product=' + encodeURIComponent(product.slug) + '">Discuss this system ' + ICON.arr + '</a></div>' +
-      '<p class="system-back-link"><a href="../../products/">Back to all products ' + ICON.arr + '</a></p></div></section>';
-    const schema = {"@context":"https://schema.org","@type":"CreativeWork","name":product.title,
-      "description":product.summary,"url":BASE+pagePath,"creator":{"@id":BASE+"#org"}};
-    renderPage(pagePath, product.title + " | Linqore Products", product.summary, detailBody,
-      [schema,breadcrumbSchema(trail)], "products");
-  });
-}
 function buildPortfolio() {
   const projects = portfolioProjectCards();
   const tools = DATA.portfolio.tools.map((group) =>
@@ -663,20 +593,6 @@ function buildPortfolio() {
     "Explore Linqore's PCB portfolio: original 2D layouts, 3D board views and technical case-study notes for a battery charger and motor-control board, ESP32 development board and PIC18F development board.",
     body,[breadcrumbSchema(trail),faqSchema(questions)],"portfolio");
   DATA.portfolio.projects.forEach(portfolioProjectDetailPage);
-}
-function homeProductsSection() {
-  const cards = DATA.products.items.map((product) =>
-    '<article class="home-product-card"><a class="home-product-image" href="products/' + escapeHtml(product.slug) + '/">' +
-    productVisual(product) + '<span>' + escapeHtml(product.number) + '</span></a><div class="home-product-copy">' +
-    '<small>' + escapeHtml(product.category) + '</small><h3><a href="products/' + escapeHtml(product.slug) + '/">' +
-    escapeHtml(product.title) + '</a></h3><p>' + escapeHtml(product.tagline) + '</p>' +
-    '<a class="studio-card-link" href="products/' + escapeHtml(product.slug) + '/">Explore product ' + ICON.arr + '</a></div></article>'
-  ).join("");
-  return '<section class="studio-section studio-products"><div class="wrap"><div class="studio-section-head studio-section-head-row">' +
-    '<div><span class="studio-kicker">PRODUCTS &amp; SYSTEMS</span><h2>Systems developed around real-world needs.</h2>' +
-    '<p>Dedicated overviews for solar fault detection, attendance management and health monitoring. New systems can be added as they are ready.</p></div>' +
-    '<a class="studio-text-link" href="products/">Explore all products ' + ICON.arr + '</a></div>' +
-    '<div class="home-products-grid">' + cards + '</div></div></section>';
 }
 function buildHome() {
   const steps =
@@ -715,9 +631,9 @@ function buildHome() {
       '</article>' +
     '</div>';
   const serviceVisuals = {
-    "product-design": {src:"assets/portfolio/battery-board-3d.png",width:2114,height:914,alt:"Three-dimensional power electronics board render",label:"PRODUCT / HARDWARE"},
-    "embedded-systems": {src:"assets/portfolio/compact-controller-3d.png",width:4048,height:2328,alt:"Three-dimensional ESP32 development board render",label:"EMBEDDED / ESP32"},
-    "pcb-design": {src:"assets/portfolio/expansion-board-3d.png",width:2120,height:2241,alt:"Three-dimensional PIC18F development PCB render",label:"PCB / 3D VIEW"}
+    "product-design": {src:"assets/illustrations/product-design.svg",width:720,height:460,alt:"Engineering illustration of a product enclosure and mechanical CAD assembly",label:"MECHANICAL / CAD"},
+    "embedded-systems": {src:"assets/illustrations/embedded-systems.svg",width:720,height:460,alt:"Engineering illustration of a microcontroller board and embedded interfaces",label:"MCU / FIRMWARE"},
+    "pcb-design": {src:"assets/illustrations/pcb-design.svg",width:720,height:460,alt:"Engineering illustration of PCB routing and electronic components",label:"SCHEMATIC / PCB"}
   };
   const services = contentServices.map((service,index) => {
     const slug = serviceLinks.get(service.t);
@@ -737,7 +653,6 @@ function buildHome() {
     '<section class="studio-capabilities"><div class="wrap studio-capabilities-row"><span>HOW CLIENT WORK IS ORGANISED</span><b>Scope agreed before work</b><i></i><b>Review points defined</b><i></i><b>Deliverables listed</b><i></i><b>Handover documented</b></div></section>',
     '<section class="studio-section studio-services" id="services"><div class="wrap"><div class="studio-section-head"><span class="studio-kicker">OUR CAPABILITIES</span><h2>Three disciplines. One coordinated approach.</h2><p>Commission mechanical design, embedded development or PCB work on its own — or coordinate the disciplines when the product needs an integrated solution.</p></div><div class="studio-service-grid">'+services+'</div><div class="studio-section-foot"><a class="studio-text-link" href="services/">See service details and deliverables '+ICON.arr+'</a></div></div></section>',
     '<section class="studio-section studio-process" id="process"><div class="wrap"><div class="studio-section-head studio-process-head"><div class="studio-process-heading"><span class="studio-kicker">HOW WE WORK</span><h2>A clear process, shaped around your product.</h2></div><div class="studio-process-intro"><p>We help you assess the idea, choose the right engineering services, and take the agreed work through review and handover.</p><p>Mechanical CAD, embedded systems and PCB design are distinct services. Commission one on its own or bring them together when your product needs an integrated solution. Follow-up support can be arranged after delivery.</p></div></div>'+steps+'<div class="studio-cycle-note"><b>Start where you are.</b><span>Bring us an early idea, a specific engineering task or an existing product that needs technical support. We will discuss the requirement and agree a suitable scope before work begins.</span></div></div></section>',
-    homeProductsSection(),
      '<section class="studio-cta"><div class="wrap studio-cta-inner"><div><span class="studio-kicker">START A CONVERSATION</span><h2>Have a product idea or an engineering requirement?</h2><p>Share what you are developing, what already exists and what you need to achieve. We will help define a practical next step.</p></div><a class="btn btn-l" href="contact/">Tell us about your project '+ICON.arr+'</a></div></section>'
   ].join("\n");
   renderPage("", "Linqore | Product Design, Embedded Systems and PCB Engineering",
@@ -803,9 +718,7 @@ function buildAbout() {
 }
 
 function buildContact() {
-  const serviceOptions = SERVICES.map((service) => '<option>' + escapeHtml(service.nav) + "</option>").join("");
-  const productOptions = DATA.products.items.map((product) => '<option value="' + escapeHtml(product.title) + '" data-slug="' + escapeHtml(product.slug) + '">' + escapeHtml(product.title) + "</option>").join("");
-  const faqItems = DATA.faq.items.map((item) => [item.q, item.a.replace("Send the request form on this page.", "Send the request form above.")]);
+  const serviceOptions = SERVICES.map((service) => '<option>' + escapeHtml(service.nav) + "</option>").join("");  const faqItems = DATA.faq.items.map((item) => [item.q, item.a.replace("Send the request form on this page.", "Send the request form above.")]);
   const body = pageHero("Contact", "Tell us about your product", DATA.request.sub,
     [["Home", ""], ["Contact", "contact/"]], "contact") +
     '<section class="sec" aria-label="Project request"><div class="wrap contact-grid">' +
@@ -814,7 +727,6 @@ function buildContact() {
     '<div class="f"><label for="f-contact">Phone or email</label><input id="f-contact" name="contact" autocomplete="email" maxlength="120" required></div>' +
     '<div class="f"><label for="f-city">City <small>(optional)</small></label><input id="f-city" name="city" autocomplete="address-level2" maxlength="80"></div>' +
     '<div class="f"><label for="f-service">Service</label><select id="f-service" name="service"><option value="">Choose a service</option>' + serviceOptions + "</select></div>" +
-    '<div class="f full"><label for="f-product">Product or system <small>(optional)</small></label><select id="f-product" name="product"><option value="">Not selected / not sure</option>' + productOptions + "</select></div>" +
     '<div class="f full"><label for="f-budget">Budget <small>(optional)</small></label><input id="f-budget" name="budget" maxlength="80" placeholder="' + escapeHtml(DATA.request.budgetHint) + '"></div>' +
     '<div class="f full"><label for="f-details">Product requirements</label><textarea id="f-details" name="details" maxlength="2000" required placeholder="What should the product do? What stage is the design at? Any important requirements?"></textarea></div>' +
     '<div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>' +
@@ -886,11 +798,10 @@ function buildMetadata() {
   fs.writeFileSync(path.join(OUT, "site.webmanifest"), JSON.stringify(manifest, null, 2) + "\n", "utf8");
   const pages = [
     "", "services/", "product-design/", "embedded-systems/", "pcb-design/",
-    "products/", "products/solar-fault-detection/", "products/attendance-management/", "products/health-monitoring/",
     "portfolio/", ...DATA.portfolio.projects.map((project) => "portfolio/" + project.id + "/"),
     "research/", "about/", "contact/", "privacy/", "terms/"
   ];
-  const priority = { "": "1.0", "services/": "0.9", "products/": "0.9", "products/solar-fault-detection/": "0.75", "products/attendance-management/": "0.75", "products/health-monitoring/": "0.75", "portfolio/": "0.9", "research/": "0.8", "contact/": "0.9", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2" };
+  const priority = { "": "1.0", "services/": "0.9", "portfolio/": "0.9", "research/": "0.8", "contact/": "0.9", "about/": "0.7", "privacy/": "0.2", "terms/": "0.2" };
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     pages.map((url) => '  <url><loc>' + BASE + url + '</loc><priority>' + (priority[url] || "0.8") + "</priority></url>").join("\n") +
     "\n</urlset>\n";
@@ -910,7 +821,6 @@ function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   buildHome();
-  buildProducts();
   buildServicesOverview();
   buildPortfolio();
   buildResearch();
@@ -931,7 +841,7 @@ function build() {
     }
   }
   walk(OUT);
-  if (htmlFiles.length !== 19) throw new Error("Expected 18 site pages plus 404; built " + htmlFiles.length + " HTML files.");
+  if (htmlFiles.length !== 15) throw new Error("Expected 14 site pages plus 404; built " + htmlFiles.length + " HTML files.");
   const pageTitles = new Set();
   for (const file of htmlFiles) {
     const document = fs.readFileSync(file, "utf8");
@@ -963,9 +873,9 @@ function build() {
   const required = [
     "index.html", "404.html", "robots.txt", "sitemap.xml", "site.webmanifest",
     "assets/site.css", "assets/site.js", "assets/logo.svg", "assets/brand-mark.svg",
-    "assets/illustrations/research-lab.svg",
+    "assets/illustrations/research-lab.svg", "assets/illustrations/engineering-cycle.svg",
     "product-design/index.html", "embedded-systems/index.html", "pcb-design/index.html",
-    "services/index.html", "products/index.html", "products/solar-fault-detection/index.html", "products/attendance-management/index.html", "products/health-monitoring/index.html", "portfolio/index.html", ...DATA.portfolio.projects.map((project) => "portfolio/" + project.id + "/index.html"), "research/index.html", "about/index.html", "contact/index.html",
+    "services/index.html", "portfolio/index.html", ...DATA.portfolio.projects.map((project) => "portfolio/" + project.id + "/index.html"), "research/index.html", "about/index.html", "contact/index.html",
     "assets/portfolio/battery-board-2d.png", "assets/portfolio/battery-board-3d.png",
     "assets/portfolio/compact-controller-2d.png", "assets/portfolio/compact-controller-3d.png",
     "assets/portfolio/expansion-board-2d.png", "assets/portfolio/expansion-board-3d.png",
@@ -983,7 +893,6 @@ function build() {
     ["product-design/index.html", "How a product concept becomes a workable design"],
     ["embedded-systems/index.html", "How embedded firmware is developed"],
     ["pcb-design/index.html", "How a circuit becomes a board design"],
-    ["products/index.html", "Understand the purpose, architecture and operating sequence"],
     ["portfolio/index.html", "Read the layout and the 3D view together"],
     ["research/index.html", "Turn a technical note into a design decision"],
     ["about/index.html", "A defined path from first discussion to handover"],
@@ -995,7 +904,7 @@ function build() {
       throw new Error("Page-specific how-it-works section is missing or incorrect: " + relativePath);
     }
   }
-  for (const page of ["services/index.html", "products/solar-fault-detection/index.html", "products/attendance-management/index.html", "products/health-monitoring/index.html"]) {
+  for (const page of ["services/index.html"]) {
     const pageHtml = fs.readFileSync(path.join(OUT, page), "utf8");
     if (!pageHtml.includes("HOW WE WORK") && !pageHtml.includes("HOW IT WORKS")) {
       throw new Error("A service or system operating process is missing: " + page);
@@ -1003,20 +912,12 @@ function build() {
   }
 
   const contactHtml = fs.readFileSync(path.join(OUT, "contact", "index.html"), "utf8");
-  if (!contactHtml.includes('name="product"')) throw new Error("Product/system enquiry field is missing from Contact.");
-  if (!contactHtml.includes('data-slug="solar-fault-detection"')) throw new Error("Product enquiry options are missing from Contact.");
+  if (!contactHtml.includes('name="service"') || contactHtml.includes('name="product"')) throw new Error("Contact form must request an engineering service, not a product selection.");
 
   const researchHtml = fs.readFileSync(path.join(OUT, "research", "index.html"), "utf8");
   if (!researchHtml.includes('class="research-entry"') || !researchHtml.includes("Engineering decisions, explained in context.")) {
     throw new Error("Research page structure is missing or incomplete.");
-  }
-
-  for (const product of DATA.products.items) {
-    const productHtml = fs.readFileSync(path.join(OUT, "products", product.slug, "index.html"), "utf8");
-    if (!productHtml.includes('class="system-architecture"') || !productHtml.includes('class="system-architecture-track"')) {
-      throw new Error("System architecture diagram is missing: " + product.slug);
-    }
-  }
+  }  }
 
   for (const visual of ["engineering-system.svg", "product-design.svg", "embedded-systems.svg", "pcb-design.svg", "research-lab.svg"]) {
     const visualPath = path.join(ROOT, "assets/illustrations", visual);
@@ -1062,6 +963,8 @@ function build() {
     }
   }
 
+  const generatedPages = htmlFiles.map((file) => fs.readFileSync(file, "utf8")).join("\n");
+  if (/solar-fault-detection|attendance-management|health-monitoring|Solar Fault Detection|Smart Attendance Management|Health Monitoring System|href="[^"]*products\//i.test(generatedPages)) throw new Error("A retired product reference remains in the generated website.");
   const siteScript = fs.readFileSync(path.join(ROOT, "assets/site.js"), "utf8");
   try {
     new vm.Script(siteScript, { filename: "assets/site.js" });
@@ -1086,6 +989,9 @@ function build() {
   const requiredNavigation = ['href=""', 'Services ', 'href="portfolio/">Portfolio</a>', 'href="#process">How it works</a>', 'href="research/">R&amp;D</a>', 'href="about/">About us</a>', 'href="contact/">Contact</a>'];
   for (const item of requiredNavigation) if (!mainNavigation.includes(item)) throw new Error("Main navigation is missing: " + item);
   if (mainNavigation.includes('href="products/"') || mainNavigation.includes('>Products</a>') || mainNavigation.includes('>Research</a>')) throw new Error("Extra items remain in the main navigation.");
+  const navLabels = ["Home","Services","How it works","Portfolio","R&amp;D","About us","Contact"];
+  let navCursor = -1;
+  for (const label of navLabels) { const next = mainNavigation.indexOf(label, navCursor + 1); if (next < 0) throw new Error("Main navigation order is incorrect: " + label); navCursor = next; }
   for (const project of DATA.portfolio.projects) {
     const projectPath = "portfolio/" + project.id + "/index.html";
     const projectHtml = fs.readFileSync(path.join(OUT, projectPath), "utf8");
@@ -1094,20 +1000,15 @@ function build() {
     if (!fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8").includes(BASE + "portfolio/" + project.id + "/")) throw new Error("Portfolio case-study page is missing from sitemap: " + project.id);
   }
   const serviceHtml = fs.readFileSync(path.join(OUT, "product-design", "index.html"), "utf8");
-  const nestedProductHtml = fs.readFileSync(path.join(OUT, "products", "attendance-management", "index.html"), "utf8");
+  const portfolioDetailHtml = fs.readFileSync(path.join(OUT, "portfolio", DATA.portfolio.projects[0].id, "index.html"), "utf8");
   if (!serviceHtml.includes('href="../#process">How it works</a>') ||
-      !nestedProductHtml.includes('href="../../#process">How it works</a>')) {
+      !portfolioDetailHtml.includes('href="../../#process">How it works</a>')) {
     throw new Error("How it works navigation does not resolve to the homepage section from inner pages.");
   }
   if (!homeHtml.includes('class="bot-contact"') ||
       homeHtml.includes('class="cta-details"')) {
     throw new Error("Contact details must be compact in the footer, not the homepage CTA.");
-  }
-  for (const product of DATA.products.items) {
-    if (!Array.isArray(product.architecture) || product.architecture.length < 3) throw new Error("System architecture diagram is missing or incomplete: " + product.id);
-    if (!Array.isArray(product.workflow) || product.workflow.length !== 4) throw new Error("Operating sequence is incomplete: " + product.id);
-  }
-  for (const project of DATA.portfolio.projects) {
+  }  for (const project of DATA.portfolio.projects) {
     for (const view of ["layout", "render"]) {
       const asset = project[view];
       if (!asset || !asset.startsWith("assets/portfolio/") || !asset.endsWith(".png")) throw new Error("Invalid original image path: " + asset);
