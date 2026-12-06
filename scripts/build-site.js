@@ -158,18 +158,9 @@ if (contentServices.some((service) => !serviceLinks.get(service.t)) ||
 }
 
 const SERVICE_IMAGES = {
-  "product-design": {
-    src: "assets/illustrations/product-design.svg",
-    alt: "Original vector engineering illustration of a mechanical product enclosure and CAD assembly"
-  },
-  "embedded-systems": {
-    src: "assets/illustrations/embedded-systems.svg",
-    alt: "Original vector engineering illustration of a microcontroller board, sensors and interfaces"
-  },
-  "pcb-design": {
-    src: "assets/illustrations/pcb-design.svg",
-    alt: "Original vector engineering illustration of a printed circuit board and copper routing"
-  }
+  "product-design": {src:"assets/portfolio/battery-board-3d.png",alt:"Three-dimensional hardware board render showing component arrangement and physical form"},
+  "embedded-systems": {src:"assets/portfolio/compact-controller-3d.png",alt:"Three-dimensional render of the ESP32-based embedded development board"},
+  "pcb-design": {src:"assets/portfolio/expansion-board-3d.png",alt:"Three-dimensional render of the PIC18F development PCB"}
 };
 const SERVICE_WORKFLOWS = {
   "product-design": {
@@ -281,10 +272,12 @@ function productVisual(product, prefix = "") {
     escapeHtml(product.visualAlt || product.title) + '" loading="lazy" decoding="async">';
 }
 function homeDisciplineMap() {
-  return '<figure class="studio-hero-visual" data-rv>' +
-    '<img src="assets/illustrations/engineering-system.svg" width="900" height="680" alt="Illustrative engineering composition connecting mechanical product design, embedded electronics and PCB development" fetchpriority="high" decoding="async">' +
-    '<figcaption><span>MECHANICAL / CAD</span><i></i><span>EMBEDDED</span><i></i><span>PCB ENGINEERING</span></figcaption>' +
-    '</figure>';
+  return '<figure class="studio-hero-visual studio-hero-visual--product" data-rv aria-label="Linqore hardware design portfolio preview">' +
+    '<div class="home-product-stage">' +
+    '<div class="home-render-card home-render-card--main"><img src="' + BASE + 'assets/portfolio/battery-board-3d.png" width="2114" height="914" alt="Three-dimensional battery charging and motor control board render" fetchpriority="high" decoding="async"><span>POWER / CONTROL</span></div>' +
+    '<div class="home-render-card home-render-card--secondary"><img src="' + BASE + 'assets/portfolio/compact-controller-3d.png" width="4048" height="2328" alt="Three-dimensional ESP32 development board render" decoding="async"><span>EMBEDDED / ESP32</span></div>' +
+    '<div class="home-render-card home-render-card--tertiary"><img src="' + BASE + 'assets/portfolio/expansion-board-3d.png" width="2120" height="2241" alt="Three-dimensional PIC18F development board render" decoding="async"><span>PCB / PIC18F</span></div>' +
+    '</div><figcaption><span>DESIGN RECORDS</span><i></i><span>2D LAYOUTS</span><i></i><span>3D HARDWARE VIEWS</span></figcaption></figure>';
 }
 function renderPage(pagePath, title, description, body, schemas = [], current = "") {
   const depth = pagePath.split("/").filter(Boolean).length;
@@ -480,11 +473,11 @@ function portfolioProjectCards() {
       '<ul class="project-focus">' + project.focus.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul>' +
       '<a class="portfolio-case-link" href="' + detailHref + '">Open project record ' + ICON.arr + '</a></div>' +
       '<div class="portfolio-project-media">' +
-      '<figure class="project-image layout-view ' + layoutShape + '"><a class="project-image-zoom" data-lightbox href="../' + escapeHtml(project.layout) + '" aria-label="Enlarge original full-resolution 2D PCB layout for ' + escapeHtml(project.title) + '">' +
-      '<img src="../' + escapeHtml(project.layout) + '" width="' + project.layoutWidth + '" height="' + project.layoutHeight + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="' + loading + '" decoding="async"' + priority + '></a>' +
+      '<figure class="project-image layout-view ' + layoutShape + '"><a class="project-image-zoom" data-lightbox href="' + BASE + escapeHtml(project.layout) + '" aria-label="Enlarge original full-resolution 2D PCB layout for ' + escapeHtml(project.title) + '">' +
+      '<img src="' + BASE + escapeHtml(project.layout) + '" width="' + project.layoutWidth + '" height="' + project.layoutHeight + '" alt="' + escapeHtml(project.layoutAlt) + '" loading="' + loading + '" decoding="async"' + priority + '></a>' +
       '<figcaption><span>2D / PCB layout</span><span class="project-image-link-label">Enlarge image ↗</span></figcaption></figure>' +
-      '<figure class="project-image render-view ' + renderShape + '"><a class="project-image-zoom" data-lightbox href="../' + escapeHtml(project.render) + '" aria-label="Enlarge original full-resolution 3D board visualisation for ' + escapeHtml(project.title) + '">' +
-      '<img src="../' + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + loading + '" decoding="async"></a>' +
+      '<figure class="project-image render-view ' + renderShape + '"><a class="project-image-zoom" data-lightbox href="' + BASE + escapeHtml(project.render) + '" aria-label="Enlarge original full-resolution 3D board visualisation for ' + escapeHtml(project.title) + '">' +
+      '<img src="' + BASE + escapeHtml(project.render) + '" width="' + project.renderWidth + '" height="' + project.renderHeight + '" alt="' + escapeHtml(project.renderAlt) + '" loading="' + loading + '" decoding="async"></a>' +
       '<figcaption><span>3D / board visualisation</span><span class="project-image-link-label">Enlarge image ↗</span></figcaption></figure></div></article>';
   }).join("");
 }
@@ -497,8 +490,8 @@ function portfolioProjectDetailPage(project) {
   const checks = detail.reviewPoints.map((item) => '<li>' + escapeHtml(item) + '</li>').join("");
   const questions = detail.questions.map((item) => [item.q, item.a]);
   const view = (asset, alt, label, shapeClass, width, height) =>
-    '<figure class="case-study-image ' + shapeClass + '"><a data-lightbox href="' + prefix + escapeHtml(asset) + '" aria-label="Enlarge ' + escapeHtml(label) + ' for ' + escapeHtml(project.title) + '">' +
-    '<img src="' + prefix + escapeHtml(asset) + '" width="' + width + '" height="' + height + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async"></a>' +
+    '<figure class="case-study-image ' + shapeClass + '"><a data-lightbox href="' + BASE + escapeHtml(asset) + '" aria-label="Enlarge ' + escapeHtml(label) + ' for ' + escapeHtml(project.title) + '">' +
+    '<img src="' + BASE + escapeHtml(asset) + '" width="' + width + '" height="' + height + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async"></a>' +
     '<figcaption><span>' + escapeHtml(label) + '</span><span>Open full view ↗</span></figcaption></figure>';
   const layoutClass = project.layoutHeight / project.layoutWidth > 1.12 ? "layout-view is-portrait" : "layout-view";
   const renderClass = project.renderHeight / project.renderWidth > 1.12 ? "render-view is-portrait" : "render-view";
@@ -722,9 +715,9 @@ function buildHome() {
       '</article>' +
     '</div>';
   const serviceVisuals = {
-    "product-design": {src:"assets/illustrations/product-design.svg",alt:"Isometric mechanical product enclosure and internal PCB arrangement",label:"MECHANICAL / CAD"},
-    "embedded-systems": {src:"assets/illustrations/embedded-systems.svg",alt:"Isometric microcontroller development board with embedded interfaces",label:"EMBEDDED / FIRMWARE"},
-    "pcb-design": {src:"assets/illustrations/pcb-design.svg",alt:"Isometric printed circuit board with core device and copper routing",label:"ELECTRONICS / PCB"}
+    "product-design": {src:"assets/portfolio/battery-board-3d.png",width:2114,height:914,alt:"Three-dimensional power electronics board render",label:"PRODUCT / HARDWARE"},
+    "embedded-systems": {src:"assets/portfolio/compact-controller-3d.png",width:4048,height:2328,alt:"Three-dimensional ESP32 development board render",label:"EMBEDDED / ESP32"},
+    "pcb-design": {src:"assets/portfolio/expansion-board-3d.png",width:2120,height:2241,alt:"Three-dimensional PIC18F development PCB render",label:"PCB / 3D VIEW"}
   };
   const services = contentServices.map((service,index) => {
     const slug = serviceLinks.get(service.t);
@@ -732,7 +725,7 @@ function buildHome() {
     const visual = serviceVisuals[slug];
     if (!definition || !visual) throw new Error("Homepage service visual is not mapped: " + service.t);
     return '<a class="studio-service-card" href="' + slug + '/" data-rv>' +
-      '<figure class="studio-service-visual"><img src="' + visual.src + '" width="720" height="460" alt="' + escapeHtml(visual.alt) + '" loading="lazy" decoding="async"><figcaption>' + escapeHtml(visual.label) + '</figcaption></figure>' +
+      '<figure class="studio-service-visual"><img src="' + BASE + visual.src + '" width="' + visual.width + '" height="' + visual.height + '" alt="' + escapeHtml(visual.alt) + '" loading="lazy" decoding="async"><figcaption>' + escapeHtml(visual.label) + '</figcaption></figure>' +
       '<span class="studio-card-index">0' + (index + 1) + ' / ENGINEERING</span><h3>' + escapeHtml(definition.nav) +
       '</h3><p>' + escapeHtml(service.d) + '</p><span class="studio-card-link">Explore capability ' + ICON.arr + '</span></a>';
   }).join("");
@@ -1084,7 +1077,7 @@ function build() {
     const projectPath = "portfolio/" + project.id + "/index.html";
     const projectHtml = fs.readFileSync(path.join(OUT, projectPath), "utf8");
     if (!projectHtml.includes('class="case-study-image-grid"') || !projectHtml.includes("SCOPE AND EVIDENCE") ||
-        !projectHtml.includes('src="../../' + project.layout + '"') || !projectHtml.includes('src="../../' + project.render + '"')) throw new Error("Portfolio case-study page is incomplete: " + project.id);
+        !projectHtml.includes('src="' + BASE + project.layout + '"') || !projectHtml.includes('src="' + BASE + project.render + '"')) throw new Error("Portfolio case-study page is incomplete: " + project.id);
     if (!fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8").includes(BASE + "portfolio/" + project.id + "/")) throw new Error("Portfolio case-study page is missing from sitemap: " + project.id);
   }
   const serviceHtml = fs.readFileSync(path.join(OUT, "product-design", "index.html"), "utf8");
@@ -1110,7 +1103,7 @@ function build() {
       const dimensions = pngDimensions(sourcePath);
       if (dimensions.width < 800 || dimensions.height < 800 || dimensions.bytes < 50000) throw new Error("Portfolio image resolution is too small: " + asset);
       if (project[view + "Width"] !== dimensions.width || project[view + "Height"] !== dimensions.height) throw new Error("Incorrect declared image dimensions: " + asset);
-      if (!portfolioHtml.includes('src="../' + asset + '"')) throw new Error("Portfolio page does not use source PNG: " + asset);
+      if (!portfolioHtml.includes('src="' + BASE + asset + '"')) throw new Error("Portfolio page does not use source PNG: " + asset);
       if (homeHtml.includes('src="' + asset + '"')) throw new Error("Portfolio images must not be duplicated on the homepage: " + asset);
     }
   }
